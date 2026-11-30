@@ -224,7 +224,13 @@
     if (campo('nome')) t += `\nNome: ${campo('nome')}`;
     return { t, n };
   }
+  const CURTA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
+  const mostraChegada = $('[data-mostra-chegada]'), mostraSaida = $('[data-mostra-saida]');
+  const curta = (d) => (d ? `${CURTA[d.getDay()]}, ${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}` : 'escolher');
+  [chegada, saida].forEach((el) => el.addEventListener('click', () => { try { el.showPicker(); } catch (e) { /* o navegador abre sozinho */ } }));
   function atualiza() {
+    mostraChegada.textContent = curta(deIso(chegada.value));
+    mostraSaida.textContent = curta(deIso(saida.value));
     const { t, n } = mensagem();
     noites.textContent = n > 0 ? `${n} ${n === 1 ? 'noite' : 'noites'}` : '—';
     balao.textContent = t;
