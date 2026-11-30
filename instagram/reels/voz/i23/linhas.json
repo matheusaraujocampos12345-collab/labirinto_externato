@@ -1,0 +1,259 @@
+{
+ "duracao": 23.13,
+ "fps": 30,
+ "linhas": [
+  {
+   "texto": "Site bonito não paga as contas sozinho.",
+   "ini": 0.3,
+   "fim": 2.312,
+   "destaque": "bonito",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 0.3,
+     "texto": "Site"
+    },
+    {
+     "t": 0.568,
+     "texto": "bonito não"
+    },
+    {
+     "t": 1.105,
+     "texto": "paga as"
+    },
+    {
+     "t": 1.507,
+     "texto": "contas"
+    },
+    {
+     "t": 1.865,
+     "texto": "sozinho."
+    }
+   ]
+  },
+  {
+   "texto": "Primeiro: ninguém entende o que você vende.",
+   "ini": 2.912,
+   "fim": 4.759,
+   "destaque": "vende.",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 2.912,
+     "texto": "Primeiro:"
+    },
+    {
+     "t": 3.326,
+     "texto": "ninguém"
+    },
+    {
+     "t": 3.665,
+     "texto": "entende o"
+    },
+    {
+     "t": 4.08,
+     "texto": "que você"
+    },
+    {
+     "t": 4.457,
+     "texto": "vende."
+    }
+   ]
+  },
+  {
+   "texto": "Uma frase clara vale mais que dez efeitos.",
+   "ini": 5.009,
+   "fim": 7.342,
+   "destaque": "clara",
+   "secao": false,
+   "pedacos": [
+    {
+     "t": 5.009,
+     "texto": "Uma frase"
+    },
+    {
+     "t": 5.543,
+     "texto": "clara"
+    },
+    {
+     "t": 5.884,
+     "texto": "vale"
+    },
+    {
+     "t": 6.175,
+     "texto": "mais que"
+    },
+    {
+     "t": 6.661,
+     "texto": "dez efeitos."
+    }
+   ]
+  },
+  {
+   "texto": "Segundo: o preço escondido.",
+   "ini": 7.942,
+   "fim": 9.545,
+   "destaque": "preço",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 7.942,
+     "texto": "Segundo: o"
+    },
+    {
+     "t": 8.562,
+     "texto": "preço"
+    },
+    {
+     "t": 8.924,
+     "texto": "escondido."
+    }
+   ]
+  },
+  {
+   "texto": "Quem não acha o valor pergunta pro concorrente.",
+   "ini": 9.795,
+   "fim": 11.928,
+   "destaque": "concorrente.",
+   "secao": false,
+   "pedacos": [
+    {
+     "t": 9.795,
+     "texto": "Quem não"
+    },
+    {
+     "t": 10.197,
+     "texto": "acha o"
+    },
+    {
+     "t": 10.519,
+     "texto": "valor"
+    },
+    {
+     "t": 10.801,
+     "texto": "pergunta pro"
+    },
+    {
+     "t": 11.364,
+     "texto": "concorrente."
+    }
+   ]
+  },
+  {
+   "texto": "Terceiro: o botão de pedir sumiu.",
+   "ini": 12.528,
+   "fim": 14.267,
+   "destaque": "botão",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 12.528,
+     "texto": "Terceiro: o"
+    },
+    {
+     "t": 13.123,
+     "texto": "botão de"
+    },
+    {
+     "t": 13.581,
+     "texto": "pedir"
+    },
+    {
+     "t": 13.901,
+     "texto": "sumiu."
+    }
+   ]
+  },
+  {
+   "texto": "Um botão grande, e o pedido chega pronto no WhatsApp.",
+   "ini": 14.517,
+   "fim": 16.971,
+   "destaque": "pronto",
+   "secao": false,
+   "pedacos": [
+    {
+     "t": 14.517,
+     "texto": "Um botão"
+    },
+    {
+     "t": 14.926,
+     "texto": "grande, e"
+    },
+    {
+     "t": 15.376,
+     "texto": "o pedido"
+    },
+    {
+     "t": 15.785,
+     "texto": "chega"
+    },
+    {
+     "t": 16.071,
+     "texto": "pronto no"
+    },
+    {
+     "t": 16.521,
+     "texto": "WhatsApp."
+    }
+   ]
+  },
+  {
+   "texto": "A MACH faz o site bonito que também vende.",
+   "ini": 17.571,
+   "fim": 19.576,
+   "destaque": "vende.",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 17.571,
+     "texto": "A MACH"
+    },
+    {
+     "t": 17.899,
+     "texto": "faz o"
+    },
+    {
+     "t": 18.185,
+     "texto": "site"
+    },
+    {
+     "t": 18.431,
+     "texto": "bonito que"
+    },
+    {
+     "t": 18.922,
+     "texto": "também"
+    },
+    {
+     "t": 19.249,
+     "texto": "vende."
+    }
+   ]
+  },
+  {
+   "texto": "Comenta VENDE que eu olho o seu.",
+   "ini": 20.176,
+   "fim": 21.63,
+   "destaque": "VENDE",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 20.176,
+     "texto": "Comenta"
+    },
+    {
+     "t": 20.53,
+     "texto": "VENDE que"
+    },
+    {
+     "t": 20.962,
+     "texto": "eu olho"
+    },
+    {
+     "t": 21.316,
+     "texto": "o seu."
+    }
+   ]
+  }
+ ]
+}

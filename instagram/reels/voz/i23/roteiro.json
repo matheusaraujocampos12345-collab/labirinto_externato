@@ -1,0 +1,14 @@
+{
+  "fps": 30, "inicio": 0.3, "fim": 1.3,
+  "linhas": [
+    {"texto": "Site bonito não paga as contas sozinho.", "fala": "Sáite bonito não paga as contas sozinho.", "destaque": "bonito", "secao": true},
+    {"texto": "Primeiro: ninguém entende o que você vende.", "destaque": "vende.", "secao": true},
+    {"texto": "Uma frase clara vale mais que dez efeitos.", "destaque": "clara"},
+    {"texto": "Segundo: o preço escondido.", "destaque": "preço", "secao": true},
+    {"texto": "Quem não acha o valor pergunta pro concorrente.", "destaque": "concorrente."},
+    {"texto": "Terceiro: o botão de pedir sumiu.", "destaque": "botão", "secao": true},
+    {"texto": "Um botão grande, e o pedido chega pronto no WhatsApp.", "fala": "Um botão grande, e o pedido chega pronto no uótsap.", "destaque": "pronto"},
+    {"texto": "A MACH faz o site bonito que também vende.", "fala": "A Mák faz o sáite bonito que também vende.", "destaque": "vende.", "secao": true},
+    {"texto": "Comenta VENDE que eu olho o seu.", "fala": "Comenta vende, que eu olho o seu.", "destaque": "VENDE", "secao": true, "pausa": 0.2}
+  ]
+}
