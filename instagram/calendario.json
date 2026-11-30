@@ -112,9 +112,9 @@
         "instagram/posts/raio-x-primeira-tela/slide-08.jpg"
       ],
       "legenda": "Antes de ler uma palavra, o cliente já decidiu se fica.\nSua primeira tela passa no raio-X? Salve e confira.\n\n#siteparaempresa #criacaodesites #webdesign",
-      "modo": "manual",
+      "modo": "auto",
       "status": "agendado",
-      "nota": "Aprovado na rodada 2. Agendar pelo app do Instagram (kit da semana 1) enquanto o GitHub não está ligado."
+      "nota": "Aprovado na rodada 2. O dono pediu em 30/11: \"poste o carrossel das 12\" (robô)."
     },
     {
       "id": "caixa-preta-1",
