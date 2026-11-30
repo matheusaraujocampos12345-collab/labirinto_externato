@@ -137,6 +137,43 @@ const CONFIG = {
     atualiza();
   })();
 
+  /* ── o que está incluso: a luz desce pela lista e acende cada item ── */
+  (function luzIncluso() {
+    const lista = $('.incluso');
+    if (!lista) return;
+    const itens = $$('li', lista);
+    const CENTRO = 31.5; // meio do losango, contado do topo de cada item
+    let a = 0, b = 0;
+    function mede() {
+      a = itens[0].offsetTop + CENTRO;
+      b = itens[itens.length - 1].offsetTop + CENTRO;
+      lista.style.setProperty('--luz-topo', `${a}px`);
+      lista.style.setProperty('--luz-altura', `${b - a}px`);
+    }
+    mede();
+    if (reduz || !('IntersectionObserver' in window)) {
+      lista.style.setProperty('--luz-p', 1);
+      lista.style.setProperty('--luz-on', 1);
+      itens.forEach((li) => li.classList.add('aceso'));
+      return;
+    }
+    let pedido = 0, perto = false;
+    function quadro() {
+      pedido = 0;
+      const topo = lista.getBoundingClientRect().top;
+      // a ponta da luz acompanha 62% da altura da tela
+      const bruto = (window.innerHeight * 0.62 - (topo + a)) / Math.max(1, b - a);
+      const p = Math.min(1, Math.max(0, bruto));
+      lista.style.setProperty('--luz-p', p.toFixed(4));
+      lista.style.setProperty('--luz-on', bruto > -0.02 ? 1 : 0);
+      itens.forEach((li) => li.classList.toggle('aceso', bruto * (b - a) >= li.offsetTop + CENTRO - a - 1));
+    }
+    const pede = () => { if (perto && !pedido) pedido = requestAnimationFrame(quadro); };
+    new IntersectionObserver((en) => { perto = en[0].isIntersecting; pede(); }, { rootMargin: '25% 0px' }).observe(lista);
+    window.addEventListener('scroll', pede, { passive: true });
+    window.addEventListener('resize', () => { mede(); pede(); });
+  })();
+
   /* ── blocos entram suaves (só os que começam fora da tela) ── */
   if (!reduz && 'IntersectionObserver' in window) {
     const ioB = new IntersectionObserver((en) => {
