@@ -15,7 +15,7 @@
   // ---------- textos fixos ----------
   document.title = `${C.nome} · ${C.local_curto || C.local}`;
   $('[data-descricao]').setAttribute('content', T.chamada || '');
-  const marcaHtml = C.logo ? `<img src="${C.logo}" alt="${esc(C.nome)}">` : `<span>${esc(C.nome_curto)}<small>${esc(C.tipo)}</small></span>`;
+  const marcaHtml = `<span>${esc(C.nome_curto)}<small>${esc(C.tipo)}</small></span>`; // no topo, o nome escrito (o logo vai no rodapé)
   $('[data-marca]').innerHTML = marcaHtml;
   $('[data-rodape-marca]').innerHTML = C.logo ? `<img src="${C.logo}" alt=""><span>${esc(C.nome)}</span>` : `<span>${esc(C.nome)}</span>`;
   $('[data-local]').textContent = C.local;
@@ -78,7 +78,7 @@
     folhaE.style.transform = `translateX(${(-a * 6).toFixed(2)}%) rotateY(${(-a * 108).toFixed(2)}deg)`;
     folhaD.style.transform = `translateX(${(a * 6).toFixed(2)}%) rotateY(${(a * 108).toFixed(2)}deg)`;
     fresta.style.opacity = (1 - suave(0.02, 0.3, a)).toFixed(3);
-    placa.style.opacity = (1 - suave(0.05, 0.3, a)).toFixed(3);
+    placa.style.opacity = (1 - suave(0.3, 0.5, a)).toFixed(3);
     dica.style.opacity = (1 - suave(0.4, 0.6, a)).toFixed(3);
     const kb = (t / 1000) % 40;
     fotoHeroi.style.transform = `scale(${(1.28 - 0.2 * a + 0.004 * kb).toFixed(4)}) translateY(${(q * 4).toFixed(2)}%)`;

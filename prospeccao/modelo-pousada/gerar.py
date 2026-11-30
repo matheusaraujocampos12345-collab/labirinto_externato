@@ -280,8 +280,10 @@ def montar(u):
 # ---------------------------------------------------------------- entregar
 class Servidor:
     def __init__(self, raiz):
-        handler = partial(http.server.SimpleHTTPRequestHandler, directory=raiz)
-        handler.log_message = lambda *a: None
+        class Quieto(http.server.SimpleHTTPRequestHandler):
+            def log_message(self, *a):
+                pass
+        handler = partial(Quieto, directory=raiz)
         socketserver.TCPServer.allow_reuse_address = True
         self.srv = socketserver.ThreadingTCPServer(('127.0.0.1', 0), handler)
         self.porta = self.srv.server_address[1]
