@@ -5,6 +5,7 @@
 - Prefere que o Claude **faça as coisas por ele**. Quando algo depende dele (logins, contas), precisa de passo a passo bem simples, com os nomes exatos dos botões.
 - Usa **Mac**. Para mandar print: ⌘ + Control + Shift + 4 e depois ⌘ + V na conversa. Se não conseguir, pode tirar foto da tela com o celular ou descrever o que aparece.
 - Explique sem termos técnicos. Não despeje listas enormes: vá direto ao próximo passo.
+- **Todas as mensagens em português do Brasil, sempre**, inclusive avisos curtos de andamento ou de salvamento. Ele pediu para nunca mandar mensagem em inglês (30/11).
 
 ## Do que ele gostou
 - O vídeo de 30 s com o conceito "todos os sites parecem iguais → barreira rompida".
