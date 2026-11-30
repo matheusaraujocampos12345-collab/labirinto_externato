@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const [url, entrega, medidasArq] = process.argv.slice(2);
-const b = await chromium.launch();
+const b = await chromium.launch({ args: ['--lang=pt-BR'] });
 const erros = [];
 
 // 1. medidas na tela do vídeo

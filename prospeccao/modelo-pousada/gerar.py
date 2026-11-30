@@ -368,7 +368,7 @@ async function toque(page, sel) {{
 }}
 const escrever = (page, sel, txt) => page.evaluate(([s, v]) => {{ const el = document.querySelector(s); el.value = v; el.dispatchEvent(new Event('input', {{ bubbles: true }})); }}, [sel, txt]);
 export default {{
-  pasta: 'previas/{u}/site', largura: 432, altura: 768, escala: 2.5, fps: 30, duracao: {dur}, aquecer: 60,
+  pasta: 'previas/{u}/site', largura: 432, altura: 768, escala: 2.5, fps: 30, duracao: {dur}, aquecer: 60, argsNavegador: ['--lang=pt-BR'],
   saida: 'previas/{u}/.quadros/demo',
   css: `.toque {{ position: fixed; z-index: 99; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgba(255,255,255,.18); box-shadow: 0 0 0 2px rgba(255,255,255,.95), 0 6px 16px rgba(0,0,0,.35); pointer-events: none; animation: toque .65s ease-out forwards; }}
     @keyframes toque {{ 0% {{ transform: scale(.4); opacity: 0; }} 25% {{ transform: scale(1); opacity: 1; }} 100% {{ transform: scale(1.45); opacity: 0; }} }}`,

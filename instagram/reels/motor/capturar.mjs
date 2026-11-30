@@ -66,7 +66,7 @@ await new Promise((r) => servidor.listen(0, '127.0.0.1', r));
 // cfg.url grava um site publicado (só navegação e rolagem); senão, a pasta local cfg.pasta
 const url = cfg.url || `http://127.0.0.1:${servidor.address().port}/${cfg.pasta}/${cfg.pagina ?? 'index.html'}`;
 
-const browser = await playwright.chromium.launch({ args: ['--font-render-hinting=none', '--hide-scrollbars'] });
+const browser = await playwright.chromium.launch({ args: ['--font-render-hinting=none', '--hide-scrollbars', ...(cfg.argsNavegador || [])] });
 const contexto = await browser.newContext({
   viewport: { width: cfg.largura, height: cfg.altura },
   deviceScaleFactor: cfg.escala,
