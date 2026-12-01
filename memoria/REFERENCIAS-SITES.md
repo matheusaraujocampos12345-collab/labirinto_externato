@@ -47,6 +47,41 @@ Viagens de luxo para a Antártida. Foi Site do Dia no Awwwards em 09/2026. Feito
 - Marca gigante no rodapé.
 - Combina demais com **pousadas, hotéis, arquitetura e clínicas**.
 
+## Crav Burgers (crav-burgers.vercel.app) · estudado em 01/12/2026
+Conceito de hamburgueria feito pela Anyflow. Foi Site do Dia no Awwwards em 06/2026. Feito em Next.js. O dono achou "forçado", mas gosta do lado extrovertido. As fotos da rolagem estão em `previas/_referencias/crav/`, fora do git.
+
+### Estética
+- **Três cores fortes em blocos:** creme, vermelho vivo e amarelo, com texto quase preto. Cada seção tem uma cor.
+- **Letras divertidas:** uma condensada brincalhona (Mouse Memoirs) nos títulos e uma "gordinha" (Modak) no logo gigante.
+- **Figurinhas:**
+  - um hambúrguer com olhos de desenho e luvas de mascote;
+  - um personagem retrô;
+  - etiquetas tortas ("Smashed fresh", "Bold flavor");
+  - ingredientes recortados com borda branca.
+- **Fotos de gente comendo**, em cartões levemente tortos, como polaroides espalhadas.
+
+### Animações
+1. **Ingredientes flutuando** em volta dos títulos (alface, tomate, queijo e carne), com profundidade.
+2. **Divisões em onda** entre as seções coloridas, como molho escorrendo.
+3. **Avião seguindo uma linha tracejada** entre fotos de cidades (Berlim, Londres, Nova York, Sydney, Tóquio).
+4. **Carregamento e troca de página animados**, e um rodapé com o logo gigante e ingredientes saindo de trás.
+5. O hambúrguer-mascote da abertura, com os olhos.
+
+### Por que ficou "forçado"
+- Tudo grita ao mesmo tempo: figurinha, mascote, etiqueta, ingrediente voando e três cores fortes, em todas as seções.
+- As fotos são de banco de imagem, então não parecem de uma hamburgueria de verdade.
+
+### Versão "extrovertida na dose certa" para a MACH
+- **Um momento divertido por seção, no máximo:**
+  - o mascote só na abertura;
+  - uma ou duas etiquetas tortas na página inteira.
+- **Ondas entre as seções** na cor do cliente: é barato e alegre.
+- **Ingredientes flutuando só em volta do título principal**, com movimento leve.
+- **Um objeto seguindo uma linha tracejada**, com sentido para o cliente. Exemplo: a moto de entrega da One Burguer.
+- **Logo gigante no rodapé** com um detalhe espiando.
+- **Fotos reais do cliente**, nunca de banco de imagem.
+- Bom para **hamburgueria, açaí, sorveteria, pizzaria e festa infantil**.
+
 ## Modelo "Explore os detalhes" (página de um notebook de uma grande marca de tecnologia) · estudado em 01/12/2026
 
 Só como referência de interação. Pela regra da marca, nada de nome, logo ou produto dessa empresa nas peças da MACH: aproveitamos só a técnica. As fotos da sequência estão em `previas/_referencias/explore-detalhes/`, fora do git.
