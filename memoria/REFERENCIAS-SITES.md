@@ -2,9 +2,49 @@
 
 Estudos de sites que o dono indicou. Nada é copiado: anotamos a técnica e a ideia, e a MACH refaz do zero, com a identidade de cada cliente.
 
+## Modelo "Explore os detalhes" (página de um notebook de uma grande marca de tecnologia) · estudado em 01/12/2026
+
+Só como referência de interação. Pela regra da marca, nada de nome, logo ou produto dessa empresa nas peças da MACH: aproveitamos só a técnica. As fotos da sequência estão em `previas/_referencias/explore-detalhes/`, fora do git.
+
+### Como funciona
+- **Palco:** uma foto grande num retângulo de cantos bem arredondados, com fundo cinza claro e uma foto inicial do produto.
+- **Lista de pílulas:**
+  - no computador, fica à esquerda, em coluna; no celular, vira uma fileira embaixo da foto, que corre para o lado;
+  - cada pílula tem um "+" dentro de um círculo e um nome curto (Cores, Durabilidade, Tela…).
+- **Ao tocar numa pílula:**
+  - ela **cresce e vira um balão** de vidro fosco, no mesmo lugar, e empurra as pílulas de baixo;
+  - o texto aparece depois que o balão já cresceu: um título em negrito e duas ou três linhas;
+  - **a foto do palco troca** por uma foto daquele detalhe, com uma passagem suave;
+  - aparecem **setas** para o anterior e o próximo (em cima e embaixo no computador, dos lados no celular) e um **"×"** no canto do palco;
+  - ao fechar, o balão encolhe de volta para a pílula e volta a foto inicial.
+- **No celular:** o balão nasce da pílula tocada e ocupa a parte de baixo da foto, entre as duas setas.
+
+### Medidas e tempos tirados da página
+- **Pílula:**
+  - 56 px de altura e cantos de 28 px (meia altura);
+  - vidro fosco com desfoque de 20 px;
+  - nome com letra de 17 px em seminegrito.
+- **Balão aberto:** cerca de 420 × 180 px no computador.
+- **Tempos:**
+  - a casca do balão cresce em uns 0,4 s, com saída suave;
+  - o texto aparece com 0,25 s de atraso e leva 0,6 s;
+  - o nome da pílula some e volta em 0,4 s, com 0,35 s de atraso.
+
+### Por que funciona
+- Mostra muita informação sem poluir: a pessoa abre só o que quer ver.
+- O balão nasce do próprio botão, então a pessoa sabe de onde veio e para onde volta.
+- A foto conversa com o texto: cada detalhe tem a sua imagem.
+
+### Onde a MACH pode usar (do nosso jeito, com a identidade de cada cliente)
+- **Hamburgueria:** os ingredientes do lanche (pão, blend, queijo, molho), com foto de cada um.
+- **Pousada:** "conheça o chalé" (lareira, hidromassagem, vista, café da manhã).
+- **Arena ou clube:** a estrutura (quadras de areia, refletores, área coberta, campo de FUT7).
+- **Cake designer ou confeitaria:** o acabamento de um bolo (bico, pérolas, recheio).
+- **Clínica:** os procedimentos, um por pílula.
+
 ## Lavva · Fogo e Carne (lavva.com.br) · estudado em 01/12/2026
 
-Restaurante de churrasco coreano em São Paulo. O site foi feito no **Wix** (crédito: Projettare Design). Estudo feito no navegador do Claude, rolando a página no computador e no celular e gravando a rolagem. O Firecrawl não está conectado nesta sessão.
+Restaurante de churrasco coreano em São Paulo. O site foi feito no **Wix** (crédito: Projettare Design). Estudo feito no navegador do Claude, rolando a página no computador e no celular e gravando a rolagem. O Firecrawl não está conectado nesta sessão. As fotos da rolagem estão em `previas/_referencias/lavva/`, fora do git.
 
 ### Estética
 - **Cinema no escuro.**
