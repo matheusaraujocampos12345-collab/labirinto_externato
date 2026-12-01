@@ -10,6 +10,13 @@ Estudos de sites que o dono indicou. Nada é copiado: anotamos a técnica e a id
   - Gosta da ideia de um site **mais extrovertido**, mas na dose certa.
   - Um toque divertido por seção, não o site inteiro gritando.
 
+## Estudos práticos (01/12)
+- Fizemos duas páginas-demonstração aplicando as versões leves abaixo:
+  - "sofisticado leve", com as fotos da Casa Bonita;
+  - "extrovertido na dose certa", com as fotos da One Burguer.
+- Ficam em `previas/_estilos/`, fora do git, com vídeos e telas em `entrega/`.
+- Servem de ponto de partida para os próximos modelos da MACH.
+
 ## White Desert (white-desert.com) · estudado em 01/12/2026
 Viagens de luxo para a Antártida. Foi Site do Dia no Awwwards em 09/2026. Feito em Next.js, com rolagem suave (Lenis) e um pouco de WebGL (OGL). As fotos da rolagem estão em `previas/_referencias/white-desert/`, fora do git.
 
