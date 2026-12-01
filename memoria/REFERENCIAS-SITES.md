@@ -2,6 +2,51 @@
 
 Estudos de sites que o dono indicou. Nada é copiado: anotamos a técnica e a ideia, e a MACH refaz do zero, com a identidade de cada cliente.
 
+## Gosto do dono (01/12)
+- **White Desert: "gostei muito, muito mesmo".**
+  - Quer usar algumas coisas dele, mas numa versão **leve**, nada "pesado e monstruoso".
+  - É a referência de sofisticação da MACH.
+- **Crav Burgers: achou "muito forçado".**
+  - Gosta da ideia de um site **mais extrovertido**, mas na dose certa.
+  - Um toque divertido por seção, não o site inteiro gritando.
+
+## White Desert (white-desert.com) · estudado em 01/12/2026
+Viagens de luxo para a Antártida. Foi Site do Dia no Awwwards em 09/2026. Feito em Next.js, com rolagem suave (Lenis) e um pouco de WebGL (OGL). As fotos da rolagem estão em `previas/_referencias/white-desert/`, fora do git.
+
+### Estética
+- **Claro e arejado:** fundo branco ou cinza bem claro, com **linhas verticais finas de grade** atravessando a página, como uma revista.
+- **Letras:**
+  - uma condensada enorme em caixa alta para as palavras-chave ("ANTARCTICA");
+  - uma **serifada elegante em itálico** para os nomes das viagens;
+  - uma sem serifa pequena para os detalhes.
+  - É a mistura de condensada, itálico serifado e texto pequeno.
+- **Cores frias com um único acento laranja:** a aba fixa na lateral direita ("Enquire") é laranja e fica sempre à vista. É o mesmo princípio da MACH: um laranja só.
+- **Fotos aéreas como textura:** o gelo rachado vira fundo de seção, com cartões flutuando por cima.
+- **Toque pessoal:** uma frase do fundador com **assinatura à mão**.
+- **Números que contam a viagem:** um mapa escuro com a rota, mais "05:30 hrs · 4.220 km · −5 °C".
+- **A marca gigante** ocupa a largura toda no rodapé.
+
+### Animações
+1. **Revelações lentas e elegantes:** os blocos aparecem em 1,4 s, com suavidade.
+2. **Texto que "acende" com a rolagem:** o parágrafo começa cinza-claro e escurece linha por linha enquanto a pessoa lê.
+3. **Títulos gigantes que se dissolvem na névoa** da foto, com a palavra meio por trás da paisagem.
+4. **Faixa de foto com efeito de profundidade** (parallax alto).
+5. **Persiana:** a foto se divide em tiras verticais que deslizam e revelam a próxima.
+6. **Cartões dos acampamentos** entrando de lado, presos na tela, por cima da textura de gelo.
+7. **Mapa preso na tela:** a rota se desenha e os números trocam enquanto se rola.
+
+### Versão leve para a MACH (sem WebGL e sem vídeo pesado)
+- Grade de linhas finas no fundo: custa quase nada e já dá ar de revista.
+- Texto que acende com a rolagem nos parágrafos importantes.
+- Palavra gigante na abertura, com a foto "comendo" a parte de baixo (degradê em vez de 3D).
+- Mistura de letras: condensada, itálico serifado e texto pequeno.
+- Aba fixa de ação na lateral, na cor de acento do cliente ("Reservar", "Pedir").
+- Persiana de tiras para trocar fotos.
+- Números da experiência. Exemplos: para uma pousada, "2h10 do aeroporto · 95 km · 18 °C de manhã"; para uma arena, "2 unidades · 5 modalidades".
+- Frase do dono com assinatura (já usamos na prévia da Nattalia).
+- Marca gigante no rodapé.
+- Combina demais com **pousadas, hotéis, arquitetura e clínicas**.
+
 ## Modelo "Explore os detalhes" (página de um notebook de uma grande marca de tecnologia) · estudado em 01/12/2026
 
 Só como referência de interação. Pela regra da marca, nada de nome, logo ou produto dessa empresa nas peças da MACH: aproveitamos só a técnica. As fotos da sequência estão em `previas/_referencias/explore-detalhes/`, fora do git.
