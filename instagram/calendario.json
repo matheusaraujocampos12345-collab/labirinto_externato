@@ -112,9 +112,12 @@
         "instagram/posts/raio-x-primeira-tela/slide-08.jpg"
       ],
       "legenda": "Antes de ler uma palavra, o cliente já decidiu se fica.\nSua primeira tela passa no raio-X? Salve e confira.\n\n#siteparaempresa #criacaodesites #webdesign",
-      "modo": "manual",
-      "status": "agendado",
-      "nota": "Aprovado na rodada 2. Agendar pelo app do Instagram (kit da semana 1) enquanto o GitHub não está ligado."
+      "modo": "auto",
+      "status": "publicado",
+      "nota": "Aprovado na rodada 2. O dono pediu em 30/11: \"poste o carrossel das 12\" (robô).",
+      "publicado_em": "2026-11-30T15:27:48.463Z",
+      "media_id": "18097082306185332",
+      "permalink": "https://www.instagram.com/p/DgXubt-jqiv/"
     },
     {
       "id": "caixa-preta-1",
@@ -144,7 +147,7 @@
     },
     {
       "id": "checklist-contratar-site",
-      "data": "2026-12-01T19:00:00-03:00",
+      "data": "2026-11-25T12:00:00-03:00",
       "tipo": "carrossel",
       "arquivos": [
         "instagram/posts/checklist-contratar-site/slide-01.jpg",
@@ -159,9 +162,12 @@
         "instagram/posts/checklist-contratar-site/slide-10.jpg"
       ],
       "legenda": "Site bom se descobre antes de pagar, não depois.\nSalve para a hora de fechar. E manda para o sócio.\n\n#siteparaempresa #criacaodesites #pequenasempresas",
-      "modo": "manual",
-      "status": "agendado",
-      "nota": "Aprovado na rodada 2. Agendar pelo app do Instagram (kit da semana 1) enquanto o GitHub não está ligado."
+      "modo": "auto",
+      "status": "publicado",
+      "nota": "Antecipado para 25/11 ao meio-dia (o dono deixou o Claude escolher). O espaço de 01/12 19h ficou livre.",
+      "publicado_em": "2026-11-25T15:01:06.094Z",
+      "media_id": "17924714394451572",
+      "permalink": "https://www.instagram.com/p/DgKzZuKDSjs/"
     },
     {
       "id": "parallax-30s",
@@ -252,13 +258,13 @@
       "data": "2026-11-23T19:00:00-03:00",
       "tipo": "reels",
       "modo": "manual",
-      "status": "agendado",
+      "status": "publicado",
       "arquivos": [
         "instagram/reels/i12-padaria-em-uso.mp4"
       ],
       "capa": "instagram/reels/i12-capa.jpg",
       "legenda": "Esse ninguém confunde com template.\nDo pão saindo do forno ao panetone encomendado, em 47 segundos.\nPadaria fictícia. Site de verdade. Chama no direct.\n\n#siteparapadaria #sitesobmedida #siteanimado",
-      "nota": "Vídeo completo de uso (47 s). O dono posta hoje pelo app, com música, logo depois do manifesto do meio-dia."
+      "nota": "Vídeo completo de uso (47 s). O dono posta hoje pelo app, com música, logo depois do manifesto do meio-dia. Publicado pelo dono em 23/11 às 21h37."
     }
   ]
 }
