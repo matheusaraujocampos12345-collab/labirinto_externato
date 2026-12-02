@@ -415,3 +415,16 @@ O dono pediu voz de IA e um fundo com mais informação ("muito pobre, não vai 
 | fecho | COMENTA INSTA | alguém comenta INSTA; "NA SUA DM!" | "Comenta INSTA que eu te mostro como fica o seu." |
 
 Os nomes dos concorrentes na busca (Doce Ponto, Casa do Bolo, Doces da Vila) são inventados.
+
+## i25 · Boneco 04: o botão de WhatsApp perfeito (≈23 s)
+
+`i25-boneco-botao-de-whatsapp.mp4` · série do boneco às 19h. Mesma base do i23 (`cenas/i25.js`), voz Faber (`voz/i25/`). Palavra de pedido: **ZAP**. Empresa fictícia (Doceria Laço); o ícone de conversa é genérico, sem o logo do aplicativo.
+
+| Parte | Faixa | No estúdio | Fala |
+|---|---|---|---|
+| abertura | SEU BOTÃO PERDE PEDIDO | a página da doceria rola e nenhum botão aparece; etiquetas "cadê o botão?" e "pedido perdido" | "Seu botão de WhatsApp pode estar perdendo pedido." |
+| 1 | 1. SEMPRE À VISTA | o boneco procura com a lupa; o único contato é um ícone minúsculo no rodapé; uma barra fixa sobe e fica, e a zona do polegar acende | "Primeiro: ele precisa estar sempre à vista. Fixo embaixo, onde o dedo alcança." |
+| 2 | 2. DIGA O QUE FAZ | só um ícone redondo, com "?"; um botão 3D despenca e vira de ícone para "PEDIR"; o ícone se abre em "Pedir bolo no WhatsApp" | "Segundo: diga o que o botão faz. Pedir pelo WhatsApp fala mais que um ícone sozinho." |
+| 3 | 3. MENSAGEM PRONTA | o toque abre a conversa com a mensagem já escrita ("Quero 1 bolo de brigadeiro para sábado, 20 pessoas."); o boneco aperta enviar | "Terceiro: a mensagem já vai escrita. O cliente só aperta enviar." |
+| MACH | O BOTÃO QUE TRAZ PEDIDO | Λ acende; notificação "Novo pedido"; checklist "sempre à vista", "diz o que faz", "mensagem pronta" | "A MACH faz o botão que traz pedido." |
+| fecho | COMENTA ZAP | alguém comenta ZAP; "NA SUA DM!" | "Comenta ZAP que eu olho o seu." |

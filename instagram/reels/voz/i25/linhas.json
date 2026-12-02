@@ -1,0 +1,259 @@
+{
+ "duracao": 22.735,
+ "fps": 30,
+ "linhas": [
+  {
+   "texto": "Seu botão de WhatsApp pode estar perdendo pedido.",
+   "ini": 0.3,
+   "fim": 2.73,
+   "destaque": "perdendo",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 0.3,
+     "texto": "Seu botão"
+    },
+    {
+     "t": 0.777,
+     "texto": "de WhatsApp"
+    },
+    {
+     "t": 1.342,
+     "texto": "pode"
+    },
+    {
+     "t": 1.602,
+     "texto": "estar"
+    },
+    {
+     "t": 1.906,
+     "texto": "perdendo"
+    },
+    {
+     "t": 2.34,
+     "texto": "pedido."
+    }
+   ]
+  },
+  {
+   "texto": "Primeiro: ele precisa estar sempre à vista.",
+   "ini": 3.33,
+   "fim": 5.675,
+   "destaque": "vista.",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 3.33,
+     "texto": "Primeiro: ele"
+    },
+    {
+     "t": 4.048,
+     "texto": "precisa"
+    },
+    {
+     "t": 4.478,
+     "texto": "estar"
+    },
+    {
+     "t": 4.813,
+     "texto": "sempre à"
+    },
+    {
+     "t": 5.292,
+     "texto": "vista."
+    }
+   ]
+  },
+  {
+   "texto": "Fixo embaixo, onde o dedo alcança.",
+   "ini": 5.925,
+   "fim": 7.712,
+   "destaque": "dedo",
+   "secao": false,
+   "pedacos": [
+    {
+     "t": 5.925,
+     "texto": "Fixo"
+    },
+    {
+     "t": 6.193,
+     "texto": "embaixo,"
+    },
+    {
+     "t": 6.64,
+     "texto": "onde o"
+    },
+    {
+     "t": 6.997,
+     "texto": "dedo"
+    },
+    {
+     "t": 7.265,
+     "texto": "alcança."
+    }
+   ]
+  },
+  {
+   "texto": "Segundo: diga o que o botão faz.",
+   "ini": 8.312,
+   "fim": 10.097,
+   "destaque": "faz.",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 8.312,
+     "texto": "Segundo:"
+    },
+    {
+     "t": 8.782,
+     "texto": "diga o"
+    },
+    {
+     "t": 9.158,
+     "texto": "que o"
+    },
+    {
+     "t": 9.486,
+     "texto": "botão"
+    },
+    {
+     "t": 9.815,
+     "texto": "faz."
+    }
+   ]
+  },
+  {
+   "texto": "Pedir pelo WhatsApp fala mais que um ícone sozinho.",
+   "ini": 10.347,
+   "fim": 12.559,
+   "destaque": "ícone",
+   "secao": false,
+   "pedacos": [
+    {
+     "t": 10.347,
+     "texto": "Pedir"
+    },
+    {
+     "t": 10.609,
+     "texto": "pelo"
+    },
+    {
+     "t": 10.834,
+     "texto": "WhatsApp"
+    },
+    {
+     "t": 11.209,
+     "texto": "fala"
+    },
+    {
+     "t": 11.434,
+     "texto": "mais que"
+    },
+    {
+     "t": 11.809,
+     "texto": "um ícone"
+    },
+    {
+     "t": 12.184,
+     "texto": "sozinho."
+    }
+   ]
+  },
+  {
+   "texto": "Terceiro: a mensagem já vai escrita.",
+   "ini": 13.159,
+   "fim": 15.16,
+   "destaque": "escrita.",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 13.159,
+     "texto": "Terceiro: a"
+    },
+    {
+     "t": 13.809,
+     "texto": "mensagem já"
+    },
+    {
+     "t": 14.46,
+     "texto": "vai escrita."
+    }
+   ]
+  },
+  {
+   "texto": "O cliente só aperta enviar.",
+   "ini": 15.41,
+   "fim": 16.811,
+   "destaque": "enviar.",
+   "secao": false,
+   "pedacos": [
+    {
+     "t": 15.41,
+     "texto": "O cliente"
+    },
+    {
+     "t": 15.907,
+     "texto": "só aperta"
+    },
+    {
+     "t": 16.405,
+     "texto": "enviar."
+    }
+   ]
+  },
+  {
+   "texto": "A MACH faz o botão que traz pedido.",
+   "ini": 17.411,
+   "fim": 19.072,
+   "destaque": "pedido.",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 17.411,
+     "texto": "A MACH"
+    },
+    {
+     "t": 17.735,
+     "texto": "faz o"
+    },
+    {
+     "t": 18.019,
+     "texto": "botão que"
+    },
+    {
+     "t": 18.465,
+     "texto": "traz"
+    },
+    {
+     "t": 18.708,
+     "texto": "pedido."
+    }
+   ]
+  },
+  {
+   "texto": "Comenta ZAP que eu olho o seu.",
+   "ini": 19.672,
+   "fim": 21.235,
+   "destaque": "ZAP",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 19.672,
+     "texto": "Comenta ZAP"
+    },
+    {
+     "t": 20.253,
+     "texto": "que eu"
+    },
+    {
+     "t": 20.61,
+     "texto": "olho o"
+    },
+    {
+     "t": 20.967,
+     "texto": "seu."
+    }
+   ]
+  }
+ ]
+}

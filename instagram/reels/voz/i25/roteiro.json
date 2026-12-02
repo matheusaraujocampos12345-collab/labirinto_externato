@@ -1,0 +1,14 @@
+{
+  "fps": 30, "inicio": 0.3, "fim": 1.3,
+  "linhas": [
+    {"texto": "Seu botão de WhatsApp pode estar perdendo pedido.", "fala": "Seu botão de uótsap pode estar perdendo pedido.", "destaque": "perdendo", "secao": true},
+    {"texto": "Primeiro: ele precisa estar sempre à vista.", "destaque": "vista.", "secao": true},
+    {"texto": "Fixo embaixo, onde o dedo alcança.", "destaque": "dedo"},
+    {"texto": "Segundo: diga o que o botão faz.", "destaque": "faz.", "secao": true},
+    {"texto": "Pedir pelo WhatsApp fala mais que um ícone sozinho.", "fala": "Pedir pelo uótsap fala mais que um ícone sozinho.", "destaque": "ícone"},
+    {"texto": "Terceiro: a mensagem já vai escrita.", "destaque": "escrita.", "secao": true},
+    {"texto": "O cliente só aperta enviar.", "destaque": "enviar."},
+    {"texto": "A MACH faz o botão que traz pedido.", "fala": "A Mák faz o botão que traz pedido.", "destaque": "pedido.", "secao": true},
+    {"texto": "Comenta ZAP que eu olho o seu.", "fala": "Comenta zap, que eu olho o seu.", "destaque": "ZAP", "secao": true, "pausa": 0.2}
+  ]
+}
