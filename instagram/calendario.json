@@ -223,9 +223,9 @@
       ],
       "capa": "instagram/reels/i03-capa.jpg",
       "legenda": "Padaria fictícia. Site de verdade.\nQual negócio ganha o próximo? Vota nos stories de domingo.\n\n#siteparapadaria #sitesobmedida #siteanimado",
-      "nota": "Aprovado na rodada 3 (23/11). Versão curta (18 s); o dono posta pelo app, com música.",
+      "nota": "Reserva. Em 02/12 às 19h entrou no lugar o boneco 04 (rotina v4).",
       "modo": "manual",
-      "status": "agendado"
+      "status": "rascunho"
     },
     {
       "id": "o-site-que-todo-mundo-tem",
@@ -265,6 +265,19 @@
       "capa": "instagram/reels/i12-capa.jpg",
       "legenda": "Esse ninguém confunde com template.\nDo pão saindo do forno ao panetone encomendado, em 47 segundos.\nPadaria fictícia. Site de verdade. Chama no direct.\n\n#siteparapadaria #sitesobmedida #siteanimado",
       "nota": "Vídeo completo de uso (47 s). O dono posta hoje pelo app, com música, logo depois do manifesto do meio-dia. Publicado pelo dono em 23/11 às 21h37."
+    },
+    {
+      "id": "boneco-04-botao-whatsapp",
+      "data": "2026-12-02T19:00:00-03:00",
+      "tipo": "reels",
+      "arquivos": [
+        "instagram/reels/i25-boneco-botao-de-whatsapp.mp4"
+      ],
+      "capa": "instagram/reels/i25-capa.jpg",
+      "legenda": "Cliente que procura o botão desiste do pedido.\nSempre à vista, dizendo o que faz e com a mensagem pronta.\nComenta ZAP que eu olho o seu.\n\n#botaowhatsapp #siteparanegocio #sitesobmedida",
+      "modo": "auto",
+      "status": "agendado",
+      "nota": "Boneco 04 (rotina v4, 19h). O dono pediu ao robô para postar (\"pode postar para mim\", 02/12). Já tem a voz, sem música."
     }
   ]
 }
