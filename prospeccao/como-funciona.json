@@ -1,0 +1,89 @@
+{
+  "slug": "como-funciona",
+  "legenda": "Passo a passo para mandar no WhatsApp a quem pergunta como funciona. Texto igual ao da seção 'Como funciona' do site da MACH.",
+  "slides": [
+    {
+      "tipo": "capa",
+      "eyebrow": "Como funciona",
+      "titulo": "Do primeiro oi\nao site no ar.",
+      "destaque": "site no ar",
+      "rodape": "4 passos →",
+      "checklist": [
+        "Conversa",
+        "Orçamento",
+        "Desenho e construção",
+        "No ar"
+      ]
+    },
+    {
+      "tipo": "passos",
+      "eyebrow": "Passo a passo",
+      "titulo": "Você acompanha tudo.",
+      "inicio": 1,
+      "passos": [
+        {
+          "titulo": "Conversa",
+          "texto": "Você conta o que o site precisa resolver."
+        },
+        {
+          "titulo": "Orçamento",
+          "texto": "Valor, prazo e páginas. Começa no seu ok."
+        },
+        {
+          "titulo": "Desenho e construção",
+          "texto": "Você vê as telas e pede ajustes."
+        },
+        {
+          "titulo": "No ar",
+          "texto": "Publicamos e entregamos os acessos."
+        }
+      ]
+    },
+    {
+      "tipo": "lista",
+      "eyebrow": "Em todo projeto",
+      "titulo": "O que já vem incluso.",
+      "itens": [
+        {
+          "titulo": "Feito para o celular",
+          "texto": "E ajustado para o tablet e o computador."
+        },
+        {
+          "titulo": "Animação sob medida",
+          "texto": "Movimento da sua marca, sem atrapalhar a leitura."
+        },
+        {
+          "titulo": "Carrega rápido",
+          "texto": "Imagens leves e animação só quando aparece na tela."
+        },
+        {
+          "titulo": "WhatsApp em um toque",
+          "texto": "O cliente fala com você de qualquer página."
+        },
+        {
+          "titulo": "Domínio e hospedagem",
+          "texto": "Registramos o endereço com você e colocamos no ar."
+        }
+      ]
+    },
+    {
+      "tipo": "texto",
+      "eyebrow": "Sem surpresa",
+      "titulo": "É tudo seu.",
+      "rotulo": "Combinado antes",
+      "texto": [
+        "Domínio, código e acessos ficam no seu nome.",
+        "O valor sai fechado no orçamento, antes de qualquer compromisso.",
+        "Tem uma data de lançamento? Conte na conversa, e o prazo é combinado com ela."
+      ],
+      "grande": true
+    },
+    {
+      "tipo": "chamada",
+      "titulo": "Vamos começar pela conversa?",
+      "texto": "Me conta o que o seu negócio faz e o que o site precisa resolver.",
+      "botao": "Responder por aqui",
+      "arroba": "@mach.sites"
+    }
+  ]
+}
