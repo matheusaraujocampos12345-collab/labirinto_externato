@@ -293,7 +293,7 @@
       "legenda": "Esse negócio não tinha site. Agora tem.\nComeçando pela casa: o site da MACH, do Instagram pro ar.\nSeu negócio é o próximo? Comenta SITE.\n\n#sitesobmedida #siteanimado #designdesites",
       "modo": "auto",
       "status": "publicado",
-      "nota": "Série \"Esse negócio não tinha site. Agora tem.\", EP. 01 (rotina v4, 12h). O dono pediu ao robô para postar (\"poste o video das 12\", 03/12). Sai sem música.",
+      "nota": "ERRO: post repetido. O dono já tinha postado o EP. 01 pelo app em 02/12, com música, e pediu \"o video das 12\" de 03/12 (um vídeo novo). O robô postou o mesmo vídeo de novo. Apagar este no app.",
       "publicado_em": "2026-12-03T15:08:59.406Z",
       "media_id": "18124549844088013",
       "permalink": "https://www.instagram.com/reel/Dgfan9luPkb/"
