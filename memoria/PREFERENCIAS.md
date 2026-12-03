@@ -37,6 +37,16 @@
 - Ele quer **voz de IA** nos vídeos do boneco (narração em português, voz masculina; padrão: Piper "faber").
 - Fundo vazio "não segura ninguém": o cenário precisa ter informação o tempo todo (telas que mudam com a fala, etiquetas, letreiro, movimento) e a câmera precisa cortar a cada frase.
 
+## Ganchos dos vídeos (03/12)
+O dono achou os ganchos fracos ("precisamos de algo melhores"). Regras para todo Reels daqui pra frente:
+- **Movimento e imagem no primeiro quadro.** Nada de texto em tela preta parada.
+- **Uma dor que o dono do negócio reconhece**, dita para ele: "Dono de hamburgueria, quantas vezes por dia você responde isso?".
+- **Afirmar, não hesitar.** "Seu cliente desiste no zoom", e não "pode estar perdendo".
+- **No máximo 7 palavras na tela no começo**, e nada de entregar o final logo de cara.
+- **O selo do episódio fica pequeno, no canto.** Nunca é a primeira coisa que aparece.
+- Gancho escolhido no EP. 02: **chuva de perguntas**. Os balões de cliente caem e se empilham, depois estouram, e entra "O site responde antes.". No site, cada pergunta é riscada quando a resposta aparece.
+- Na série, negócio fictício usa **fotos livres (Unsplash), nome e preços inventados**, e mostra "nome e fotos ilustrativos". Nada da marca real (pedido do dono em 03/12).
+
 ## Segurança
 - Nunca pedir senha no chat. Tokens só por formulário seguro.
 - Login do Facebook ou Instagram a partir de computador na nuvem é arriscado (a conta da Meta é nova). Prefira que ele mesmo clique no próprio Mac.
