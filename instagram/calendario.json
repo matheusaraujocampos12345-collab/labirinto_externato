@@ -179,8 +179,8 @@
       "capa": "instagram/reels/i05-capa.jpg",
       "legenda": "Parallax: camadas em velocidades diferentes. Dá profundidade sem pesar o site.\nQual termo eu explico na próxima?\n\n#webdesign #siteanimado #designdesites",
       "modo": "manual",
-      "status": "agendado",
-      "nota": "Aprovado na rodada 2. Agendar pelo app do Instagram (kit da semana 1) enquanto o GitHub não está ligado."
+      "status": "rascunho",
+      "nota": "Reserva. Em 02/12 a série \"Esse negócio não tinha site\" (rotina v4) tomou o horário das 12h."
     },
     {
       "id": "1-segundo-30-quadros",
@@ -281,6 +281,19 @@
       "publicado_em": "2026-12-02T22:12:05.570Z",
       "media_id": "18119979260042793",
       "permalink": "https://www.instagram.com/reel/DgdmQBYTIyg/"
+    },
+    {
+      "id": "serie-ep01-site-mach",
+      "data": "2026-12-03T12:00:00-03:00",
+      "tipo": "reels",
+      "arquivos": [
+        "instagram/reels/s01-ep01-site-mach.mp4"
+      ],
+      "capa": "instagram/reels/s01-ep01-capa.jpg",
+      "legenda": "Esse negócio não tinha site. Agora tem.\nComeçando pela casa: o site da MACH, do Instagram pro ar.\nSeu negócio é o próximo? Comenta SITE.\n\n#sitesobmedida #siteanimado #designdesites",
+      "modo": "auto",
+      "status": "agendado",
+      "nota": "Série \"Esse negócio não tinha site. Agora tem.\", EP. 01 (rotina v4, 12h). O dono pediu ao robô para postar (\"poste o video das 12\", 03/12). Sai sem música."
     }
   ]
 }
