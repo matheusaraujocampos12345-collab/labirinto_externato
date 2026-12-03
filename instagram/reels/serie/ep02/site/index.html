@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chapa Viva · hamburgueria (site de exemplo)</title>
+<link rel="stylesheet" href="fontes/fontes.css">
+<style>
+/* Site de exemplo da série (EP. 02), no estilo "extrovertido na dose certa" (aprendido no Crav, sem o exagero): blocos de cor da própria marca,
+   ondas de molho entre as seções, ingredientes flutuando só no título, uma etiqueta torta, polaroides que se espalham,
+   moto seguindo a linha tracejada e marca gigante no rodapé. Um momento divertido por seção, no máximo. */
+:root { --ouro: #E7B149; --creme: #F5E9D3; --carvao: #15110D; --tinta: #1A140E; --molho: #E5361F; --branco: #FFFDF8;
+  --titulo: 'Lilita One', 'Arial Black', sans-serif; --texto: 'Manrope', system-ui, sans-serif; --mola: cubic-bezier(.34, 1.56, .64, 1); --suave: cubic-bezier(.22, 1, .36, 1); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--carvao); color: var(--tinta); font: 500 16px/1.55 var(--texto); -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+img { display: block; max-width: 100%; }
+h1, h2, h3, p { margin: 0; }
+section, footer { position: relative; }
+.rotulo { display: inline-block; font: 800 12px/1 var(--texto); letter-spacing: .2em; text-transform: uppercase; }
+.titulo { font: 400 clamp(44px, 13vw, 110px)/.9 var(--titulo); letter-spacing: .005em; text-transform: uppercase; }
+.botao { display: inline-flex; align-items: center; gap: 10px; padding: 16px 24px; border-radius: 999px; border: 3px solid var(--tinta); background: var(--tinta); color: var(--creme);
+  font: 800 15px/1 var(--texto); text-decoration: none; box-shadow: 0 5px 0 rgba(0, 0, 0, .25); transition: transform .2s var(--mola); }
+.botao:active { transform: translateY(3px); box-shadow: 0 2px 0 rgba(0, 0, 0, .25); }
+.onda { position: absolute; left: 0; top: -1px; width: 100%; height: 34px; display: block; pointer-events: none; z-index: 2; }
+
+/* figurinhas: contorno branco grosso e sombra dura, como adesivo */
+.figura { position: absolute; z-index: 3; filter: drop-shadow(0 5px 0 rgba(26, 20, 14, .2)); pointer-events: none; }
+.figura svg { width: 100%; height: auto; overflow: visible; display: block; animation: boia var(--dur, 6s) ease-in-out var(--atraso, 0s) infinite alternate; }
+.figura .borda { stroke: var(--branco); stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+@keyframes boia { from { transform: translate(0, 0) rotate(var(--r0, -6deg)); } to { transform: translate(var(--dx, 4px), var(--dy, -10px)) rotate(var(--r1, 6deg)); } }
+
+/* 1. abertura (ouro): o único momento divertido é o recheio flutuando em volta do título */
+.heroi { background: var(--ouro); padding: 18px 20px 76px; min-height: 100vh; min-height: 100svh; overflow: hidden; }
+.barra { display: flex; justify-content: space-between; align-items: center; }
+.barra b { font: 400 20px/1 var(--titulo); text-transform: uppercase; }
+.barra a { font: 800 13px/1 var(--texto); color: var(--tinta); text-decoration: none; padding: 10px 16px; border: 2.5px solid var(--tinta); border-radius: 999px; }
+.heroi-grade { margin-top: 6vh; }
+.palco { position: relative; }
+.heroi h1 { position: relative; z-index: 2; font: 400 clamp(76px, 21.5vw, 190px)/.86 var(--titulo); text-transform: uppercase; }
+.heroi h1 span { display: block; opacity: 0; transform: translateY(40px) rotate(-4deg); transition: opacity .6s, transform .8s var(--mola); }
+.heroi h1 span:nth-child(2) { transition-delay: .12s; } .heroi h1 span:nth-child(3) { transition-delay: .24s; }
+.pronto .heroi h1 span { opacity: 1; transform: none; }
+.heroi .figura { opacity: 0; transform: scale(.3); transition: opacity .4s, transform .7s var(--mola); }
+.pronto .heroi .figura { opacity: 1; transform: none; }
+.f-alface { width: 31%; right: -2%; top: -6%; --r0: -10deg; --r1: 4deg; --dur: 6.5s; transition-delay: .5s !important; }
+.f-tomate { width: 22%; right: 31%; top: 34%; --r0: 8deg; --r1: -6deg; --dur: 5.2s; --atraso: -2s; transition-delay: .62s !important; }
+.f-queijo { width: 23%; right: 0%; top: 30%; --r0: -4deg; --r1: 10deg; --dur: 7s; --atraso: -1s; transition-delay: .74s !important; }
+.f-cebola { width: 15%; left: 54%; top: -21%; --r0: 0deg; --r1: 24deg; --dur: 5.8s; --atraso: -3s; transition-delay: .86s !important; }
+.heroi-texto > p { margin-top: 22px; font-size: 17px; font-weight: 600; max-width: 19em; }
+.prato { width: min(76vw, 460px); aspect-ratio: 1; margin: 36px auto 0; border-radius: 50%; overflow: hidden; border: 4px solid var(--tinta); box-shadow: 10px 10px 0 var(--tinta);
+  opacity: 0; transform: translateY(60px) rotate(-12deg); transition: opacity .6s .35s, transform 1s .35s var(--mola); }
+.pronto .prato { opacity: 1; transform: none; }
+.prato img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.12); }
+.heroi .botao { margin-top: 22px; }
+
+/* 2. o mais pedido (creme): o momento divertido é a etiqueta torta que "cola" na foto */
+.pedido { background: var(--creme); padding: 92px 20px 96px; }
+.pedido .rotulo { color: var(--molho); }
+.pedido h2 { margin: 12px 0 14px; }
+.pedido > p { max-width: 30em; font-size: 17px; }
+.foto-dura { position: relative; margin: 34px 6px 0 0; }
+.foto-dura img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 4px solid var(--tinta); border-radius: 26px; box-shadow: 10px 10px 0 var(--ouro), 10px 10px 0 4px var(--tinta); }
+.etiqueta { position: absolute; left: -6px; top: -22px; padding: 12px 18px 10px; background: var(--molho); color: var(--branco); border: 3px solid var(--branco);
+  font: 400 24px/1 var(--titulo); text-transform: uppercase; letter-spacing: .02em; border-radius: 10px; box-shadow: 0 5px 0 rgba(26, 20, 14, .25);
+  transform: rotate(-8deg) scale(1.9); opacity: 0; transition: transform .55s var(--mola), opacity .2s; }
+.etiqueta.colou { transform: rotate(-8deg); opacity: 1; }
+.pedido .extra { margin-top: 30px; display: flex; flex-wrap: wrap; gap: 10px 22px; font-weight: 700; }
+.pedido .extra span::before { content: '●'; color: var(--ouro); margin-right: 8px; }
+
+/* 3. cardápio (carvão): o momento divertido são as polaroides que se espalham com a rolagem */
+.mesa { background: var(--carvao); color: var(--creme); height: 240vh; }
+.mesa-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr; padding: 70px 20px 24px; }
+.mesa .rotulo { color: var(--ouro); }
+.mesa h2 { margin-top: 10px; color: var(--creme); }
+.cartas { position: relative; }
+.polaroide { position: absolute; left: 50%; top: 50%; width: var(--carta-w, min(40vw, 250px)); margin: 0; padding: 9px 9px 0; background: var(--branco); border-radius: 6px; box-shadow: 0 18px 40px rgba(0, 0, 0, .45);
+  transform: translate(-50%, -50%) translate(var(--x, 0), var(--y, 0)) rotate(var(--rot, 0deg)); will-change: transform; }
+.polaroide img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
+.polaroide figcaption { padding: 9px 2px 11px; font: 400 clamp(14px, calc(var(--carta-w, 200px) * .115), 24px)/1 var(--titulo); white-space: nowrap; text-transform: uppercase; color: var(--tinta); text-align: center; }
+
+/* 4. entrega (ouro): o momento divertido é a moto seguindo a linha tracejada */
+.entrega { background: var(--ouro); padding: 92px 20px 90px; }
+.entrega h2 { margin: 12px 0 8px; }
+.trajeto { position: relative; max-width: 420px; margin: 30px auto 0; }
+.trajeto svg { width: 100%; height: auto; display: block; overflow: visible; }
+.parada { position: absolute; transform: translateY(-50%); width: 46%; font-weight: 700; font-size: 15px; line-height: 1.3; opacity: .35; transition: opacity .4s; }
+.parada b { display: block; font: 400 26px/1 var(--titulo); text-transform: uppercase; margin-bottom: 4px; }
+.parada.on { opacity: 1; }
+.entrega .pagar { margin-top: 26px; text-align: center; font-weight: 700; }
+
+/* 5. rodapé (carvão): a marca gigante com o queijo espiando por trás */
+.rodape { background: var(--carvao); color: var(--creme); padding: 100px 0 26px; overflow: hidden; }
+.rodape-info { display: grid; gap: 6px; padding: 0 20px; font-weight: 600; color: rgba(245, 233, 211, .72); }
+.rodape-info a { color: var(--ouro); text-decoration: none; font-weight: 800; }
+.marca-gigante { position: relative; margin-top: 70px; }
+.marca-gigante p { position: relative; z-index: 2; text-align: center; white-space: nowrap; font: 400 14.6vw/.85 var(--titulo); text-transform: uppercase; color: var(--ouro); }
+.espia { position: absolute; z-index: 1; left: 62%; top: 0; width: min(22vw, 150px); transform: translateY(40%) rotate(14deg); transition: transform .9s var(--mola); }
+.espia.on { transform: translateY(-58%) rotate(-8deg); }
+.espia svg { width: 100%; height: auto; overflow: visible; display: block; }
+.espia .borda { stroke: var(--branco); stroke-width: 7; stroke-linejoin: round; paint-order: stroke; }
+.credito { margin-top: 22px; padding-bottom: 30px; text-align: center; font-size: 12px; color: rgba(245, 233, 211, .45); }
+
+[data-revela] { opacity: 0; transform: translateY(26px); transition: opacity .7s, transform .8s var(--suave); }
+[data-revela].visivel { opacity: 1; transform: none; }
+
+@media (min-width: 860px) {
+  .heroi { padding: 26px 6vw 90px; }
+  .heroi-grade { display: grid; grid-template-columns: 1.15fr .85fr; align-items: center; gap: 4vw; margin-top: 4vh; }
+  .heroi h1 { font-size: clamp(90px, 10.5vw, 170px); }
+  .prato { width: min(36vw, 520px); margin: 0; }
+  .palco { max-width: 720px; }
+  .f-alface { width: 24%; right: 0; top: -8%; }
+  .f-cebola { width: 11%; left: 60%; top: -20%; }
+  .f-tomate { width: 16%; right: 30%; top: 36%; }
+  .f-queijo { width: 19%; right: 4%; top: 33%; }
+  .marca-gigante { margin-top: 110px; }
+  .pedido, .entrega { padding-left: 10vw; padding-right: 10vw; }
+  .foto-dura { max-width: 720px; }
+  .mesa-fixo { padding: 80px 8vw 30px; }
+  .polaroide { width: 250px; }
+  .rodape-info { padding: 0 6vw; grid-template-columns: repeat(3, auto); justify-content: space-between; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .heroi h1 span, .heroi .figura, [data-revela], .etiqueta { opacity: 1 !important; transform: none !important; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="alface" viewBox="0 0 120 92">
+      <path class="borda" fill="#7DBE3F" d="M12 60C0 42 18 22 34 30C38 10 64 4 70 22C84 6 112 18 103 38C120 46 112 74 92 71C88 88 60 90 52 76C40 90 10 84 18 66Z"/>
+      <path fill="none" stroke="#4F8B24" stroke-width="3.5" stroke-linecap="round" d="M28 64C46 52 62 44 92 38M50 52C52 40 54 32 58 24M68 46C76 54 82 60 84 66M40 58C38 66 36 70 34 74"/>
+    </symbol>
+    <symbol id="tomate" viewBox="0 0 100 100">
+      <circle class="borda" cx="50" cy="50" r="42" fill="#E3402E"/>
+      <circle cx="50" cy="50" r="33" fill="#F06A52"/>
+      <g fill="#E3402E"><path d="M50 50 L50 19 A31 31 0 0 1 79 40Z" opacity=".0"/></g>
+      <g fill="#FFD9A6"><ellipse cx="50" cy="31" rx="4" ry="6"/><ellipse cx="68" cy="44" rx="4" ry="6" transform="rotate(72 68 44)"/><ellipse cx="61" cy="65" rx="4" ry="6" transform="rotate(144 61 65)"/><ellipse cx="39" cy="65" rx="4" ry="6" transform="rotate(216 39 65)"/><ellipse cx="32" cy="44" rx="4" ry="6" transform="rotate(288 32 44)"/></g>
+      <circle cx="50" cy="50" r="7" fill="#F28C72"/>
+    </symbol>
+    <symbol id="queijo" viewBox="0 0 110 104">
+      <path class="borda" fill="#F6C02E" d="M8 10H102V70C102 76 96 78 92 74C88 70 82 72 82 80V92C82 100 72 100 72 92V82C72 76 64 74 60 80C56 86 48 84 48 78V70H8Z"/>
+      <g fill="#E0A10F"><circle cx="30" cy="30" r="8"/><circle cx="66" cy="26" r="5"/><circle cx="80" cy="50" r="7"/><circle cx="40" cy="54" r="5"/></g>
+    </symbol>
+    <symbol id="cebola" viewBox="0 0 100 100">
+      <path class="borda" fill="#EED7F2" fill-rule="evenodd" d="M50 8A42 42 0 1 1 49.9 8ZM50 28A22 22 0 1 0 50.1 28Z"/>
+      <circle cx="50" cy="50" r="32" fill="none" stroke="#B37AC6" stroke-width="3"/>
+    </symbol>
+  </defs>
+</svg>
+
+  <section class="heroi">
+    <div class="barra"><b>Chapa Viva</b><a href="#">Pedir agora</a></div>
+    <div class="heroi-grade">
+    <div class="heroi-texto">
+    <div class="palco">
+      <h1><span>Feito</span><span>na</span><span>chapa</span></h1>
+      <div class="figura f-alface"><svg viewBox="0 0 120 92"><use href="#alface"/></svg></div>
+      <div class="figura f-tomate"><svg viewBox="0 0 100 100"><use href="#tomate"/></svg></div>
+      <div class="figura f-queijo"><svg viewBox="0 0 110 104"><use href="#queijo"/></svg></div>
+      <div class="figura f-cebola"><svg viewBox="0 0 100 100"><use href="#cebola"/></svg></div>
+    </div>
+      <p>Hambúrguer artesanal no pão brioche, prensado na hora. Hoje das 18h à meia-noite.</p>
+      <a class="botao" href="#">Pedir no WhatsApp →</a>
+    </div>
+    <div class="prato"><img src="img/heroi.jpg" alt="Hambúrguer da Chapa Viva"></div>
+    </div>
+  </section>
+
+  <section class="pedido">
+    <svg class="onda" data-molho viewBox="0 0 400 34" preserveAspectRatio="none" style="color:var(--ouro)"></svg>
+    <span class="rotulo" data-revela>O mais pedido</span>
+    <h2 class="titulo" data-revela>Duplo da chapa</h2>
+    <p data-revela>2 blends de 150 g, cheddar duplo, cebola na manteiga e molho da casa. Acompanha batata frita.</p>
+    <div class="foto-dura" data-revela>
+      <img src="img/duplo.jpg" alt="Duplo da chapa">
+      <span class="etiqueta" data-etiqueta>Molho da casa</span>
+    </div>
+    <div class="extra" data-revela><span>Pão brioche</span><span>Blend artesanal</span><span>Feito na hora</span></div>
+  </section>
+
+  <section class="mesa" data-mesa>
+    <svg class="onda" viewBox="0 0 400 34" preserveAspectRatio="none" style="color:var(--creme)"><path fill="currentColor" d="M0 0H400V14Q375 30 350 14T300 14T250 14T200 14T150 14T100 14T50 14T0 14Z"/></svg>
+    <div class="mesa-fixo">
+      <div><span class="rotulo">O cardápio</span><h2 class="titulo">Pra todo tipo de fome</h2></div>
+      <div class="cartas" data-cartas>
+        <figure class="polaroide"><img src="img/classico.jpg" alt=""><figcaption>Clássico</figcaption></figure>
+        <figure class="polaroide"><img src="img/salada.jpg" alt=""><figcaption>Salada</figcaption></figure>
+        <figure class="polaroide"><img src="img/smash.jpg" alt=""><figcaption>Smash</figcaption></figure>
+        <figure class="polaroide"><img src="img/combo.jpg" alt=""><figcaption>Combo</figcaption></figure>
+        <figure class="polaroide"><img src="img/defumado.jpg" alt=""><figcaption>Defumado</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="entrega" data-entrega>
+    <svg class="onda" viewBox="0 0 400 34" preserveAspectRatio="none" style="color:var(--carvao)"><path fill="currentColor" d="M0 0H400V10C340 34 270 34 200 18S60 0 0 18Z"/></svg>
+    <span class="rotulo" data-revela>Como pedir</span>
+    <h2 class="titulo" data-revela>Da chapa até a sua porta</h2>
+    <div class="trajeto">
+      <svg viewBox="0 0 360 600" aria-hidden="true">
+        <path data-rota-base fill="none" stroke="rgba(26,20,14,.35)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 13" d="M70 20C70 130 290 90 290 190S70 290 70 390S290 470 290 580"/>
+        <path data-rota fill="none" stroke="var(--tinta)" stroke-width="4" stroke-linecap="round" d="M70 20C70 130 290 90 290 190S70 290 70 390S290 470 290 580"/>
+        <g data-marcos fill="var(--ouro)" stroke="var(--tinta)" stroke-width="4"><circle cx="70" cy="20" r="11"/><circle cx="290" cy="190" r="11"/><circle cx="70" cy="390" r="11"/><circle cx="290" cy="580" r="11"/></g>
+        <g data-moto>
+          <g transform="scale(1.25) translate(-34 -46)">
+            <rect x="2" y="2" width="30" height="26" rx="5" fill="var(--molho)" stroke="var(--tinta)" stroke-width="3.5"/>
+            <path d="M8 15h18" stroke="var(--branco)" stroke-width="3" stroke-linecap="round"/>
+            <path d="M14 46H44L52 30H66" fill="none" stroke="var(--tinta)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M22 30H52L46 44H22Z" fill="var(--creme)" stroke="var(--tinta)" stroke-width="3.5" stroke-linejoin="round"/>
+            <circle cx="38" cy="14" r="8" fill="var(--tinta)"/>
+            <path d="M34 22L40 34" stroke="var(--tinta)" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="16" cy="50" r="10" fill="var(--tinta)"/><circle cx="16" cy="50" r="4" fill="var(--ouro)"/>
+            <circle cx="62" cy="50" r="10" fill="var(--tinta)"/><circle cx="62" cy="50" r="4" fill="var(--ouro)"/>
+          </g>
+        </g>
+      </svg>
+      <div class="parada" style="left:41%;top:3.3%"><b>Na chapa</b>Seu lanche começa aqui.</div>
+      <div class="parada" style="left:6%;top:31.7%"><b>1. Escolhe</b>No cardápio do site, com foto de tudo.</div>
+      <div class="parada" style="left:50%;top:65%"><b>2. Manda</b>O pedido vai pronto pro WhatsApp.</div>
+      <div class="parada" style="left:6%;top:96.7%"><b>3. Chega</b>Quentinho, na sua porta.</div>
+    </div>
+    <p class="pagar" data-revela>Pix, cartão na entrega ou dinheiro.</p>
+  </section>
+
+  <footer class="rodape" data-rodape>
+    <svg class="onda" viewBox="0 0 400 34" preserveAspectRatio="none" style="color:var(--ouro)"><path fill="currentColor" d="M0 0H400V12Q350 34 300 12T200 12T100 12T0 12Z"/></svg>
+    <div class="rodape-info">
+      <span>Delivery e retirada no balcão</span>
+      <span>Todo dia, das 18h à meia-noite</span>
+      <a href="#">Chama no WhatsApp</a>
+    </div>
+    <div class="marca-gigante">
+      <div class="espia" data-espia><svg viewBox="0 0 110 104"><use href="#queijo"/></svg></div>
+      <p>Chapa Viva</p>
+    </div>
+    <p class="credito">Site de exemplo · nome e fotos ilustrativos · MACH Estúdio</p>
+  </footer>
+
+<script>
+(function () {
+  const $ = (s) => document.querySelector(s), $$ = (s) => [...document.querySelectorAll(s)];
+  const reduzir = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
+  const suave = (p) => 1 - Math.pow(1 - p, 3);
+  requestAnimationFrame(() => setTimeout(() => document.body.classList.add('pronto'), 120));
+
+  // molho escorrendo do ouro para o creme: gotas de tamanhos diferentes
+  const molho = $('[data-molho]');
+  const gotas = [[24, 16, 10], [72, 9, 6], [128, 20, 12], [196, 12, 8], [250, 24, 11], [312, 10, 7], [362, 18, 10]];
+  let d = 'M0 0H400V8';
+  for (const [x, w, l] of [...gotas].reverse()) { const r = w / 2; d += `H${x + r}V${8 + l}A${r} ${r} 0 0 1 ${x - r} ${8 + l}V8`; }
+  molho.innerHTML = `<path fill="currentColor" d="${d}H0Z"/>`;
+  molho.style.height = '46px'; molho.style.transformOrigin = 'top'; molho.style.transform = 'scaleY(.3)'; molho.style.transition = 'transform 1.6s cubic-bezier(.22,1,.36,1)';
+
+  // revelar, colar a etiqueta e o queijo espiando
+  const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const el = en.target; io.unobserve(el);
+    if (el === molho) { el.style.transform = 'scaleY(1)'; return; }
+    if (el.matches('[data-etiqueta]')) { setTimeout(() => el.classList.add('colou'), 350); return; }
+    el.classList.add('visivel');
+  }), { rootMargin: '0px 0px -15% 0px' });
+  [...$$('[data-revela]'), molho, $('[data-etiqueta]')].forEach((el) => io.observe(el));
+  const ioEspia = new IntersectionObserver((ents) => ents.forEach((en) => { if (en.isIntersecting) { ioEspia.disconnect(); setTimeout(() => $('[data-espia]').classList.add('on'), 250); } }), { threshold: .5 });
+  ioEspia.observe($('.marca-gigante p'));
+
+  // polaroides: começam empilhadas e se espalham pela mesa
+  const cartas = $$('.polaroide');
+  const largo = () => innerWidth >= 860;
+  const MESA_CEL = [[-21, -33, -7], [21, -32, 6], [-21, 33, 5], [21, 34, -6], [0, 0, -3]];
+  const MESA_PC = [[-480, -20, -8], [-240, 26, 6], [240, -16, -5], [480, 22, 7], [0, 0, -2]];
+  const PILHA = [-4, 3, -2, 5, -1];
+  const mesa = $('[data-mesa]'), cartasBox = $('[data-cartas]');
+  function espalha() {
+    const r = mesa.getBoundingClientRect(), vh = innerHeight;
+    const p = reduzir ? 1 : suave(clamp((-r.top + vh * .25) / (r.height - vh), 0, 1));
+    const W = cartasBox.clientWidth, H = cartasBox.clientHeight, alvo = largo() ? MESA_PC : MESA_CEL;
+    if (!largo()) cartasBox.style.setProperty('--carta-w', `${Math.round(Math.min(innerWidth * .4, 250, (H - 30) / 3 / 1.3))}px`);
+    else cartasBox.style.removeProperty('--carta-w');
+    cartas.forEach((c, i) => {
+      const [x, y, rot] = alvo[i];
+      const px = largo() ? x : (x / 100) * W * 1.05, py = largo() ? y : (y / 100) * H;
+      const q = clamp(p * 1.25 - i * .06, 0, 1);
+      c.style.setProperty('--x', `${(px * q).toFixed(1)}px`);
+      c.style.setProperty('--y', `${(py * q + (1 - q) * i * -4).toFixed(1)}px`);
+      c.style.setProperty('--rot', `${(PILHA[i] + (rot - PILHA[i]) * q).toFixed(2)}deg`);
+    });
+  }
+
+  // a moto segue a linha tracejada e acende cada parada
+  const rota = $('[data-rota]'), moto = $('[data-moto]'), entrega = $('[data-entrega]'), paradas = $$('.parada');
+  const L = rota.getTotalLength();
+  rota.style.strokeDasharray = `${L} ${L}`;
+  const marcos = [...$$('[data-marcos] circle')].map((c) => {
+    const cx = +c.getAttribute('cx'), cy = +c.getAttribute('cy');
+    let melhor = 0, dist = Infinity;
+    for (let s = 0; s <= L; s += 4) { const pt = rota.getPointAtLength(s); const dd = Math.hypot(pt.x - cx, pt.y - cy); if (dd < dist) { dist = dd; melhor = s; } }
+    return melhor / L;
+  });
+  let ultimoX = 0, lado = 1;
+  function pilota() {
+    const r = $('.trajeto').getBoundingClientRect(), vh = innerHeight;
+    const p = reduzir ? 1 : clamp((vh * .62 - r.top) / r.height, 0, 1);
+    const s = p * L, pt = rota.getPointAtLength(s), fr = rota.getPointAtLength(Math.min(L, s + 6));
+    rota.style.strokeDashoffset = (L - s).toFixed(1);
+    if (Math.abs(fr.x - pt.x) > .4) lado = fr.x >= pt.x ? 1 : -1;
+    const ang = clamp(Math.atan2(fr.y - pt.y, Math.abs(fr.x - pt.x) || .001) * 180 / Math.PI, -30, 30) * lado;
+    moto.setAttribute('transform', `translate(${pt.x.toFixed(1)} ${pt.y.toFixed(1)}) scale(${lado} 1) rotate(${(ang * lado).toFixed(1)})`);
+    paradas.forEach((el, i) => el.classList.toggle('on', p >= marcos[i] - .02));
+    ultimoX = pt.x;
+  }
+
+  function laco() { espalha(); pilota(); }
+  let pedido = 0;
+  addEventListener('scroll', () => { if (!pedido) pedido = requestAnimationFrame(() => { pedido = 0; laco(); }); }, { passive: true });
+  addEventListener('resize', laco);
+  laco();
+})();
+</script>
+</body>
+</html>
