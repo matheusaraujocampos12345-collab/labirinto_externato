@@ -428,3 +428,16 @@ Os nomes dos concorrentes na busca (Doce Ponto, Casa do Bolo, Doces da Vila) sã
 | 3 | 3. MENSAGEM PRONTA | o toque abre a conversa com a mensagem já escrita ("Quero 1 bolo de brigadeiro para sábado, 20 pessoas."); o boneco aperta enviar | "Terceiro: a mensagem já vai escrita. O cliente só aperta enviar." |
 | MACH | O BOTÃO QUE TRAZ PEDIDO | Λ acende; notificação "Novo pedido"; checklist "sempre à vista", "diz o que faz", "mensagem pronta" | "A MACH faz o botão que traz pedido." |
 | fecho | COMENTA ZAP | alguém comenta ZAP; "NA SUA DM!" | "Comenta ZAP que eu olho o seu." |
+
+## i26 · Boneco 05: cardápio em PDF não vende (≈25 s)
+
+`i26-boneco-cardapio.mp4` · série do boneco às 19h. Mesma base do i25 (`cenas/i26.js`), voz Faber (`voz/i26/`). Palavra de pedido: **CARDÁPIO**. Empresa fictícia (Doceria Laço), preços inventados; o ícone de conversa é genérico, sem o logo do aplicativo. Gancho com a regra de 03/12: movimento e a dor já no primeiro quadro.
+
+| Parte | Faixa | No estúdio | Fala |
+|---|---|---|---|
+| gancho | CARDÁPIO EM PDF NÃO VENDE | desde o 1º quadro, a tela gigante mostra um PDF minúsculo e borrado, baixando devagar; o boneco aperta os olhos com a lupa; duas pinças ampliam e pixelizam; o celular treme e o arquivo fecha; etiquetas "baixando…", "zoom… zoom…" e "desistiu" | "Cardápio em PDF? Seu cliente desiste no zoom." |
+| 1 | 1. ABRE NA PÁGINA | o cardápio sobe como página e rola liso, com foto de cada doce; "abre na hora", "sem baixar nada", "sem pinça" | "Primeiro: o cardápio abre direto na página. Sem baixar arquivo, sem pinça na tela." |
+| 2 | 2. FOTO E PREÇO JUNTOS | cada item diz "valor? chama no direct"; uma etiqueta de preço 3D despenca com "R$ ?" e vira para "R$ 120", e os preços saltam ao lado das fotos; close no rosto no "custa" | "Segundo: foto e preço lado a lado. Ninguém gosta de perguntar quanto custa." |
+| 3 | 3. PEDIDO DIRETO | um botão "Pedir" aparece em cada item; o boneco escolhe o bolo de brigadeiro, toca, e a conversa abre com o pedido escrito, que é enviado | "Terceiro: o pedido sai do próprio cardápio. Escolheu, tocou, foi pro WhatsApp." |
+| MACH | O CARDÁPIO QUE VENDE | Λ acende; notificação "Novo pedido"; checklist "abre na página", "foto e preço", "pedido direto" | "A MACH transforma PDF em cardápio que vende." |
+| fecho | COMENTA CARDÁPIO | alguém comenta CARDÁPIO; "NA SUA DM!" | "Comenta CARDÁPIO que eu olho o seu." |

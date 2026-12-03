@@ -1,0 +1,243 @@
+{
+ "duracao": 24.611,
+ "fps": 30,
+ "linhas": [
+  {
+   "texto": "Cardápio em PDF? Seu cliente desiste no zoom.",
+   "ini": 0.3,
+   "fim": 3.25,
+   "destaque": "zoom.",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 0.3,
+     "texto": "Cardápio em"
+    },
+    {
+     "t": 1.052,
+     "texto": "PDF? Seu"
+    },
+    {
+     "t": 1.63,
+     "texto": "cliente"
+    },
+    {
+     "t": 2.151,
+     "texto": "desiste no"
+    },
+    {
+     "t": 2.845,
+     "texto": "zoom."
+    }
+   ]
+  },
+  {
+   "texto": "Primeiro: o cardápio abre direto na página.",
+   "ini": 3.85,
+   "fim": 6.211,
+   "destaque": "página.",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 3.85,
+     "texto": "Primeiro: o"
+    },
+    {
+     "t": 4.476,
+     "texto": "cardápio"
+    },
+    {
+     "t": 4.958,
+     "texto": "abre"
+    },
+    {
+     "t": 5.247,
+     "texto": "direto na"
+    },
+    {
+     "t": 5.777,
+     "texto": "página."
+    }
+   ]
+  },
+  {
+   "texto": "Sem baixar arquivo, sem pinça na tela.",
+   "ini": 6.461,
+   "fim": 8.514,
+   "destaque": "pinça",
+   "secao": false,
+   "pedacos": [
+    {
+     "t": 6.461,
+     "texto": "Sem baixar"
+    },
+    {
+     "t": 7.034,
+     "texto": "arquivo, sem"
+    },
+    {
+     "t": 7.703,
+     "texto": "pinça na"
+    },
+    {
+     "t": 8.18,
+     "texto": "tela."
+    }
+   ]
+  },
+  {
+   "texto": "Segundo: foto e preço lado a lado.",
+   "ini": 9.114,
+   "fim": 11.0,
+   "destaque": "preço",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 9.114,
+     "texto": "Segundo:"
+    },
+    {
+     "t": 9.586,
+     "texto": "foto e"
+    },
+    {
+     "t": 9.963,
+     "texto": "preço"
+    },
+    {
+     "t": 10.293,
+     "texto": "lado a"
+    },
+    {
+     "t": 10.67,
+     "texto": "lado."
+    }
+   ]
+  },
+  {
+   "texto": "Ninguém gosta de perguntar quanto custa.",
+   "ini": 11.25,
+   "fim": 13.211,
+   "destaque": "custa.",
+   "secao": false,
+   "pedacos": [
+    {
+     "t": 11.25,
+     "texto": "Ninguém"
+    },
+    {
+     "t": 11.633,
+     "texto": "gosta de"
+    },
+    {
+     "t": 12.06,
+     "texto": "perguntar"
+    },
+    {
+     "t": 12.528,
+     "texto": "quanto"
+    },
+    {
+     "t": 12.869,
+     "texto": "custa."
+    }
+   ]
+  },
+  {
+   "texto": "Terceiro: o pedido sai do próprio cardápio.",
+   "ini": 13.811,
+   "fim": 16.0,
+   "destaque": "pedido",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 13.811,
+     "texto": "Terceiro: o"
+    },
+    {
+     "t": 14.404,
+     "texto": "pedido sai"
+    },
+    {
+     "t": 14.951,
+     "texto": "do próprio"
+    },
+    {
+     "t": 15.498,
+     "texto": "cardápio."
+    }
+   ]
+  },
+  {
+   "texto": "Escolheu, tocou, foi pro WhatsApp.",
+   "ini": 16.25,
+   "fim": 17.899,
+   "destaque": "tocou,",
+   "secao": false,
+   "pedacos": [
+    {
+     "t": 16.25,
+     "texto": "Escolheu,"
+    },
+    {
+     "t": 16.727,
+     "texto": "tocou, foi"
+    },
+    {
+     "t": 17.248,
+     "texto": "pro WhatsApp."
+    }
+   ]
+  },
+  {
+   "texto": "A MACH transforma PDF em cardápio que vende.",
+   "ini": 18.499,
+   "fim": 20.916,
+   "destaque": "vende.",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 18.499,
+     "texto": "A MACH"
+    },
+    {
+     "t": 18.894,
+     "texto": "transforma PDF"
+    },
+    {
+     "t": 19.683,
+     "texto": "em cardápio"
+    },
+    {
+     "t": 20.324,
+     "texto": "que vende."
+    }
+   ]
+  },
+  {
+   "texto": "Comenta CARDÁPIO que eu olho o seu.",
+   "ini": 21.516,
+   "fim": 23.111,
+   "destaque": "CARDÁPIO",
+   "secao": true,
+   "pedacos": [
+    {
+     "t": 21.516,
+     "texto": "Comenta"
+    },
+    {
+     "t": 21.875,
+     "texto": "CARDÁPIO que"
+    },
+    {
+     "t": 22.433,
+     "texto": "eu olho"
+    },
+    {
+     "t": 22.792,
+     "texto": "o seu."
+    }
+   ]
+  }
+ ]
+}

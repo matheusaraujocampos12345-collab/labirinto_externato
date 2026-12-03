@@ -1,0 +1,14 @@
+{
+  "fps": 30, "inicio": 0.3, "fim": 1.3,
+  "linhas": [
+    {"texto": "Cardápio em PDF? Seu cliente desiste no zoom.", "fala": "Cardápio em pê dê éfe? Seu cliente desiste no zum.", "destaque": "zoom.", "secao": true},
+    {"texto": "Primeiro: o cardápio abre direto na página.", "destaque": "página.", "secao": true},
+    {"texto": "Sem baixar arquivo, sem pinça na tela.", "destaque": "pinça"},
+    {"texto": "Segundo: foto e preço lado a lado.", "destaque": "preço", "secao": true},
+    {"texto": "Ninguém gosta de perguntar quanto custa.", "destaque": "custa."},
+    {"texto": "Terceiro: o pedido sai do próprio cardápio.", "destaque": "pedido", "secao": true},
+    {"texto": "Escolheu, tocou, foi pro WhatsApp.", "fala": "Escolheu, tocou, foi pro uótsap.", "destaque": "tocou,"},
+    {"texto": "A MACH transforma PDF em cardápio que vende.", "fala": "A Mák transforma pê dê éfe em cardápio que vende.", "destaque": "vende.", "secao": true},
+    {"texto": "Comenta CARDÁPIO que eu olho o seu.", "fala": "Comenta cardápio, que eu olho o seu.", "destaque": "CARDÁPIO", "secao": true, "pausa": 0.2}
+  ]
+}
