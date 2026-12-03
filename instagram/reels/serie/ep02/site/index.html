@@ -78,6 +78,7 @@ section, footer { position: relative; }
   transform: translate(-50%, -50%) translate(var(--x, 0), var(--y, 0)) rotate(var(--rot, 0deg)); will-change: transform; }
 .polaroide img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 3px; }
 .polaroide figcaption { padding: 9px 2px 11px; font: 400 clamp(14px, calc(var(--carta-w, 200px) * .115), 24px)/1 var(--titulo); white-space: nowrap; text-transform: uppercase; color: var(--tinta); text-align: center; }
+.polaroide figcaption small { display: block; margin-top: .3em; font: 800 .92em/1 var(--texto); letter-spacing: .04em; color: var(--molho); }
 
 /* 4. entrega (ouro): o momento divertido é a moto seguindo a linha tracejada */
 .entrega { background: var(--ouro); padding: 92px 20px 90px; }
@@ -187,11 +188,11 @@ section, footer { position: relative; }
     <div class="mesa-fixo">
       <div><span class="rotulo">O cardápio</span><h2 class="titulo">Pra todo tipo de fome</h2></div>
       <div class="cartas" data-cartas>
-        <figure class="polaroide"><img src="img/classico.jpg" alt=""><figcaption>Clássico</figcaption></figure>
-        <figure class="polaroide"><img src="img/salada.jpg" alt=""><figcaption>Salada</figcaption></figure>
-        <figure class="polaroide"><img src="img/smash.jpg" alt=""><figcaption>Smash</figcaption></figure>
-        <figure class="polaroide"><img src="img/combo.jpg" alt=""><figcaption>Combo</figcaption></figure>
-        <figure class="polaroide"><img src="img/defumado.jpg" alt=""><figcaption>Defumado</figcaption></figure>
+        <figure class="polaroide"><img src="img/classico.jpg" alt=""><figcaption>Clássico<small>R$ 28</small></figcaption></figure>
+        <figure class="polaroide"><img src="img/salada.jpg" alt=""><figcaption>Salada<small>R$ 30</small></figcaption></figure>
+        <figure class="polaroide"><img src="img/smash.jpg" alt=""><figcaption>Smash<small>R$ 32</small></figcaption></figure>
+        <figure class="polaroide"><img src="img/combo.jpg" alt=""><figcaption>Combo<small>R$ 42</small></figcaption></figure>
+        <figure class="polaroide"><img src="img/defumado.jpg" alt=""><figcaption>Defumado<small>R$ 36</small></figcaption></figure>
       </div>
     </div>
   </section>
@@ -279,7 +280,7 @@ section, footer { position: relative; }
     const r = mesa.getBoundingClientRect(), vh = innerHeight;
     const p = reduzir ? 1 : suave(clamp((-r.top + vh * .25) / (r.height - vh), 0, 1));
     const W = cartasBox.clientWidth, H = cartasBox.clientHeight, alvo = largo() ? MESA_PC : MESA_CEL;
-    if (!largo()) cartasBox.style.setProperty('--carta-w', `${Math.round(Math.min(innerWidth * .4, 250, (H - 30) / 3 / 1.3))}px`);
+    if (!largo()) cartasBox.style.setProperty('--carta-w', `${Math.round(Math.min(innerWidth * .4, 250, (H - 30) / 3 / 1.42))}px`);
     else cartasBox.style.removeProperty('--carta-w');
     cartas.forEach((c, i) => {
       const [x, y, rot] = alvo[i];
