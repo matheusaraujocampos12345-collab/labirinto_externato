@@ -313,6 +313,19 @@
       "publicado_em": "2026-12-03T15:42:32.084Z",
       "media_id": "18104456186075930",
       "permalink": "https://www.instagram.com/reel/DgfedY0gsCR/"
+    },
+    {
+      "id": "boneco-05-cardapio-pdf",
+      "data": "2026-12-03T19:00:00-03:00",
+      "tipo": "reels",
+      "modo": "manual",
+      "status": "agendado",
+      "arquivos": [
+        "instagram/reels/i26-boneco-cardapio.mp4"
+      ],
+      "capa": "instagram/reels/i26-capa.jpg",
+      "legenda": "Cardápio em PDF faz o cliente desistir no zoom.\nNo site, ele abre na hora, vê foto e preço juntos e pede com um toque.\nComenta CARDÁPIO que eu olho o seu.\n\n#cardapiodigital #siteparanegocio #sitesobmedida",
+      "nota": "Boneco 05 (19h). O dono posta pelo app, com música (03/12)."
     }
   ]
 }
