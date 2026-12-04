@@ -34,7 +34,9 @@ Propostas de marca publicadas como páginas (claude.ai, privadas): Talhe, Macte 
     - Zoom até dentro da medalha, que segue pelo site no processo e nos acabamentos.
     - Correção de 04/12: tirar o `poster` do vídeo depois de carregar, senão o Chrome deixa a capa parada por cima da corrida.
   - **Prévia Metal Arte** (@metal.arte.medalhas, fábrica de medalhas, Campina Grande): fica em `previas/metal-arte/`, fora do git.
-    - Mesma abertura. O dono pediu as **medalhas reais só no site, não na cena da entrega**, que continua com a 3D.
+    - Mesma abertura, mas **só com medalhas reais**. O dono achou a medalha 3D do zoom falsa: a cena da entrega agora usa a medalha real da Corrida da Fogueira no peito da atleta.
+      - O zoom entra nela, e ela vira a medalha do topo do site, sem corte.
+      - Por dentro: plano com a foto recortada, cor ajustada para a luz do dia, sombra e um leve balanço. No fim, a medalha da página encaixa exatamente por cima.
     - No site:
       - a medalha real da Corrida da Fogueira no topo;
       - um trilho com 4 provas;
