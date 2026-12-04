@@ -184,16 +184,16 @@
     },
     {
       "id": "1-segundo-30-quadros",
-      "data": "2026-12-04T12:00:00-03:00",
+      "data": "2026-12-04T14:40:00-03:00",
       "tipo": "reels",
       "arquivos": [
         "instagram/reels/i06-1-segundo-30-quadros.mp4"
       ],
       "capa": "instagram/reels/i06-capa.jpg",
       "legenda": "Um segundo. Trinta quadros. Nenhum deles por acaso.\nÉ esse o cuidado que vai no seu site.\n\n#motiondesign #siteanimado #webdesign",
-      "modo": "manual",
+      "modo": "auto",
       "status": "agendado",
-      "nota": "Aprovado na rodada 2. Agendar pelo app do Instagram (kit da semana 1) enquanto o GitHub não está ligado."
+      "nota": "Aprovado na rodada 2. Em 04/12 o dono pediu: \"os 2 prontos\", o robô posta agora (o das 12h atrasou), sem música."
     },
     {
       "id": "mito-animacao-lenta",
@@ -210,9 +210,9 @@
         "instagram/posts/mito-animacao-lenta/slide-08.jpg"
       ],
       "legenda": "O problema nunca foi a animação. É como ela é feita.\nManda para quem vai fazer o seu site.\n\n#siteparaempresa #sitesobmedida #motiondesign",
-      "modo": "manual",
+      "modo": "auto",
       "status": "agendado",
-      "nota": "Aprovado na rodada 2. Agendar pelo app do Instagram (kit da semana 1) enquanto o GitHub não está ligado."
+      "nota": "Aprovado na rodada 2. Em 04/12 o dono pediu: \"os 2 prontos\", o robô posta às 19h."
     },
     {
       "id": "feito-para-padaria-reels",
