@@ -325,6 +325,8 @@ async function iniciar() {
   video.src = urlVideo;
   await new Promise(ok => { if (video.readyState >= 1) ok(); else video.addEventListener('loadedmetadata', ok, { once: true }); });
   video.pause();
+  // sem isso o Chrome mantém a capa por cima e a rolagem não mostra a corrida
+  video.removeAttribute('poster');
 
   montarQuadros();
   atualizarAbertura(0);

@@ -27,7 +27,21 @@ Propostas de marca publicadas como páginas (claude.ai, privadas): Talhe, Macte 
 - **Vídeo do forno:** do Coverr, com licença de uso comercial. O mp4 original não fica no repositório, só os quadros editados.
 
 ### Ideias para depois
-- **Site de venda de medalhas** (ideia do dono, 24/11): animações de gente correndo e recebendo medalha, com "coisas absurdas" de movimento. Pode virar o próximo site-conceito ("Feito para…") ou um cliente real.
+- **Site de medalhas (feito em 03 e 04/12):**
+  - **Conceito Cunho** (marca fictícia, para computador): fica em `conceitos/cunho/`.
+    - Abertura com vídeo real de corrida (KoolShooters, Pexels) controlado pela rolagem.
+    - Foto real da medalha sendo posta no pescoço (Unsplash, retocada), com a medalha trocada por uma 3D (three.js, relevo gerado por `ferramentas/relevo.py`).
+    - Zoom até dentro da medalha, que segue pelo site no processo e nos acabamentos.
+    - Correção de 04/12: tirar o `poster` do vídeo depois de carregar, senão o Chrome deixa a capa parada por cima da corrida.
+  - **Prévia Metal Arte** (@metal.arte.medalhas, fábrica de medalhas, Campina Grande): fica em `previas/metal-arte/`, fora do git.
+    - Mesma abertura. O dono pediu as **medalhas reais só no site, não na cena da entrega**, que continua com a 3D.
+    - No site:
+      - a medalha real da Corrida da Fogueira no topo;
+      - um trilho com 4 provas;
+      - a medalha da EJC Run como moeda 3D de frente e verso, com as fotos;
+      - detalhes com lupa.
+    - Saiu dos 4 prints que o dono mandou, porque o Instagram bloqueou a leitura.
+    - Ainda não houve contato com a Metal Arte. As mensagens estão em `entrega/mensagem-instagram.txt`.
 
 ### 0. Pauta de conteúdo
 - **Rodada 1 (23/11):** o dono aprovou as 23 ideias e a rotina, sem ajustes. Os dados estão em `instagram/pauta/pauta-r1.json`.
