@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cunho · Medalhas cunhadas</title>
+<meta name="description" content="Medalhas em latão cunhado para corridas, campeonatos e premiações. Marca fictícia, conceito da MACH Estúdio.">
+<link rel="stylesheet" href="estilo.css">
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+</head>
+<body class="carregando">
+
+<div id="carga" aria-live="polite">
+  <div class="carga-marca">CUNHO</div>
+  <div class="carga-barra"><i></i></div>
+  <div class="carga-num"><span>0</span>%</div>
+</div>
+
+<canvas id="cena" aria-hidden="true"></canvas>
+<div class="grao" aria-hidden="true"></div>
+
+<header class="topo">
+  <a href="#inicio" class="marca">CUNHO</a>
+  <nav>
+    <a href="#processo">Processo</a>
+    <a href="#acabamentos">Acabamentos</a>
+    <a href="#encomenda">Encomenda</a>
+  </nav>
+  <a href="#encomenda" class="botao botao-pequeno">Pedir orçamento</a>
+  <a href="#inicio" class="pular">Pular abertura ↓</a>
+</header>
+
+<!-- ABERTURA: a corrida (vídeo real) e a chegada (foto real + medalha 3D) -->
+<section id="abertura">
+  <div class="palco">
+    <video id="corrida" muted playsinline preload="auto" poster="midia/corrida-capa.jpg"></video>
+    <div class="veu"></div>
+    <p class="fala" data-de="0.00" data-ate="0.10">Em suas marcas.</p>
+    <p class="fala" data-de="0.12" data-ate="0.24">Quarenta e dois quilômetros.</p>
+    <p class="fala" data-de="0.27" data-ate="0.40">Tudo por uma linha.</p>
+    <p class="fala fala-grande" data-de="0.43" data-ate="0.53">A chegada.</p>
+    <p class="fala fala-baixo" data-de="0.60" data-ate="0.74">O que fica é o que pesa no peito.</p>
+    <div class="dica"><span>Role para correr</span><i></i></div>
+    <div class="contador"><span id="km">0,0</span> km</div>
+  </div>
+</section>
+
+<main id="site">
+  <section id="inicio" class="heroi">
+    <div class="heroi-texto">
+      <p class="sobre">Cunho · medalhas cunhadas</p>
+      <h1>O peso de<br><em>ter chegado.</em></h1>
+      <p class="lead">Medalhas em latão cunhado para corridas, campeonatos e premiações. Do desenho à fita, feitas para durar mais que a foto.</p>
+      <div class="acoes">
+        <a href="#encomenda" class="botao">Pedir orçamento</a>
+        <a href="#processo" class="link">Ver como é feita</a>
+      </div>
+    </div>
+    <ul class="ficha">
+      <li><b>70</b><span>mm de diâmetro</span></li>
+      <li><b>3,5</b><span>mm de espessura</span></li>
+      <li><b>92</b><span>gramas na mão</span></li>
+      <li><b>300</b><span>toneladas na cunhagem</span></li>
+    </ul>
+  </section>
+
+  <section id="processo" class="processo">
+    <div class="processo-cab">
+      <p class="sobre">Processo</p>
+      <h2>Como uma medalha nasce.</h2>
+    </div>
+    <ol class="etapas">
+      <li class="etapa" data-etapa="arte">
+        <span class="n">01</span>
+        <h3>Arte</h3>
+        <p>Desenhamos com você: louros, números, o nome e o símbolo da prova. Você aprova a medalha em 3D antes de qualquer metal.</p>
+      </li>
+      <li class="etapa" data-etapa="matriz">
+        <span class="n">02</span>
+        <h3>Matriz</h3>
+        <p>A arte vira um cunho de aço temperado, gravado ao contrário. É dele que sai o relevo.</p>
+      </li>
+      <li class="etapa" data-etapa="cunhagem">
+        <span class="n">03</span>
+        <h3>Cunhagem</h3>
+        <p>Uma prensa de 300 toneladas bate o cunho no latão. Três golpes por peça, um de cada vez.</p>
+      </li>
+      <li class="etapa" data-etapa="banho">
+        <span class="n">04</span>
+        <h3>Banho</h3>
+        <p>O fundo fica fosco e o relevo, polido. É esse contraste que faz o brilho aparecer na foto.</p>
+      </li>
+      <li class="etapa" data-etapa="fita">
+        <span class="n">05</span>
+        <h3>Fita</h3>
+        <p>Cetim de 38 mm, sublimado com as cores da prova. Costura reforçada na argola.</p>
+      </li>
+    </ol>
+  </section>
+
+  <section id="acabamentos" class="acabamentos">
+    <div class="acab-texto">
+      <p class="sobre">Acabamentos</p>
+      <h2>Escolha o metal.</h2>
+      <p>Clique numa cor e arraste a medalha para girar. É o mesmo molde em todos os acabamentos.</p>
+      <div class="amostras" role="radiogroup" aria-label="Acabamento">
+        <button data-acab="ouro-polido" role="radio"><i style="--c:#f2c46b"></i>Ouro polido</button>
+        <button data-acab="ouro-velho" role="radio" class="ativo" aria-checked="true"><i style="--c:#c99a45"></i>Ouro velho</button>
+        <button data-acab="prata" role="radio"><i style="--c:#d9dade"></i>Prata</button>
+        <button data-acab="bronze" role="radio"><i style="--c:#b9784b"></i>Bronze</button>
+        <button data-acab="niquel-negro" role="radio"><i style="--c:#4b4d52"></i>Níquel negro</button>
+      </div>
+      <button class="virar" type="button">Ver o verso ↻</button>
+    </div>
+  </section>
+
+  <section class="para-quem">
+    <p class="sobre">Para quem</p>
+    <h2>Feitas para quem organiza a chegada.</h2>
+    <div class="grade">
+      <article><h3>Corridas de rua</h3><p>De 300 a 30 mil concluintes, com a data e a distância de cada prova.</p></article>
+      <article><h3>Campeonatos</h3><p>Ouro, prata e bronze do mesmo molde, com a modalidade no verso.</p></article>
+      <article><h3>Empresas</h3><p>Tempo de casa e meta batida, com o nome gravado na borda.</p></article>
+      <article><h3>Clubes e federações</h3><p>Medalhas de temporada que o atleta guarda junto das outras.</p></article>
+    </div>
+  </section>
+
+  <section id="encomenda" class="encomenda">
+    <p class="sobre">Encomenda</p>
+    <h2>Da data da prova até a caixa.</h2>
+    <ul class="prazos">
+      <li><b>100</b><span>peças no pedido mínimo</span></li>
+      <li><b>10</b><span>dias para a amostra física</span></li>
+      <li><b>25</b><span>dias úteis para a entrega</span></li>
+    </ul>
+    <a href="#encomenda" class="botao botao-grande">Pedir orçamento</a>
+    <p class="nota">Mande a data da prova, a quantidade e o acabamento. A resposta vem com o desenho em 3D.</p>
+  </section>
+
+  <footer class="rodape">
+    <div class="marca">CUNHO</div>
+    <p>Marca fictícia. Conceito de site criado pela MACH Estúdio.</p>
+    <p class="creditos">Vídeo: KoolShooters (Pexels). Foto: Leviosa Hou (Unsplash), retocada.</p>
+  </footer>
+</main>
+
+<script type="module" src="js/principal.js"></script>
+</body>
+</html>

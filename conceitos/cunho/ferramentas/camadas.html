@@ -1,0 +1,124 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<style>
+@font-face { font-family: "Cormorant"; src: url("../fontes/cormorant-garamond-normal-500-700-latin.woff2") format("woff2"); font-weight: 500 700; }
+@font-face { font-family: "Cormorant"; src: url("../fontes/cormorant-garamond-normal-500-700-latin-ext.woff2") format("woff2"); font-weight: 500 700; unicode-range: U+0100-024F, U+1E00-1EFF; }
+@font-face { font-family: "Instrument"; src: url("../fontes/instrument-sans-normal-400-700-latin.woff2") format("woff2"); font-weight: 400 700; }
+body { margin: 0; background: #000; }
+</style></head>
+<body>
+<script>
+// Desenha as camadas da medalha (branco = relevo) em 2048 x 2048.
+const S = 2048, C = S / 2;
+const novo = () => { const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d'); x.fillStyle = '#000'; x.fillRect(0, 0, S, S); x.fillStyle = '#fff'; x.strokeStyle = '#fff'; return [c, x]; };
+
+function anel(x, r0, r1) { x.beginPath(); x.arc(C, C, r1, 0, Math.PI * 2); x.arc(C, C, r0, 0, Math.PI * 2, true); x.fill('evenodd'); }
+function disco(x, r) { x.beginPath(); x.arc(C, C, r, 0, Math.PI * 2); x.fill(); }
+
+function textoEmArco(x, txt, r, centroAng, fonte, espac, deCima = true) {
+  x.font = fonte; x.textAlign = 'center'; x.textBaseline = 'middle';
+  const larg = [...txt].map(ch => x.measureText(ch).width + espac);
+  const total = larg.reduce((a, b) => a + b, 0) - espac;
+  let ang = centroAng - (deCima ? 1 : -1) * (total / 2) / r;
+  [...txt].forEach((ch, i) => {
+    const meio = ang + (deCima ? 1 : -1) * (larg[i] - espac) / 2 / r;
+    x.save();
+    x.translate(C + r * Math.cos(meio), C + r * Math.sin(meio));
+    x.rotate(meio + (deCima ? Math.PI / 2 : -Math.PI / 2));
+    x.fillText(ch, 0, 0);
+    x.restore();
+    ang += (deCima ? 1 : -1) * larg[i] / r;
+  });
+}
+
+function folha(x, cx, cy, ang, comp, larg) {
+  x.save(); x.translate(cx, cy); x.rotate(ang);
+  x.beginPath();
+  x.moveTo(0, 0);
+  x.bezierCurveTo(comp * 0.25, -larg * 0.75, comp * 0.7, -larg * 0.6, comp, 0);
+  x.bezierCurveTo(comp * 0.7, larg * 0.6, comp * 0.25, larg * 0.75, 0, 0);
+  x.fill();
+  x.restore();
+}
+function nervura(x, cx, cy, ang, comp) {
+  x.save(); x.translate(cx, cy); x.rotate(ang);
+  x.lineWidth = 5; x.lineCap = 'round';
+  x.beginPath(); x.moveTo(comp * 0.12, 0); x.quadraticCurveTo(comp * 0.5, -3, comp * 0.86, 0); x.stroke();
+  x.restore();
+}
+
+function coroa(xF, xC, xN) {
+  // dois ramos de louro, de baixo (90°) subindo pelos lados até perto do texto
+  const R = 700;
+  [-1, 1].forEach(lado => {
+    const a0 = Math.PI / 2 + lado * 0.17, a1 = Math.PI / 2 + lado * 2.0;
+    // haste
+    xC.lineWidth = 11; xC.lineCap = 'round';
+    xC.beginPath();
+    const n = 80;
+    for (let i = 0; i <= n; i++) { const a = a0 + (a1 - a0) * i / n; const rr = R - 6 * Math.sin(i / n * Math.PI); const px = C + rr * Math.cos(a), py = C + rr * Math.sin(a); i ? xC.lineTo(px, py) : xC.moveTo(px, py); }
+    xC.stroke();
+    // folhas em pares, diminuindo para a ponta
+    const pares = 13;
+    for (let i = 0; i < pares; i++) {
+      const t = (i + 0.35) / pares;
+      const a = a0 + (a1 - a0) * t;
+      const px = C + R * Math.cos(a), py = C + R * Math.sin(a);
+      const tang = a + lado * Math.PI / 2;           // direção de crescimento do ramo
+      const comp = 150 - 60 * t, larg = 54 - 18 * t;
+      const abre = 0.62;
+      [-1, 1].forEach(fora => {
+        const ang = tang + fora * abre * lado;
+        const ox = px + Math.cos(a) * fora * 10, oy = py + Math.sin(a) * fora * 10;
+        folha(xF, ox, oy, ang, comp, larg);
+        nervura(xN, ox, oy, ang, comp);
+      });
+    }
+    // folha da ponta
+    const px = C + R * Math.cos(a1), py = C + R * Math.sin(a1);
+    folha(xF, px, py, a1 + lado * Math.PI / 2, 86, 30); nervura(xN, px, py, a1 + lado * Math.PI / 2, 86);
+  });
+}
+
+async function gerar() {
+  await document.fonts.load('700 200px Cormorant');
+  await document.fonts.load('600 80px Instrument');
+  const out = {};
+  // ---------- FRENTE ----------
+  let [c, x] = novo(); anel(x, 905, 1000); out.f_aro = c.toDataURL();
+  [c, x] = novo(); x.lineWidth = 6; x.beginPath(); x.arc(C, C, 893, 0, Math.PI * 2); x.stroke(); out.f_filete = c.toDataURL();
+  [c, x] = novo(); for (let i = 0; i < 150; i++) { const a = i / 150 * Math.PI * 2; x.beginPath(); x.arc(C + 868 * Math.cos(a), C + 868 * Math.sin(a), 9.5, 0, Math.PI * 2); x.fill(); } out.f_contas = c.toDataURL();
+  [c, x] = novo(); disco(x, 852); out.f_campo = c.toDataURL();
+  [c, x] = novo(); x.lineWidth = 3.2; for (let i = 0; i < 240; i++) { const a = i / 240 * Math.PI * 2; x.beginPath(); x.moveTo(C + 575 * Math.cos(a), C + 575 * Math.sin(a)); x.lineTo(C + 850 * Math.cos(a), C + 850 * Math.sin(a)); x.stroke(); } out.f_raios = c.toDataURL();
+  let [cf, xf] = novo(), [cc, xc] = novo(), [cn, xn] = novo();
+  coroa(xf, xc, xn); out.f_folhas = cf.toDataURL(); out.f_haste = cc.toDataURL(); out.f_nervuras = cn.toDataURL();
+  [c, x] = novo();
+  textoEmArco(x, 'CONCLUINTE', 790, -Math.PI / 2, '600 82px Instrument', 26, true);
+  out.f_texto = c.toDataURL();
+  [c, x] = novo();
+  x.font = '700 760px Cormorant'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+  x.fillText('42', C, C + 150);
+  x.font = '600 74px Instrument';
+  const km = 'K M'; x.fillText(km, C + 40, C + 345);
+  out.f_numero = c.toDataURL();
+  [c, x] = novo();
+  textoEmArco(x, '42,195 KM · 2026', 800, Math.PI / 2, '600 54px Instrument', 14, false);
+  out.f_texto2 = c.toDataURL();
+  // ---------- VERSO ----------
+  [c, x] = novo(); x.lineWidth = 3; for (let r = 120; r < 840; r += 15) { x.beginPath(); for (let i = 0; i <= 720; i++) { const a = i / 720 * Math.PI * 2; const rr = r + 5 * Math.sin(a * 18 + r * 0.05); const px = C + rr * Math.cos(a), py = C + rr * Math.sin(a); i ? x.lineTo(px, py) : x.moveTo(px, py); } x.stroke(); } out.v_guilhoche = c.toDataURL();
+  [c, x] = novo(); disco(x, 520); out.v_placa = c.toDataURL();
+  [c, x] = novo();
+  x.textAlign = 'center'; x.textBaseline = 'middle';
+  x.font = '700 250px Cormorant'; x.fillText('CUNHO', C, C - 40);
+  x.font = '600 56px Instrument'; x.fillText('Nº 0042 / 2000', C, C + 150);
+  x.fillRect(C - 180, C + 80, 360, 6);
+  out.v_texto = c.toDataURL();
+  [c, x] = novo();
+  textoEmArco(x, 'MEDALHA CUNHADA EM LATÃO', 780, -Math.PI / 2, '600 58px Instrument', 16, true);
+  textoEmArco(x, 'BANHO DE OURO · 70 MM', 780, Math.PI / 2, '600 58px Instrument', 16, false);
+  out.v_arco = c.toDataURL();
+  return out;
+}
+window.gerar = gerar;
+</script>
+</body></html>
