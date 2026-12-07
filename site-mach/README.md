@@ -27,7 +27,9 @@ Para ver no computador: `python3 -m http.server 8000 --directory site-mach` e ab
 | 7 | Pedido | Formulário sem campo obrigatório. Monta o cartão do pedido e abre o WhatsApp com a mensagem pronta, ou copia o texto para o direct. |
 | 8 | Rodapé | O jatinho escreve MΛCH uma vez, contato e links. |
 
-O menu fica fixo no topo. A linha fina embaixo dele é a régua da página: vai de M 0.40 (topo) a M 1.20 (fim).
+O menu fica fixo no topo. A linha fina embaixo dele é a régua da página: vai de M 0.40 (topo) a M 1.20 (fim). O valor "M 0.00" do menu some enquanto a régua da abertura ou a de "Como funciona" está à vista, para a tela nunca mostrar duas velocidades diferentes. Em "Como funciona", o valor do rótulo é sempre o do passo da vez (M 0.40, 0.60, 0.80 ou 1.00).
+
+Os textos de "Seu ramo" e das Dúvidas foram escritos só para o site. Regra do estúdio: site e posts do Instagram não repetem frase. Ao mexer nesses textos, confira com os posts em `instagram/`.
 
 ## A abertura (componente para trocar)
 
@@ -39,13 +41,14 @@ Fica em três lugares, todos marcados com "PRIMEIRA TELA":
 Para trocar a abertura, substitua só essas três partes. O resto do site não depende delas.
 
 Como funciona, por tempo e não por rolagem:
-- **0 a 1,4 s:** o túnel é feito de páginas-modelo iguais, em cinza, e o Λ está apagado. A régua sobe de M 0.40 e o rótulo conta "SITE 41 · MESMO MODELO", "SITE 42"…
-- **1,4 s (M 1.00):** o único estrondo do site. Um clarão curto e um anel fino laranja varrem as páginas iguais, o Λ acende em laranja e o rótulo vira "ZERO TEMPLATE".
+- **0 a 1,4 s:** o túnel é feito de páginas-modelo iguais, em cinza, e o Λ está apagado. As páginas passam sempre por fora do Λ, nunca por cima dele. A régua sobe de M 0.40, cada vez mais rápido, sem parar antes da barreira, e o rótulo conta "SITE 41 · MESMO MODELO", "SITE 42"…
+- **1,4 s (M 1.00):** o único estrondo do site. Um clarão curto e um anel fino laranja, que sai do Λ e cresce até passar da largura da tela, varrem as páginas iguais, o Λ acende em laranja e o rótulo vira "ZERO TEMPLATE".
 - **Até 2,1 s:** entram os anéis de choque em alumínio e a régua fecha em M 1.20. Depois disso tudo fica calmo: os anéis andam devagar e o Λ flutua.
 - **Nada prende a rolagem.** A seção tem uma tela e rola normalmente. O título e os botões são texto parado: aparecem na hora e nunca somem.
 - Rolar, tocar ou apertar uma tecla antes de 1,4 s adianta o estrondo. Ele acontece uma vez só; voltar ao topo não repete.
 - Se a página abre já rolada (por um link como `#pedido`), com "menos movimento" ligado no aparelho ou sem JavaScript, a abertura aparece direto no estado final, parada.
 - **Modo leve automático:** se o aparelho não segurar o ritmo nos primeiros quadros, o túnel baixa a resolução e desenha menos páginas e riscos. O desenho continua o mesmo.
+- **O texto fica sempre legível:** o próprio desenho se apaga atrás do título, da frase, dos botões e da régua (um véu suave feito no canvas, sem caixa aparente). No celular, as páginas-modelo somem antes de chegar à régua.
 - É canvas 2D e CSS, sem WebGL.
 
 ## Onde mudar as coisas
@@ -83,7 +86,7 @@ Estes campos do `CONFIG` são decisão do dono. O site nunca inventa esses valor
 | `prazoMedio` | texto curto, como `'3 semanas'` | Igual ao de cima. Se um dos dois ficar vazio (`''`), nenhuma das frases aparece e a primeira dúvida volta ao texto sem valores. |
 | `duvidasExtras` | lista de `{ p: 'Pergunta?', r: 'Resposta.' }` | Cada pergunta com resposta escrita entra no fim da sanfona. Resposta vazia (`r: ''`) = a pergunta não aparece. |
 
-Hoje os três estão preenchidos com as respostas dadas pelo dono em 07/12. A resposta de "Quanto custa?" no ramo "Outro" (lista `RAMOS`) repete o preço: se mudar o preço, mude lá também.
+Hoje os três estão preenchidos com as respostas dadas pelo dono em 07/12. A resposta de "Quanto custa?" no ramo "Outro" usa o mesmo `precoApartir`: mudou o preço no `CONFIG`, mudou lá também, sem mexer em mais nada.
 
 Também dá para acrescentar depois, sempre com dado real: novos clientes em "Trabalhos" (com autorização de cada um) e depoimentos.
 
@@ -112,11 +115,12 @@ Seis animações ao vivo, cada uma num cartão: três colunas no computador, dua
 - As instruções mudam sozinhas: quem está no celular lê "toque", quem está com mouse lê "passe o mouse".
 - Cada animação só é montada quando o cartão chega perto da tela e para quando ele sai.
 - Com "menos movimento", nada se mexe sozinho.
+- **Teclado:** nas animações 01, 04 e 05 dá para parar com Tab em cima do quadro e mexer com as setas. Aparece o aviso "Use as setas do teclado".
 - **O menu e o rodapé são cópias dos do `index.html`.** Mudou num, mude no outro.
 
 ## Vídeos dos trabalhos
 
-Versões leves (480x854, sem som, em loop). Somam 2,03 MB. Cada vídeo só é baixado quando a pessoa chega perto dele, toca sem som quando está na tela e para quando sai. Há um botão para pausar. Com "menos movimento" ou economia de dados, ficam só a capa e o botão.
+Versões leves (480x854, sem som, em loop). Somam 2,03 MB. Nada disso pesa na primeira vista: as capas só são pedidas depois da primeira rolagem (ou toque), quando o cartão chega perto da tela, e cada vídeo só é baixado na hora de tocar. O vídeo toca sem som quando está na tela e para quando sai. Há um botão para pausar. Com "menos movimento" ou economia de dados, ficam só a capa e o botão, e o vídeo só é baixado se a pessoa tocar no botão.
 
 | Arquivo | Duração | Tamanho | Capa |
 |---|---|---|---|
@@ -156,11 +160,17 @@ No começo do `styles.css`:
 --laranja-texto: #c2410a; /* texto pequeno laranja sobre o off-white */
 ```
 
-**A regra do laranja:** no máximo um destaque laranja por tela. Por isso o botão "WhatsApp" do menu fica só no contorno enquanto outro botão laranja está à vista (o da abertura, o "Enviar pelo WhatsApp" do pedido e o do fim da página "Animações") e fica laranja no resto da página. O texto dos botões laranja é escuro (#111214), porque branco sobre o laranja não tem contraste suficiente.
+**A regra do laranja:** no máximo um destaque laranja por tela. Por isso o botão "WhatsApp" do menu fica só no contorno enquanto outro botão laranja está à vista (o da abertura, o "Enviar pelo WhatsApp" do pedido e o do fim da página "Animações") e fica laranja no resto da página. A troca é uma faixa laranja que entra da esquerda para a direita em 0,2 s, e não uma mistura de cores. Com o menu do celular aberto, ele também volta ao contorno. Na página "Animações" as demonstrações não usam laranja (ponteiro do relógio, palavra em destaque, foto e botão "Reservar mesa" são em alumínio ou tinta): o laranja fica só no botão de WhatsApp e no Λ da marca. O texto dos botões laranja é escuro (#111214), porque branco sobre o laranja não tem contraste suficiente.
 
-**Fontes (Google Fonts):** Saira 300 a 500 (títulos e marcações), Hanken Grotesk 400 e 600 (texto) e JetBrains Mono 500 (números e rótulos). Se as fontes não carregarem, o título da abertura continua em duas linhas com a fonte de reserva.
+**Fontes (Google Fonts):** Saira 300 a 500 (títulos e marcações), Hanken Grotesk 400 e 600 (texto) e JetBrains Mono 500 (números e rótulos). Se as fontes não carregarem, o título da abertura continua em duas linhas com a fonte de reserva. As fontes de reserva (quatro, no começo do `styles.css`) foram ajustadas para ter a mesma largura e a mesma altura de linha das do Google, então o texto não muda de tamanho nem de quebra quando elas chegam. Para o título, a reserva procura primeiro uma fonte fina do aparelho. Onde não houver, numa rede lenta ainda dá para notar, por um instante, o título com traço mais grosso.
 
 Para trocar uma seção de cor, ponha ou tire a classe `clara` dela no `index.html`.
+
+## Antes de publicar
+
+Suba para a hospedagem só estes arquivos: `index.html`, `animacoes.html`, os três `.css`, os três `.js` e a pasta `assets/`.
+
+**Não suba o arquivo `.env`.** Ele guarda uma chave e fica nesta pasta só para uso interno. O git já ignora esse arquivo, mas, se a pasta inteira for enviada para a hospedagem, ele vai junto e pode ficar aberto para qualquer pessoa. O `README.md` também não precisa ir.
 
 ## Medidas desta versão
 
@@ -168,16 +178,26 @@ Medido em 07/12 com um celular simulado (390x844, rede de 1,6 Mbps com 150 ms de
 
 | Medida | Resultado |
 |---|---|
-| Altura da página inicial | 7,99 telas (6.747 px) |
+| Altura da página inicial | 7,94 telas |
 | Altura da página "Animações" | 4,44 telas |
-| Maior pintura (LCP) | 0,72 s. É o texto da abertura (título e frase são pintados juntos). |
-| Deslocamento de layout (CLS) | 0,0008 |
-| Quadros, parado e rolando | mediana de 16,7 ms (60 por segundo) |
-| Tarefas longas ao rolar | nenhuma |
+| Maior pintura (LCP) | 0,89 s. O navegador aponta a frase da abertura, e não o título, como maior elemento (os dois são pintados juntos). |
+| Deslocamento de layout (CLS) | abaixo de 0,001 na página inicial, com as fontes normais, atrasadas ou bloqueadas (360 a 1440 px). Zero na página "Animações". |
+| Quadros, parado e rolando | mediana de 16,7 ms (60 por segundo), medida na rodada anterior e não repetida nesta |
+| Tarefas longas ao rolar | nenhuma (medida na rodada anterior) |
 | Erros de console e requisições com falha | nenhum |
-| Primeira vista, sem compressão (servidor de teste) | 266 KB: 123 KB de texto (HTML, CSS e JS), 90 KB de fontes e 55 KB das duas primeiras capas |
-| Primeira vista, com compressão gzip (o que as hospedagens entregam) | cerca de 182 KB: os 123 KB de texto viram 36 KB |
-| Vídeos somados | 2,03 MB, baixados só perto da tela |
+| Primeira vista, sem compressão (servidor de teste) | 218 KB: 127 KB de texto (HTML, CSS e JS) e 91 KB de fontes. Nenhuma imagem e nenhum vídeo antes de a pessoa rolar. |
+| Primeira vista, com compressão gzip (o que as hospedagens entregam) | cerca de 130 KB: os 127 KB de texto viram 38 KB |
+| Vídeos somados | 2,03 MB. Cada um só é baixado na hora de tocar. |
 | Rolagem lateral | nenhuma em 320, 360, 390, 1280, 1366 e 1440 px |
 
-A meta de 200 KB na primeira vista só é atingida com compressão ligada na hospedagem (é o padrão nas hospedagens comuns de site estático). Sem compressão, a primeira vista fica acima da meta.
+A meta de 200 KB na primeira vista é atingida com compressão ligada na hospedagem (é o padrão nas hospedagens comuns de site estático). Sem compressão, ficam 218 KB.
+
+**Trocas feitas de propósito** para a página inicial caber em 8 telas no celular:
+- As perguntas das Dúvidas têm 52 px de altura de toque no celular, e não os 60 px do plano. Continua acima do mínimo de 44 px.
+- O respiro das seções no celular é de 56 px, e não de 72 px.
+
+**O que não bate com o plano e ficou assim:**
+- O vídeo da Navalha é escuro do começo ao fim (o site é escuro de propósito). O primeiro quadro mostra o site, mas o brilho médio dele é 25 de 255, abaixo dos 40 que o plano pedia.
+- No computador com tela baixa (1280x720), o vídeo de cada trabalho diminui para caber inteiro abaixo do menu. O nome, a frase e os links aparecem com um pouco de rolagem.
+- No vídeo da Navalha, um rótulo pequeno do próprio site gravado passa por cima de outro por um instante. Está dentro da gravação: só some gravando o vídeo de novo.
+- O cabeçalho do cartão do pedido é "MACH · Cartão do pedido" (antes era "Cartão de embarque"), para a peça ter uma referência de aviação só.

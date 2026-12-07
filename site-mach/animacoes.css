@@ -5,7 +5,7 @@
    (logo e cartão que inclina). As demonstrações usam alumínio e tinta. */
 
 .lab-topo { padding: calc(var(--topo-h) + env(safe-area-inset-top, 0px) + clamp(16px, 5vw, 64px)) 0 clamp(20px, 4vw, 44px); }
-.lab-volta { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; color: var(--apoio); text-decoration: none; font-size: 16px; }
+.lab-volta { display: flex; width: -moz-fit-content; width: fit-content; align-items: center; gap: 8px; min-height: 44px; color: var(--apoio); text-decoration: none; font-size: 16px; }
 .lab-volta:hover { color: var(--texto); text-decoration: underline; text-underline-offset: 5px; }
 .lab-topo h1 { margin-top: 4px; font-family: var(--display); font-weight: 300; font-size: clamp(34px, 9vw, 40px); line-height: 1.04; letter-spacing: -0.015em; }
 .lab-topo .lead { margin-top: 10px; }
@@ -32,6 +32,9 @@
 .lab-card.clara .lab-txt > .lab-dica { color: var(--tinta) !important; }
 .lab-dica::before { content: ""; position: absolute; left: 1px; top: 0.5em; width: 7px; height: 7px; background: currentColor; transform: rotate(45deg); }
 @media (min-width: 700px) { .lab-txt { gap: 8px; padding: 20px 20px 22px; } .lab-card h2 { font-size: 24px; } }
+/* os palcos que respondem ao mouse também respondem às setas do teclado; com o foco neles, aparece o aviso */
+.lab-palco:focus-visible { outline-offset: -4px; }
+.lab-palco[tabindex]:focus-visible::after { content: "Use as setas do teclado"; position: absolute; z-index: 5; right: 12px; top: 12px; padding: 4px 7px 3px; font: 500 11px/1.3 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--tinta); background: var(--texto); }
 /* textos que mudam conforme o aparelho: dedo ou mouse */
 .so-mouse { display: none; }
 @media (hover: hover) and (pointer: fine) { .so-toque { display: none; } .so-mouse { display: inline; } }
@@ -141,16 +144,21 @@
 /* ── texto que acende (cartão claro) ── */
 .palco-texto { display: flex; align-items: center; padding: 24px 22px; }
 .acende { font-family: var(--display); font-weight: 400; font-size: clamp(25px, 6.6vw, 30px); line-height: 1.25; letter-spacing: -0.01em; }
+/* a frase só aparece com a fonte dela já carregada (ou depois de 3 s): assim ela não muda de quebra na frente da pessoa */
+html.js .acende:not(.pronta) { visibility: hidden; animation: frase-mostra 0s linear 3s forwards; }
+@keyframes frase-mostra { to { visibility: visible; } }
 .acende em { font-style: normal; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .acende-js .w { color: #8f897f; transition: color 280ms ease; }
 .acende-js .w.on { color: var(--tinta); }
-.acende-js .w.destaque.on { color: var(--tinta); }
+/* a palavra em destaque ganha um fio embaixo, em tinta (sem laranja) */
+.acende-js .w.destaque { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
 
 /* ── paisagem em camadas (duas tonalidades por serra) ── */
 .palco-camadas { background: linear-gradient(180deg, #111317 0%, #1b1b1d 52%, #2c2622 100%); touch-action: pan-y; cursor: grab; -webkit-user-select: none; user-select: none; }
 .cam { position: absolute; inset: -11% -16%; will-change: transform; pointer-events: none; }
 .cam svg { width: 100%; height: 100%; }
-.cam-nome { position: absolute; left: 19%; top: 22%; display: grid; gap: 6px; text-align: left; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.05; letter-spacing: -0.01em; color: var(--texto); }
+/* o nome fica no alto e o sol pousa no vale, mais abaixo: os dois nunca se encostam, nem com a paisagem em movimento */
+.cam-nome { position: absolute; left: 19%; top: 18%; display: grid; gap: 6px; text-align: left; font-family: var(--display); font-weight: 400; font-size: 26px; line-height: 1.05; letter-spacing: -0.01em; color: var(--texto); }
 .cam-nome small { font-size: 10px; letter-spacing: 0.1em; color: var(--apoio); }
 
 /* ── botão que responde ── */

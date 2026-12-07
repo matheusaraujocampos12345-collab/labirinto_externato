@@ -22,9 +22,9 @@
 /* sem JavaScript: três anéis parados, em alumínio, desenhados em CSS em volta do Λ */
 html:not(.js) .pt-palco {
   background:
-    radial-gradient(circle at 50% 30%, transparent 0 27vmin, rgba(223, 227, 231, 0.28) 27.1vmin, transparent 27.4vmin),
-    radial-gradient(circle at 50% 30%, transparent 0 38vmin, rgba(223, 227, 231, 0.2) 38.1vmin, transparent 38.4vmin),
-    radial-gradient(circle at 50% 30%, transparent 0 52vmin, rgba(223, 227, 231, 0.12) 52.1vmin, transparent 52.4vmin);
+    radial-gradient(circle at 50% var(--cy, 30%), transparent 0 27vmin, rgba(223, 227, 231, 0.28) 27.1vmin, transparent 27.4vmin),
+    radial-gradient(circle at 50% var(--cy, 30%), transparent 0 38vmin, rgba(223, 227, 231, 0.2) 38.1vmin, transparent 38.4vmin),
+    radial-gradient(circle at 50% var(--cy, 30%), transparent 0 52vmin, rgba(223, 227, 231, 0.12) 52.1vmin, transparent 52.4vmin);
 }
 /* o clarão do estrondo: tela cheia, 160 ms, uma vez (a classe é posta pelo primeira-tela.js) */
 .pt-palco::after { content: ""; position: absolute; inset: 0; z-index: 5; background: #fff1e8; opacity: 0; pointer-events: none; }
@@ -90,15 +90,19 @@ html.pt-vai .pt:not(.pt-aceso):not(.pt-js) .pt-ponteiro { visibility: hidden; }
 
 /* ── o texto: título em duas linhas fixas, uma frase e dois botões ── */
 .pt-texto { position: relative; z-index: 3; padding: 0 var(--borda-d) calc(24px + env(safe-area-inset-bottom, 0px)) var(--borda); }
-/* um véu do mesmo preto atrás do texto, para nenhuma linha do túnel cruzar as letras */
-.pt-texto::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -48px; bottom: 0; background: linear-gradient(to bottom, rgba(10, 12, 15, 0), #0a0c0f 48px); pointer-events: none; }
+/* Nenhuma linha do túnel cruza as letras nem a régua: o primeira-tela.js apaga o desenho do canvas
+   atrás delas, com borda esfumada (o fundo que aparece é o próprio preto da seção, sem emenda).
+   Sem JavaScript, quem faz esse papel é um véu do mesmo preto, por cima dos anéis desenhados em CSS. */
+html:not(.js) .pt-texto::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -48px; bottom: 0; background: linear-gradient(to bottom, rgba(10, 12, 15, 0), #0a0c0f 48px); pointer-events: none; }
 .pt h1 { font-family: var(--display); font-weight: 300; font-size: clamp(26px, 7.4vw, 34px); line-height: 1.06; letter-spacing: -0.015em; }
 .pt h1 span { display: block; white-space: nowrap; }
 .pt-texto p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--apoio); max-width: 32rem; }
-.pt-botoes { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
-.pt-botoes .btn { flex: 1 1 0; padding-inline: 12px; }
-.pt-botoes #pt-zap { flex: 1.4 1 0; }
-@media (max-width: 339px) { .pt-botoes .btn, .pt-botoes #pt-zap { flex: 1 1 100%; } .pt h1 { letter-spacing: -0.03em; } }
+/* os dois botões dividem a largura numa proporção fixa: a posição deles não depende da fonte que já carregou */
+.pt-botoes { margin-top: 18px; display: flex; gap: 10px; }
+.pt-botoes .btn { flex: 1 1 0; min-width: 0; padding-inline: 8px; }
+.pt-botoes #pt-zap { flex: 1.55 1 0; }
+/* tela muito estreita: um embaixo do outro, o WhatsApp em cima */
+@media (max-width: 339px) { .pt-botoes { flex-direction: column; } .pt-botoes .btn, .pt-botoes #pt-zap { flex: none; } .pt h1 { letter-spacing: -0.03em; } }
 
 /* telas baixas */
 @media (max-height: 700px) and (max-width: 899px) {
@@ -116,10 +120,10 @@ html.pt-vai .pt:not(.pt-aceso):not(.pt-js) .pt-ponteiro { visibility: hidden; }
 
 /* computador: texto à esquerda, Λ à direita, régua de ponta a ponta no pé (a linha é a emenda com a seção seguinte) */
 @media (min-width: 900px) {
-  html:not(.js) .pt-palco { --dx: min(408px, 33.33vw - 19px); background-position: var(--dx) 0, var(--dx) 0, var(--dx) 0; background-repeat: no-repeat; }
+  html:not(.js) .pt-palco { --cy: 45.8%; --dx: min(408px, 33.33vw - 19px); background-position: var(--dx) 0, var(--dx) 0, var(--dx) 0; background-repeat: no-repeat; }
   .pt-palco {
-    min-height: min(100vh - 24px, 920px);
-    min-height: min(100svh - 24px, 920px); /* a régua fica 24 px acima do pé da tela: dá para ver que ela é a emenda */
+    min-height: min(100vh, 920px);
+    min-height: min(100svh, 920px); /* a régua encosta no pé da tela: a linha dela é a emenda com a seção seguinte */
     max-height: 920px;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -129,12 +133,15 @@ html.pt-vai .pt:not(.pt-aceso):not(.pt-js) .pt-ponteiro { visibility: hidden; }
     padding-right: max(var(--borda-d), calc((100% - 1280px) / 2 + var(--borda-d)));
   }
   .pt-texto { grid-column: 1 / 9; grid-row: 1; align-self: center; padding: 44px 0 4px; }
-  /* o véu acompanha cada bloco de texto (título, frase e botões), com borda esfumada do mesmo preto:
-     nenhum anel e nenhuma página-modelo cruza as letras, e o túnel continua aparecendo em volta */
-  .pt-texto::before { content: none; }
-  .pt-texto > * { width: -moz-fit-content; width: fit-content; background: #0a0c0f; box-shadow: 0 0 36px 30px #0a0c0f; }
+  /* cada bloco de texto (título, frase e botões) tem a largura do que está escrito: o primeira-tela.js mede
+     os três e apaga o túnel só atrás deles, com borda esfumada; em volta, o túnel continua aparecendo */
+  html:not(.js) .pt-texto::before { content: none; }
+  .pt-texto > * { width: -moz-fit-content; width: fit-content; }
+  html:not(.js) .pt-texto > * { background: #0a0c0f; box-shadow: 0 0 64px 36px #0a0c0f; }
   .pt h1 { font-size: clamp(44px, 4.8vw, 72px); }
-  .pt-texto p { margin-top: 18px; font-size: 19px; max-width: 30rem; }
+  /* a frase em duas linhas fixas, uma por sentença: a quebra não depende da fonte que já carregou */
+  .pt-texto p { margin-top: 18px; font-size: 19px; max-width: none; white-space: nowrap; }
+  .pt-extra { display: block; }
   .pt-botoes { margin-top: 28px; gap: 12px; }
   .pt-botoes .btn, .pt-botoes #pt-zap { flex: 0 0 auto; min-height: 52px; padding-inline: 26px; }
   .pt-objeto { grid-column: 9 / 13; grid-row: 1; padding: 24px 0; }

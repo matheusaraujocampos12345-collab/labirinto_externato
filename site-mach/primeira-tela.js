@@ -21,6 +21,8 @@
   var elRotulo = sec.querySelector('.pt-rotulo');
   var elMach = sec.querySelector('.pt-mach');
   var elPonteiro = sec.querySelector('.pt-ponteiro');
+  var elRegua = sec.querySelector('.pt-regua');
+  var elTexto = sec.querySelector('.pt-texto');
   var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
   var acende = function () { sec.classList.add('pt-aceso', 'pt-calmo-ok'); };
   if (!ctx || !cel || !cena || !elRotulo || !elMach || !elPonteiro) { acende(); return; } // fica o estado final, parado
@@ -50,6 +52,7 @@
   var suave = function (a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   var empuxo = function (x) { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   var planeio = function (x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
+  var expo = function (x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * Math.max(0, x)); };
 
   /* ── a régua ── */
   var txtRotulo = '', txtMach = '';
@@ -62,6 +65,44 @@
 
   /* ── medidas ── */
   var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, celH = 0, celL = 0, celA = 0, raioFim = 0, leve = false, retrato = true, dY = 0;
+  var yRegua = 0, areaLivre = 0;
+  // o véu: um desenho guardado (em meia resolução) do que precisa ficar limpo; a cada quadro ele apaga o túnel ali
+  var veu = document.createElement('canvas'), vctx = veu.getContext('2d');
+  function fazVeu(rp) {
+    var e = 0.5, g;
+    veu.width = Math.max(1, Math.round(W * e));
+    veu.height = Math.max(1, Math.round(H * e));
+    vctx.setTransform(e, 0, 0, e, 0, 0);
+    vctx.clearRect(0, 0, W, H);
+    if (retrato) {
+      // celular: da régua para baixo fica tudo limpo; o túnel some aos poucos nos 40 px acima dela
+      g = vctx.createLinearGradient(0, yRegua - 48, 0, yRegua - 8);
+      g.addColorStop(0, 'rgba(0,0,0,0)');
+      g.addColorStop(1, '#000');
+      vctx.fillStyle = g;
+      vctx.fillRect(0, yRegua - 48, W, H - yRegua + 48);
+      return;
+    }
+    // computador: a faixa da régua, no pé, e um bloco esfumado atrás do título, da frase e dos botões
+    g = vctx.createLinearGradient(0, yRegua - 32, 0, yRegua + 8);
+    g.addColorStop(0, 'rgba(0,0,0,0)');
+    g.addColorStop(1, '#000');
+    vctx.fillStyle = g;
+    vctx.fillRect(0, yRegua - 32, W, H - yRegua + 32);
+    vctx.fillStyle = '#000';
+    vctx.shadowColor = '#000';
+    vctx.shadowBlur = 44 * e;
+    for (var i = 0; i < elTexto.children.length; i++) {
+      var r = elTexto.children[i].getBoundingClientRect();
+      vctx.fillRect(r.left - rp.left - 28, r.top - rp.top - 18, r.width + 56, r.height + 36);
+    }
+    vctx.shadowBlur = 0;
+  }
+  function passaVeu() {
+    ctx.globalCompositeOperation = 'destination-out';
+    ctx.drawImage(veu, 0, 0, W, H);
+    ctx.globalCompositeOperation = 'source-over';
+  }
   function medir() {
     var tc = cena.style.transform, ts = cel.style.transform;
     cena.style.transform = 'none';
@@ -83,6 +124,10 @@
     // até onde o anel do estrondo cresce: no celular, pouco além da largura da tela (o resto fica atrás do texto);
     // no computador, cerca de 60% da tela. Assim dá para ver o anel saindo do Λ antes de ele sumir.
     raioFim = retrato ? Math.max(cx, W - cx) * 1.6 : Math.min(Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.05, Math.max(W, H) * 0.62);
+    // onde começa a régua e quanto de palco sobra acima dela (no celular, é o espaço das páginas-modelo)
+    yRegua = elRegua.getBoundingClientRect().top - rp.top;
+    areaLivre = yRegua - (parseFloat(getComputedStyle(palco).paddingTop) || 0);
+    fazVeu(rp);
     cena.style.transform = tc;
     cel.style.transform = ts;
   }
@@ -167,7 +212,8 @@
       var longe = 1 + 0.6 * v, some = 1 - v;
       var voltaP = NP * VAO, feitas = 0;
       // o tamanho das páginas segue a tela (não o Λ), para lerem como páginas mesmo no celular
-      var baseP = retrato ? W * 0.4 : Math.min(W, H) * 0.4, afasta = retrato ? 0.25 : 0.4, achata = retrato ? 1 : 0.8;
+      // (no celular, também o espaço acima da régua: em tela baixa as páginas encolhem para não se amontoarem)
+      var baseP = retrato ? Math.min(W * 0.4, areaLivre * 0.34) : Math.min(W, H) * 0.4, afasta = retrato ? 0.25 : 0.4, achata = retrato ? 1 : 0.8;
       // a caixa do símbolo, com folga: nenhuma página entra nela (o Λ fica livre)
       var meiaL = celL / 2 + 10, cima = celA * 0.36 + 10, baixo = celA * 0.64 + 10;
       for (i = 0; i < NP && feitas < 9; i++) {
@@ -209,7 +255,7 @@
     // o estrondo: um anel fino que cresce a partir do Λ, uma vez só (o clarão de 160 ms é do CSS: .pt-clarao)
     if (!direto && tB >= 0 && tB < 700) {
       var u = tB / 700;
-      var R = celH * 0.3 + (raioFim - celH * 0.3) * (1 - (1 - u) * (1 - u)); // sai rápido do Λ e desacelera, sem pular
+      var R = celH * 0.3 + (raioFim - celH * 0.3) * expo(u); // sai rápido do Λ e freia seco no fim
       var queda = u <= 0.55 ? 1 : 1 - (u - 0.55) / 0.45;
       ctx.lineWidth = 2;
       ctx.strokeStyle = 'rgba(255,107,26,' + (0.95 * queda).toFixed(3) + ')';
@@ -218,6 +264,7 @@
       ctx.strokeStyle = 'rgba(223,227,231,' + (0.35 * queda).toFixed(3) + ')';
       ctx.beginPath(); ctx.arc(ccx, ccy, R * 0.9, 0, 6.2832); ctx.stroke();
     }
+    passaVeu();
   }
 
   /* ── o Λ: flutua e gira de leve; sobe até 40 px com a rolagem ── */
@@ -273,7 +320,7 @@
     if (tB < 0) {
       T += dt * 1000;
       if (pula || T >= 1400 || sec.classList.contains('pt-aceso')) estrondo();
-      else regua(Math.min(0.99, 0.4 + 0.6 * Math.pow(T / 1400, 1.7)), 'SITE ' + Math.min(47, 41 + Math.floor(6.4 * T / 1400)) + ' · MESMO MODELO');
+      else regua(0.4 + 0.58 * empuxo(T / 1400), 'SITE ' + Math.min(47, 41 + Math.floor(6.4 * T / 1400)) + ' · MESMO MODELO');
     } else if (!fechou) {
       tB += dt * 1000;
       if (!calmoOk && tB >= 400) { calmoOk = true; sec.classList.add('pt-calmo-ok'); }
@@ -309,6 +356,7 @@
       ctx.strokeStyle = 'rgba(223,227,231,' + alfas[i] + ')';
       ctx.beginPath(); ctx.arc(cx, cy + dY, celH * raios[i], 0, 6.2832); ctx.stroke();
     }
+    passaVeu();
   }
 
   sec.classList.add('pt-js');

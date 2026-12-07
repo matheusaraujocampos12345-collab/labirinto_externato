@@ -30,6 +30,25 @@
   // aproxima um valor do alvo no mesmo ritmo em qualquer taxa de quadros
   const segue = (atual, alvo, dt, vel) => atual + (alvo - atual) * (1 - Math.exp(-dt * vel));
 
+  // teclado: com o foco no palco, as setas fazem o papel do mouse (e, ao sair, o palco volta ao repouso)
+  function teclas(palco, mira, solta) {
+    let u = 0.5, v = 0.5;
+    const aponta = () => {
+      const r = palco.getBoundingClientRect();
+      mira({ clientX: r.left + r.width * u, clientY: r.top + r.height * v, pointerType: 'mouse', buttons: 1 });
+    };
+    palco.addEventListener('keydown', (e) => {
+      const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+      if (!d || e.target !== palco) return;
+      e.preventDefault();
+      u = clamp(u + d[0] * 0.16);
+      v = clamp(v + d[1] * 0.16);
+      aponta();
+    });
+    palco.addEventListener('focus', () => { if (palco.matches(':focus-visible')) aponta(); });
+    palco.addEventListener('blur', () => { u = 0.5; v = 0.5; solta(); });
+  }
+
   const ANIM = {};
 
   /* ── 04 · cartão que inclina, com reflexo de luz ── */
@@ -56,6 +75,7 @@
     palco.addEventListener('pointermove', mira);
     palco.addEventListener('pointerdown', mira);
     ['pointerleave', 'pointerup', 'pointercancel'].forEach((n) => palco.addEventListener(n, solta));
+    teclas(palco, mira, solta);
     desenha(1);
     if (reduz) return parado;
     return laco((t, dt) => {
@@ -171,6 +191,7 @@
     palco.addEventListener('pointerdown', (e) => { clearTimeout(soltaT); mira(e); });
     palco.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') soltaT = setTimeout(volta, 1400); });
     palco.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') volta(); });
+    teclas(palco, mira, volta);
     mede();
     if ('ResizeObserver' in window) new ResizeObserver(() => { mede(); desenha(0, 1); }).observe(palco);
     if (reduz) {
@@ -186,7 +207,7 @@
     const frase = $('.acende', palco);
     const partes = [];
     Array.from(frase.childNodes).forEach((no) => {
-      const destaque = no.nodeType === 1; // o <em> é a palavra que acende em laranja
+      const destaque = no.nodeType === 1; // o <em> é a palavra em destaque (ganha um fio embaixo)
       no.textContent.split(/(\s+)/).forEach((s) => {
         if (!s) return;
         if (/^\s+$/.test(s)) { partes.push(document.createTextNode(s)); return; }
@@ -199,6 +220,9 @@
     frase.textContent = '';
     partes.forEach((x) => frase.appendChild(x));
     const palavras = $$('.w', frase);
+    // só mostra a frase com a fonte pronta (o animacoes.css tem a espera máxima de 3 s)
+    const mostra = () => frase.classList.add('pronta');
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(mostra, mostra); else mostra();
     if (reduz) { palavras.forEach((w) => w.classList.add('on')); return parado; }
     frase.classList.add('acende-js');
     let acesas = -1, pedido = false, ouvindo = false;
@@ -235,6 +259,7 @@
     palco.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) mira(e); });
     palco.addEventListener('pointerdown', mira);
     ['pointerleave', 'pointerup', 'pointercancel'].forEach((n) => palco.addEventListener(n, () => { tocando = false; }));
+    teclas(palco, mira, () => { tocando = false; });
     mede();
     if ('ResizeObserver' in window) new ResizeObserver(mede).observe(palco);
     return laco((t, dt) => {

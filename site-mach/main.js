@@ -22,9 +22,9 @@ const RAMOS = {
   hamburgueria: {
     rotulo: 'Hamburgueria',
     pares: [
-      ['Manda o cardápio?', 'Cardápio com foto e preço, sem zoom em print.'],
-      ['Entrega no meu bairro?', 'Área de entrega e taxa logo na primeira tela.'],
-      ['Até que horas abre?', 'Horário de cada dia no topo da página.'],
+      ['Tem lanche sem carne?', 'Ingredientes de cada lanche, com os sem carne marcados.'],
+      ['Qual é a promoção de hoje?', 'Promoção do dia em destaque, logo no começo.'],
+      ['Dá para retirar aí?', 'Retirada explicada, com endereço e mapa.'],
     ],
     botao: 'Quero um site para a minha hamburgueria',
     msg: 'Oi, MACH. Tenho uma hamburgueria e quero um orçamento de site.',
@@ -200,11 +200,17 @@ const RAMOS = {
   (function progresso() {
     const barra = $('.progresso i');
     if (!barra) return;
-    const valor = $('.topo-mach'), pedido = $('#pedido'), abertura = $('#inicio');
-    let yPedido = 0, yFim = 1, yAbertura = 0, ultimo = '';
+    const valor = $('.topo-mach'), pedido = $('#pedido'), abertura = $('#inicio'), como = $('#como'), topo = $('#topo');
+    let yPedido = 0, yFim = 1, yAbertura = 0, yComoA = -1, yComoB = -1, ultimo = '';
     function mede() {
-      // enquanto a régua da abertura está à vista, o valor do menu fica escondido (duas velocidades na mesma tela confundem)
+      // enquanto a régua da abertura ou a de "Como funciona" está à vista, o valor do menu fica escondido
+      // (duas velocidades diferentes na mesma tela confundem)
       yAbertura = abertura ? abertura.offsetHeight - 80 : 0;
+      if (como) {
+        const r = como.getBoundingClientRect();
+        yComoA = r.top + window.scrollY - window.innerHeight;
+        yComoB = r.bottom + window.scrollY - (topo ? topo.offsetHeight : 0);
+      }
       yFim = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       yPedido = pedido ? clamp(pedido.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.6, 1, yFim) : 0;
     }
@@ -217,7 +223,7 @@ const RAMOS = {
       barra.style.transform = 'scaleX(' + ((m - 0.4) / 0.8).toFixed(4) + ')';
       const txt = 'M ' + m.toFixed(2);
       if (valor && txt !== ultimo) { ultimo = txt; valor.textContent = txt; }
-      if (valor) valor.classList.toggle('oculto', y < yAbertura);
+      if (valor) valor.classList.toggle('oculto', y < yAbertura || (y > yComoA && y < yComoB));
     }
     aoRolar.push(atualiza);
     const refaz = () => { mede(); atualiza(); };
@@ -255,7 +261,8 @@ const RAMOS = {
     function avalia() {
       videos.forEach((v, i) => {
         const pode = !reduz && !economia && !v._pausadoPeloUsuario;
-        const naVez = celular.matches ? (trilhoNaTela && fracao[i] >= 0.6) : visivel[i];
+        // no celular toca um só: o cartão da vez (o mais inteiro no trilho), e só com 60% dele à vista
+        const naVez = celular.matches ? (trilhoNaTela && i === atual && fracao[i] >= 0.6) : visivel[i];
         if (pode && naVez) { carrega(v); v.play().catch(() => {}); }
         else if (!naVez && !v.paused) v.pause();
       });
@@ -346,14 +353,15 @@ const RAMOS = {
      O HTML já traz a hamburgueria pronta (é o que aparece sem JavaScript).
      Com "menos movimento", a troca é instantânea e tudo já aparece riscado e respondido. */
   (function seuRamo() {
-    const chips = $('#ramo-chips'), painel = $('#ramo-painel'), lista = $('#ramo-pares'), botao = $('#ramo-zap');
+    const chips = $('#ramo-chips'), painel = $('#ramo-painel'), lista = $('#ramo-pares'), botaoVivo = $('#ramo-zap');
     if (!chips || !painel || !lista) return;
+    const listaViva = lista;
     const abas = $$('[role="tab"]', chips);
     const anima = !reduz && temIO;
     let chave = 'hamburgueria', timers = [], jaEntrou = false;
     const limpa = () => { timers.forEach(clearTimeout); timers = []; };
     const depois = (ms, f) => timers.push(setTimeout(f, ms));
-    function monta(k) {
+    function monta(k, lista = listaViva, botao = botaoVivo) {
       const r = RAMOS[k];
       lista.textContent = '';
       r.pares.forEach(([p, resp]) => {
@@ -378,19 +386,29 @@ const RAMOS = {
       });
     }
     function pronto() { $$('li', lista).forEach((li) => li.classList.add('q', 'x', 'r')); }
-    // o painel guarda a altura do ramo mais alto, para a página não pular na troca
+    // o painel guarda a altura do ramo mais alto, para a página não pular na troca.
+    // A medida é feita numa cópia invisível: o painel de verdade não é remontado (o leitor de tela não relê nada)
     let larguraMedida = 0;
     function medeAltura() {
       const w = painel.clientWidth;
       if (!w || w === larguraMedida) return;
       larguraMedida = w;
-      limpa();
-      painel.style.minHeight = '';
+      const copia = painel.cloneNode(true);
+      copia.removeAttribute('id');
+      copia.removeAttribute('aria-live');
+      copia.setAttribute('aria-hidden', 'true');
+      $$('[id]', copia).forEach((el) => el.removeAttribute('id'));
+      copia.style.cssText = 'position:absolute;left:0;top:0;visibility:hidden;pointer-events:none;min-height:0;width:' + w + 'px';
+      const pai = painel.parentNode;
+      const posicao = pai.style.position;
+      pai.style.position = 'relative';
+      pai.appendChild(copia);
+      const l2 = $('ul', copia), b2 = $('a', copia);
       let maior = 0;
-      Object.keys(RAMOS).forEach((k) => { monta(k); maior = Math.max(maior, painel.offsetHeight); });
-      monta(chave);
+      Object.keys(RAMOS).forEach((k) => { monta(k, l2, b2); maior = Math.max(maior, copia.offsetHeight); });
+      pai.removeChild(copia);
+      pai.style.position = posicao;
       painel.style.minHeight = Math.ceil(maior) + 'px';
-      if (!anima || jaEntrou) pronto();
     }
     function escolhe(k, foco) {
       if (!RAMOS[k]) return;
@@ -485,9 +503,10 @@ const RAMOS = {
       poe(desenho, '--d3', clamp(d * 3 - 2));
       const r = clamp(q, 0, 3);
       poe(desenho, '--r', r / 3);
-      const m = 'M ' + (0.4 + 0.2 * r).toFixed(2);
-      if (m !== ultimoM) { ultimoM = m; rM.textContent = m; }
       const at = q < 0 ? -1 : Math.min(itens.length - 1, Math.floor(q));
+      // o valor do rótulo é o mesmo que está marcado no passo da vez (M 0.40, 0.60, 0.80, 1.00)
+      const m = 'M ' + (0.4 + 0.2 * Math.max(0, at)).toFixed(2);
+      if (m !== ultimoM) { ultimoM = m; rM.textContent = m; }
       if (at !== ativo) {
         ativo = at;
         itens.forEach((li, i) => { li.classList.toggle('ativo', i === at); li.classList.toggle('passou', i < at); });
