@@ -1,14 +1,14 @@
 /* ═══ PRIMEIRA TELA (componente isolado) ═══
-   Tudo num canvas 2D, sem WebGL e sem biblioteca:
-   - anéis finos (ondas de choque) que avançam e pulsam sozinhos, como um túnel;
-   - riscos de ar passando, como velocidade;
-   - no centro, o Λ da marca como uma nave: flutua e gira de leve; o brilho no traço e o pulso
-     dos diamantes são animações de CSS;
-   - na rolagem, o túnel acelera, o Λ vem na direção da câmera, os diamantes se alongam como um
-     pós-combustor e, no fim da rolagem presa (1 tela), o Λ solta uma onda de choque laranja que
-     revela o grafite do site;
-   - no computador, anéis e Λ reagem de leve ao mouse; no celular, ao toque e à rolagem.
-   Com "menos movimento", tudo fica parado e nada prende a rolagem.
+   Tudo num canvas 2D, sem WebGL e sem biblioteca. A sequência roda por tempo, uma vez por carregamento:
+   1. "todos iguais" (0 a 1,4 s): um túnel de páginas-modelo idênticas, em cinza, vem na direção da tela;
+      o Λ está apagado e a régua sobe de M 0.40;
+   2. o estrondo (1,4 s, o único do site): clarão curto, um anel laranja fino, as páginas são varridas
+      e o Λ acende em laranja. A régua marca M 1.00;
+   3. "o seu" (até 2,1 s): entram os anéis de choque, todos em alumínio, e a régua fecha em M 1.20.
+   Depois fica o laço calmo: anéis lentos, o Λ flutuando, o brilho no traço e o pulso dos diamantes (CSS).
+   A seção não prende a rolagem. Rolar, tocar ou apertar uma tecla antes da hora adianta o estrondo.
+   No computador, anéis e Λ reagem de leve ao mouse; no celular, um toque dá um impulso no túnel.
+   Com "menos movimento", fica o estado final, parado, com três anéis.
    Para trocar a primeira tela: substitua este arquivo, primeira-tela.css e o bloco do index.html. */
 (function () {
   'use strict';
@@ -18,12 +18,13 @@
   var cv = sec.querySelector('.pt-aneis');
   var cena = sec.querySelector('.pt-cena');
   var cel = sec.querySelector('.pt-simbolo');
-  var texto = sec.querySelector('.pt-texto');
-  var chamas = sec.querySelector('.pt-chamas');
+  var elRotulo = sec.querySelector('.pt-rotulo');
+  var elMach = sec.querySelector('.pt-mach');
+  var elPonteiro = sec.querySelector('.pt-ponteiro');
   var ctx = cv && cv.getContext ? cv.getContext('2d') : null;
-  if (!ctx || !cel) return; // fica a versão em CSS, parada
+  var acende = function () { sec.classList.add('pt-aceso', 'pt-calmo-ok'); };
+  if (!ctx || !cel || !cena || !elRotulo || !elMach || !elPonteiro) { acende(); return; } // fica o estado final, parado
   var calmo = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  sec.classList.add('pt-js');
 
   /* o volume do Λ: cópias do traço atrás da frente, cada vez mais fundas e mais escuras */
   var frente = cel.querySelector('.pt-frente');
@@ -38,30 +39,39 @@
     var def = cam.querySelector('defs'); if (def) def.remove();
     var ref = cam.querySelector('.pt-reflexo'); if (ref) ref.remove();
     var ch = cam.querySelector('.pt-chamas'); if (ch) ch.remove();
-    var k = c / CAMADAS;
-    var r = Math.round(196 - 96 * k), g = Math.round(78 - 40 * k), b = Math.round(14 - 8 * k);
-    cam.style.setProperty('--cor', 'rgb(' + r + ',' + g + ',' + b + ')');
+    var kc = c / CAMADAS;
+    cam.style.setProperty('--cor', 'rgb(' + Math.round(196 - 96 * kc) + ',' + Math.round(78 - 40 * kc) + ',' + Math.round(14 - 8 * kc) + ')');
     cam.style.transform = 'translateZ(' + (-c * PASSO).toFixed(1) + 'px)';
     cel.insertBefore(cam, frente);
   }
   frente.style.transform = 'translateZ(0.5px)';
-  if (!calmo) sec.classList.add('pt-anima');
 
   var clamp = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
   var suave = function (a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
-  var FUNDO_SITE = '#16181b'; // a base grafite do resto do site
+  var empuxo = function (x) { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
+  var planeio = function (x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
+  var expo = function (x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * Math.max(0, x)); };
+
+  /* ── a régua ── */
+  var txtRotulo = '', txtMach = '';
+  function regua(m, rotulo) {
+    var t = 'M ' + m.toFixed(2);
+    if (t !== txtMach) { txtMach = t; elMach.textContent = t; }
+    if (rotulo !== txtRotulo) { txtRotulo = rotulo; elRotulo.textContent = rotulo; }
+    elPonteiro.style.transform = 'translateX(' + ((clamp((m - 0.4) / 0.8, 0, 1) - 1) * 100).toFixed(2) + '%)';
+  }
 
   /* ── medidas ── */
-  var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, celH = 0, raioFim = 0, halo = null, leve = false;
-  var paraX = 0, paraY = 0, pertoMax = 1.34, dX = 0, dY = 0;
+  var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, celH = 0, raioFim = 0, leve = false, retrato = true, dY = 0;
   function medir() {
+    var tc = cena.style.transform, ts = cel.style.transform;
     cena.style.transform = 'none';
     cel.style.transform = 'none';
-    if (chamas) chamas.style.transform = '';
-    // linhas finas e suaves não pedem mais que 1,5x; em aparelho lento, 1x (veja "leve" abaixo)
+    // linhas finas não pedem mais que 1,5x; em aparelho lento, 1x (veja "leve" abaixo)
     dpr = Math.min(window.devicePixelRatio || 1, leve ? 1 : 1.5);
     W = palco.clientWidth;
     H = palco.clientHeight;
+    retrato = W < 900;
     cv.width = Math.round(W * dpr);
     cv.height = Math.round(H * dpr);
     var rp = palco.getBoundingClientRect();
@@ -69,153 +79,160 @@
     cx = rc.left - rp.left + rc.width / 2;
     cy = rc.top - rp.top + rc.height * 0.36; // o centro do Λ fica no terço de cima do símbolo
     celH = rc.height * 0.62;
-    // no fim, o celular vai para o centro da área abaixo do menu, sem passar da altura da tela
-    var topo = parseFloat(getComputedStyle(palco).paddingTop) || 0;
-    paraX = W / 2 - cx;
-    paraY = topo + (H - topo) * 0.42 - cy;
-    pertoMax = clamp((H - topo - 40) / Math.max(1, rc.height * 1.2), 1, 1.6); // 1.2: espaço para os diamantes alongados
-    raioFim = Math.hypot(W / 2 + Math.abs(paraX), H) * 1.05;
-    halo = ctx.createRadialGradient(0, 0, 0, 0, 0, celH * 1.1);
-    halo.addColorStop(0, 'rgba(255,107,26,0.08)');
-    halo.addColorStop(1, 'rgba(255,107,26,0)');
+    raioFim = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.05;
+    cena.style.transform = tc;
+    cel.style.transform = ts;
   }
 
   /* ── o túnel ── */
-  var N = 14, VAO = 0.55, PERTO = 0.3, LONGE = PERTO + N * VAO;
+  var VAO = 0.55, PERTO = 0.3;
+  var NP = 12, LONGE_P = PERTO + NP * VAO, AUREO = 2.39996;   // páginas-modelo: 12 posições em profundidade
+  var N = 14, VAO_A = 0.16, LONGE = PERTO + N * VAO_A;         // anéis: mais juntos, cerca de 8 visíveis
   var riscos = [];
-  for (var k = 0; k < 46; k++) riscos.push({ a: Math.random() * 6.2832, z: PERTO + Math.random() * (LONGE - PERTO), b: 0.6 + Math.random() * 0.9 });
-  var percurso = 0;
+  for (var k = 0; k < 46; k++) riscos.push({ a: Math.random() * 6.2832, z: PERTO + Math.random() * (LONGE_P - PERTO), b: 0.6 + Math.random() * 0.9 });
+  var percurso = 0, vel = 0.5;
 
-  function desenha(t, dt, vel, p, px, py) {
+  // estado da sequência: T conta a fase 1; tB conta o tempo desde o estrondo (-1 = ainda não houve)
+  var T = 0, tB = -1, direto = false, calmoOk = false, fechou = false, pula = false;
+
+  function retArred(x, y, w, h, r) {
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + w, y, x + w, y + h, r);
+    ctx.arcTo(x + w, y + h, x, y + h, r);
+    ctx.arcTo(x, y + h, x, y, r);
+    ctx.arcTo(x, y, x + w, y, r);
+    ctx.closePath();
+  }
+  // uma página-modelo: todas idênticas, só traço (menu, bloco grande, três quadradinhos e um botão)
+  function pagina(px0, py0, w, lw, alfa) {
+    var h = retrato ? w * 16 / 9 : w * 10 / 16;
+    var x = px0 - w / 2, y = py0 - h / 2;
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = 'rgba(223,227,231,' + alfa.toFixed(3) + ')';
+    ctx.beginPath();
+    retArred(x, y, w, h, w * 0.06);
+    if (w >= 28) {
+      var mh = h * 0.09, q = mh * 0.42;
+      ctx.moveTo(x, y + mh); ctx.lineTo(x + w, y + mh);
+      ctx.rect(x + w * 0.08, y + (mh - q) / 2, q, q);
+      for (var i = 0; i < 3; i++) {
+        var tx = x + w * (0.92 - 0.07 - i * 0.1);
+        ctx.moveTo(tx, y + mh / 2); ctx.lineTo(tx + w * 0.07, y + mh / 2);
+      }
+      ctx.rect(x + w * 0.08, y + h * 0.12, w * 0.84, h * 0.4);
+      var qw = (w * 0.84 - w * 0.08) / 3;
+      for (var j = 0; j < 3; j++) ctx.rect(x + w * 0.08 + j * (qw + w * 0.04), y + h * 0.58, qw, h * 0.18);
+      var bh = h * 0.08;
+      retArred(x + w * 0.32, y + h * 0.82, w * 0.36, bh, Math.min(bh / 2, w * 0.18));
+    }
+    ctx.stroke();
+  }
+
+  function desenha(t, dt, px, py) {
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    var onda = suave(0.5, 0.92, p);
-    var R = onda * raioFim;
-    if (onda >= 1) { ctx.fillStyle = FUNDO_SITE; ctx.fillRect(0, 0, W, H); return; }
     ctx.clearRect(0, 0, W, H);
-    var ccx = cx + dX, ccy = cy + dY; // centro do celular agora
-    var rh = celH * 1.1; // o halo só ocupa um quadrado em volta do Λ
-    ctx.translate(ccx, ccy);
-    ctx.fillStyle = halo;
-    ctx.fillRect(-rh, -rh, rh * 2, rh * 2);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    // ponto de fuga e deslocamento por profundidade (paralaxe)
-    var fx = ccx + px * W * 0.05, fy = ccy + py * H * 0.04;
+    var ccx = cx, ccy = cy + dY; // centro do Λ agora
+    var fx = ccx + px * W * 0.05, fy = ccy + py * H * 0.04; // ponto de fuga (paralaxe)
     var base = celH * 0.78;
-    var volta = N * VAO;
-    ctx.globalCompositeOperation = 'lighter';
+    var i, z, a;
 
-    // riscos de ar (um traço só, em dois lotes por profundidade)
-    var esticar = 0.05 + vel * 0.09;
-    for (var lote = 0; lote < 2; lote++) {
-      ctx.beginPath();
-      for (var i = lote; i < (leve ? 24 : riscos.length); i += 2) {
-        var s = riscos[i];
-        if (dt) { s.z -= vel * dt * 1.15; if (s.z < PERTO) { s.z += LONGE - PERTO; s.a = Math.random() * 6.2832; } }
-        var raio = base * 1.9 * s.b;
-        var r1 = raio / s.z, r2 = raio / (s.z + esticar);
-        var desl = -px * 60 / (s.z + 0.4), deslY = -py * 50 / (s.z + 0.4);
-        var ca = Math.cos(s.a), sa = Math.sin(s.a);
-        ctx.moveTo(fx + desl + ca * r2, fy + deslY + sa * r2);
-        ctx.lineTo(fx + desl + ca * r1, fy + deslY + sa * r1);
+    // riscos de ar: só com velocidade; sempre radiais; parado não há risco nenhum
+    if (vel > 0.6) {
+      var forca = clamp((vel - 0.6) / 0.6, 0, 1);
+      var esticar = 0.05 + vel * 0.09;
+      for (var lote = 0; lote < 2; lote++) {
+        ctx.beginPath();
+        for (i = lote; i < (leve ? 24 : riscos.length); i += 2) {
+          var s = riscos[i];
+          if (dt) { s.z -= vel * dt * 1.15; if (s.z < PERTO) { s.z += LONGE_P - PERTO; s.a = Math.random() * 6.2832; } }
+          var raio = base * 1.9 * s.b;
+          var r1 = raio / s.z, r2 = Math.min(raio / (s.z + esticar), r1 - 24); // pelo menos 24 px
+          if (r2 < celH * 0.6) continue;
+          var ca = Math.cos(s.a), sa = Math.sin(s.a);
+          ctx.moveTo(fx + ca * r2, fy + sa * r2);
+          ctx.lineTo(fx + ca * r1, fy + sa * r1);
+        }
+        ctx.lineWidth = lote ? 1 : 1.4;
+        ctx.strokeStyle = 'rgba(223,227,231,' + ((lote ? 0.1 : 0.16) * forca).toFixed(3) + ')';
+        ctx.stroke();
       }
-      ctx.lineWidth = lote ? 1 : 1.4;
-      ctx.strokeStyle = 'rgba(223,227,231,' + (lote ? 0.1 : 0.16) + ')';
-      ctx.stroke();
     }
 
-    // os anéis
-    for (var j = 0; j < N; j++) {
-      var d = ((j * VAO + percurso) % volta + volta) % volta;
-      var z = LONGE - d;
-      var r = base / z;
-      // some quando nasce (longe) e quando passa pela câmera; e não desenha anéis menores que o Λ
-      var a = suave(LONGE, LONGE - 2.4, z) * suave(PERTO, PERTO + 0.55, z) * suave(celH * 0.5, celH * 0.95, r);
-      if (a < 0.01) continue;
-      var pulso = 0.62 + 0.38 * (0.5 + 0.5 * Math.sin(t * 2.1 - z * 1.3));
-      var ox = fx - px * 70 / (z + 0.4), oy = fy - py * 56 / (z + 0.4);
-      var laranja = j % 4 === 0;
-      var cor = laranja ? '255,107,26' : '223,227,231';
-      var lw = Math.max(1, 1.4 / Math.sqrt(z));
-      if (laranja && !leve) { // só os anéis laranja ganham brilho em volta
-        ctx.lineWidth = lw * 6;
-        ctx.strokeStyle = 'rgba(' + cor + ',' + (0.07 * a * pulso).toFixed(3) + ')';
-        ctx.beginPath(); ctx.arc(ox, oy, r, 0, 6.2832); ctx.stroke();
+    // fase 1: as páginas-modelo (e, por 450 ms depois do estrondo, a varrida delas)
+    if (!direto && (tB < 0 || tB < 450)) {
+      var v = tB < 0 ? 0 : empuxo(tB / 450);
+      var longe = 1 + 0.6 * v, some = 1 - v;
+      var voltaP = NP * VAO, feitas = 0;
+      // o tamanho das páginas segue a tela (não o Λ), para lerem como páginas mesmo no celular
+      var baseP = retrato ? W * 0.4 : Math.min(W, H) * 0.3, afasta = retrato ? 0.9 : 1.25;
+      for (i = 0; i < NP && feitas < 9; i++) {
+        if (leve && (i % 2 || i === 10)) continue; // modo leve: 5 páginas
+        var dp = ((i * VAO + percurso) % voltaP + voltaP) % voltaP;
+        z = LONGE_P - dp;
+        a = suave(LONGE_P, LONGE_P - 2.4, z) * suave(PERTO, PERTO + 0.55, z) * some;
+        if (a < 0.02) continue;
+        var ang = i * AUREO, dist = baseP * afasta / z * longe;
+        pagina(fx + Math.cos(ang) * dist - px * 60 / (z + 0.4), fy + Math.sin(ang) * dist * 0.8 - py * 50 / (z + 0.4), baseP * 0.7 / z, Math.max(1, 1.2 / Math.sqrt(z)), 0.34 * a);
+        feitas++;
       }
-      ctx.lineWidth = lw;
-      ctx.strokeStyle = 'rgba(' + cor + ',' + ((laranja ? 0.9 : 0.45) * a * pulso).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(ox, oy, r, 0, 6.2832); ctx.stroke();
     }
-    ctx.globalCompositeOperation = 'source-over';
 
-    // a onda de choque: por dentro dela já é o grafite do site
-    if (R > 0.5) {
-      ctx.fillStyle = FUNDO_SITE;
-      ctx.beginPath(); ctx.arc(ccx, ccy, R, 0, 6.2832); ctx.fill();
-      var forca = 1 - onda * 0.55;
-      ctx.globalCompositeOperation = 'lighter';
-      ctx.lineWidth = 18; ctx.strokeStyle = 'rgba(255,107,26,' + (0.08 * forca).toFixed(3) + ')';
+    // fase 3 em diante: os anéis de choque, todos em alumínio
+    if (tB >= 0) {
+      var global = direto ? 1 : planeio((tB - 100) / 600);
+      if (global > 0.01) {
+        var volta = N * VAO_A;
+        for (i = 0; i < N; i++) {
+          var d = ((i * VAO_A + percurso * 0.5) % volta + volta) % volta;
+          z = LONGE - d;
+          var r = base / z;
+          // some quando nasce (longe) e quando passa pela câmera; e não desenha anéis menores que o Λ
+          a = suave(LONGE, LONGE - 0.7, z) * suave(PERTO, PERTO + 0.3, z) * suave(celH * 0.5, celH * 0.95, r) * global;
+          if (a < 0.02) continue;
+          var pulso = 0.5 + 0.5 * Math.sin(t * 2.1 - z * 1.3);
+          ctx.lineWidth = Math.max(1, 1.4 / Math.sqrt(z));
+          ctx.strokeStyle = 'rgba(223,227,231,' + ((0.12 + 0.16 * pulso) * a).toFixed(3) + ')';
+          ctx.beginPath(); ctx.arc(fx - px * 70 / (z + 0.4), fy - py * 56 / (z + 0.4), r, 0, 6.2832); ctx.stroke();
+        }
+      }
+    }
+
+    // o estrondo: um anel fino que cresce a partir do Λ, uma vez só (o clarão de 160 ms é do CSS: .pt-clarao)
+    if (!direto && tB >= 0 && tB < 700) {
+      var u = tB / 700;
+      var R = celH * 0.3 + (raioFim - celH * 0.3) * expo(u);
+      var queda = u <= 0.55 ? 1 : 1 - (u - 0.55) / 0.45;
+      ctx.lineWidth = 2;
+      ctx.strokeStyle = 'rgba(255,107,26,' + (0.95 * queda).toFixed(3) + ')';
       ctx.beginPath(); ctx.arc(ccx, ccy, R, 0, 6.2832); ctx.stroke();
-      ctx.lineWidth = 6; ctx.strokeStyle = 'rgba(255,107,26,' + (0.22 * forca).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(ccx, ccy, R, 0, 6.2832); ctx.stroke();
-      ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,140,70,' + (0.95 * forca).toFixed(3) + ')';
-      ctx.beginPath(); ctx.arc(ccx, ccy, R, 0, 6.2832); ctx.stroke();
-      ctx.lineWidth = 1; ctx.strokeStyle = 'rgba(223,227,231,' + (0.35 * forca).toFixed(3) + ')';
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = 'rgba(223,227,231,' + (0.35 * queda).toFixed(3) + ')';
       ctx.beginPath(); ctx.arc(ccx, ccy, R * 0.9, 0, 6.2832); ctx.stroke();
-      ctx.globalCompositeOperation = 'source-over';
     }
   }
 
-  /* ── o Λ e o texto ── */
-  var textoVisivel = true, ultimoTexto = -1, ultimaQueima = 1;
-  function aplica(p, t, px, py) {
+  /* ── o Λ: flutua e gira de leve; sobe até 40 px com a rolagem ── */
+  var rolado = 0;
+  function aplica(t, px, py) {
     var m = calmo ? 0 : 1;
-    var frente = suave(0, 0.6, p);
-    var giro = -14 + 14 * frente + m * (Math.sin(t * 0.5) * 9 + px * 18);
-    var incl = 6 + 6 * suave(0.15, 0.55, p) + m * (Math.sin(t * 0.7) * 3 - py * 12); // inclina para a frente ao acelerar
+    var giro = -14 + m * (Math.sin(t * 0.5) * 9 + px * 18);
+    var incl = 6 + m * (Math.sin(t * 0.7) * 3 - py * 12);
     var rola = m * Math.sin(t * 0.4) * 2;
-    var perto = 1 + (pertoMax - 1) * suave(0.08, 0.85, p);
-    var flutua = m * Math.sin(t * 0.9) * 7 * (1 - frente * 0.6);
-    var centro = suave(0.1, 0.6, p);
-    dX = paraX * centro;
-    dY = paraY * centro;
-    cena.style.transform = 'translate3d(' + (dX + m * px * -12).toFixed(1) + 'px,' + (dY + flutua).toFixed(1) + 'px,0)';
-    cel.style.transform = 'rotateY(' + giro.toFixed(2) + 'deg) rotateX(' + incl.toFixed(2) + 'deg) rotateZ(' + rola.toFixed(2) + 'deg) scale(' + perto.toFixed(3) + ')';
-    // pós-combustor: os diamantes se alongam enquanto o Λ acelera
-    var queima = 1 + 0.9 * suave(0.12, 0.55, p) * (1 - 0.5 * suave(0.75, 1, p));
-    if (chamas && Math.abs(queima - ultimaQueima) > 0.004) { ultimaQueima = queima; chamas.style.transform = 'scale(1,' + queima.toFixed(3) + ')'; }
-    var tx = 1 - suave(0.12, 0.34, p);
-    if (Math.abs(tx - ultimoTexto) > 0.002 || (tx !== ultimoTexto && (tx === 0 || tx === 1))) { ultimoTexto = tx; sec.style.setProperty('--texto', tx.toFixed(3)); }
-    if ((tx > 0.02) !== textoVisivel) { textoVisivel = tx > 0.02; texto.classList.toggle('some', !textoVisivel); }
+    dY = -40 * rolado;
+    cena.style.transform = 'translate3d(' + (m * px * -12).toFixed(1) + 'px,' + (dY + m * Math.sin(t * 0.9) * 6).toFixed(1) + 'px,0)';
+    cel.style.transform = 'rotateY(' + giro.toFixed(2) + 'deg) rotateX(' + incl.toFixed(2) + 'deg) rotateZ(' + rola.toFixed(2) + 'deg)';
   }
 
-  /* ── entrada: rolagem, mouse e toque ── */
-  var quer = 0, atual = 0, visivel = true, rodando = false, ultimoY = window.scrollY, ultimoT = 0;
-  var vel = 0.3, empurra = 0, alvoX = 0, alvoY = 0, px = 0, py = 0, ritmoRolagem = 0;
+  /* ── entrada: rolagem, mouse, toque e teclado ── */
+  var visivel = true, rodando = false, ultimoY = window.scrollY, y0 = window.scrollY, ultimoT = 0;
+  var empurra = 0, alvoX = 0, alvoY = 0, px = 0, py = 0, ritmoRolagem = 0;
   function le() {
-    var vao = sec.offsetHeight - window.innerHeight;
-    quer = vao > 0 ? clamp(-sec.getBoundingClientRect().top / vao, 0, 1) : 0;
-  }
-  if (!calmo) {
-    window.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse') return;
-      alvoX = e.clientX / window.innerWidth - 0.5;
-      alvoY = e.clientY / window.innerHeight - 0.5;
-    }, { passive: true });
-    palco.addEventListener('pointerdown', function (e) {
-      if (e.pointerType === 'mouse') return;
-      var r = palco.getBoundingClientRect();
-      alvoX = ((e.clientX - r.left) / r.width - 0.5) * 0.7;
-      alvoY = ((e.clientY - r.top) / r.height - 0.5) * 0.5;
-      empurra = Math.min(empurra + 1.6, 2.4); // um toque dá um impulso no túnel
-      acorda();
-    }, { passive: true });
-    palco.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') { alvoX = 0; alvoY = 0; } }, { passive: true });
-    palco.addEventListener('pointercancel', function () { alvoX = 0; alvoY = 0; }, { passive: true });
+    rolado = clamp(-sec.getBoundingClientRect().top / Math.max(1, sec.offsetHeight), 0, 1);
+    if (tB < 0 && Math.abs(window.scrollY - y0) > 8) pula = true;
   }
 
-  // modo leve automático: se os primeiros 90 quadros passarem de 19 ms em média, o túnel
-  // baixa a resolução e o número de riscos (o desenho continua o mesmo)
+  // modo leve automático: se a média dos quadros 10 a 90 passar de 19 ms, o túnel
+  // baixa a resolução e o número de páginas e riscos (o desenho continua o mesmo)
   var amostras = 0, somaAmostras = 0;
   function confereRitmo(dtMs) {
     if (leve || amostras >= 90) return;
@@ -223,36 +240,91 @@
     amostras++;
     if (amostras === 90 && somaAmostras / 80 > 19) { leve = true; medir(); }
   }
+
+  function estrondo() {
+    tB = 0;
+    sec.classList.add('pt-aceso', 'pt-clarao');
+    regua(1, 'ZERO TEMPLATE');
+    elRotulo.classList.add('pt-corte');
+  }
   function quadro(agora) {
     if (!visivel) { rodando = false; return; }
     var dt = ultimoT ? Math.min(0.05, (agora - ultimoT) / 1000) : 0.016;
     if (ultimoT && !document.hidden) confereRitmo(agora - ultimoT);
     ultimoT = agora;
     var t = agora / 1000;
+
+    // a sequência, por tempo
+    if (tB < 0) {
+      T += dt * 1000;
+      if (pula || T >= 1400 || sec.classList.contains('pt-aceso')) estrondo();
+      else regua(0.4 + 0.58 * empuxo(T / 1400), 'SITE ' + Math.min(47, 41 + Math.floor(6.4 * T / 1400)) + ' · MESMO MODELO');
+    } else if (!fechou) {
+      tB += dt * 1000;
+      if (!calmoOk && tB >= 400) { calmoOk = true; sec.classList.add('pt-calmo-ok'); }
+      if (tB >= 700) { fechou = true; regua(1.2, 'ZERO TEMPLATE'); }
+      else regua(1 + 0.2 * planeio(tB / 700), 'ZERO TEMPLATE');
+    } else if (tB < 5000) tB += dt * 1000;
+
     // rolagem: velocidade em px/s vira aceleração do túnel
     var y = window.scrollY;
     var vy = Math.abs(y - ultimoY) / Math.max(dt, 0.001);
     ultimoY = y;
     ritmoRolagem += (clamp(vy / 1400, 0, 1) - ritmoRolagem) * (1 - Math.exp(-dt * 6));
     empurra *= Math.exp(-dt * 2.2);
-    var velAlvo = 0.3 + atual * 0.7 + ritmoRolagem * 3 + empurra;
-    vel += (velAlvo - vel) * (1 - Math.exp(-dt * 4));
+    if (tB < 0) vel = 0.5 + 2.1 * empuxo(T / 1400);
+    else vel += (0.3 + ritmoRolagem * 3 + empurra - vel) * (1 - Math.exp(-dt * 4));
     percurso += vel * dt;
-    atual += (quer - atual) * (1 - Math.exp(-dt * 9));
-    if (Math.abs(quer - atual) < 0.0005) atual = quer;
-    var k = 1 - Math.exp(-dt * 3);
-    px += (alvoX - px) * k;
-    py += (alvoY - py) * k;
-    aplica(atual, t, px, py);
-    desenha(t, dt, vel, atual, px, py);
+    var kk = 1 - Math.exp(-dt * 3);
+    px += (alvoX - px) * kk;
+    py += (alvoY - py) * kk;
+    aplica(t, px, py);
+    desenha(t, dt, px, py);
     requestAnimationFrame(quadro);
   }
   function acorda() { if (!rodando && visivel && !calmo) { rodando = true; ultimoT = 0; ultimoY = window.scrollY; requestAnimationFrame(quadro); } }
-  function parado() { le(); atual = quer; aplica(atual, 0, 0, 0); percurso = 0.35; desenha(0, 0, 0, atual, 0, 0); }
+  // "menos movimento": um quadro parado, com três anéis em alumínio
+  function parado() {
+    aplica(0, 0, 0);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, W, H);
+    var raios = [0.85, 1.3, 1.9], alfas = [0.28, 0.2, 0.12];
+    ctx.lineWidth = 1;
+    for (var i = 0; i < 3; i++) {
+      ctx.strokeStyle = 'rgba(223,227,231,' + alfas[i] + ')';
+      ctx.beginPath(); ctx.arc(cx, cy + dY, celH * raios[i], 0, 6.2832); ctx.stroke();
+    }
+  }
 
+  sec.classList.add('pt-js');
   medir();
-  if (calmo) parado();
-  else { le(); atual = quer; acorda(); }
+  le();
+  if (calmo) { direto = true; tB = 5000; fechou = true; acende(); parado(); }
+  else {
+    // página aberta já rolada (âncora ou volta do navegador), ou sem o script do <head>: direto ao estado final, sem estrondo
+    if (sec.getBoundingClientRect().bottom <= 0 || !document.documentElement.classList.contains('pt-vai')) {
+      direto = true; tB = 5000; fechou = true; calmoOk = true; vel = 0.3; acende();
+    } else regua(0.4, 'SITE 41 · MESMO MODELO');
+    pula = false;
+    window.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      alvoX = e.clientX / window.innerWidth - 0.5;
+      alvoY = e.clientY / window.innerHeight - 0.5;
+    }, { passive: true });
+    palco.addEventListener('pointerdown', function (e) {
+      if (tB < 0) { pula = true; acorda(); return; } // antes da hora, o toque adianta o estrondo
+      if (e.pointerType === 'mouse') return;
+      var r = palco.getBoundingClientRect();
+      alvoX = ((e.clientX - r.left) / r.width - 0.5) * 0.7;
+      alvoY = ((e.clientY - r.top) / r.height - 0.5) * 0.5;
+      empurra = Math.min(empurra + 1.6, 2.4); // depois, um toque dá um impulso no túnel
+      acorda();
+    }, { passive: true });
+    palco.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') { alvoX = 0; alvoY = 0; } }, { passive: true });
+    palco.addEventListener('pointercancel', function () { alvoX = 0; alvoY = 0; }, { passive: true });
+    window.addEventListener('keydown', function () { if (tB < 0) pula = true; });
+    acorda();
+  }
   window.addEventListener('scroll', function () { le(); acorda(); }, { passive: true });
   var espera;
   window.addEventListener('resize', function () {

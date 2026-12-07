@@ -1,59 +1,42 @@
 /* ═══ PRIMEIRA TELA (componente isolado) ═══
-   Estilo "túnel de anéis" (referência: Aether): fundo quase preto e, no centro, o Λ da marca em 3D
-   com os três diamantes de choque, como uma nave dentro de um túnel de anéis (ondas de choque) e
-   riscos de ar que passam sozinhos e aceleram com a rolagem. No fim (cerca de 1 tela de rolagem),
-   o Λ vem na direção da câmera e solta uma onda de choque laranja que revela o grafite do resto
-   do site. Os anéis, os riscos e a onda são desenhados no canvas por primeira-tela.js; o Λ é SVG
-   em camadas com CSS 3D.
-   Sem JavaScript ou com "menos movimento": a mesma composição, parada e sem rolagem presa.
+   "A barreira aparece": por 1,4 s o túnel é feito de páginas-modelo iguais, em cinza, e o Λ está
+   apagado; a régua sobe de M 0.40. Ao cruzar M 1.00 acontece o único estrondo do site (clarão e um
+   anel fino), as páginas são varridas e o Λ acende em laranja. Fecha em M 1.20 aos 2,1 s.
+   A seção tem 1 tela e rola normal: o título e os botões são HTML parado e nunca somem.
+   Túnel, páginas, anéis e estrondo são desenhados no canvas por primeira-tela.js; o Λ é SVG em
+   camadas com CSS 3D.
+   Sem JavaScript ou com "menos movimento": o estado final, parado.
    Para trocar a primeira tela: substitua este arquivo, primeira-tela.js e o bloco
    "PRIMEIRA TELA" do index.html. */
-.pt {
-  --pt-fundo: #0d0e10;
-  position: relative;
-  background: var(--pt-fundo);
-  color: #e9ecef;
-}
+.pt { position: relative; background: var(--estrato); color: var(--texto); }
 .pt-palco {
   position: relative;
-  min-height: 100vh;
-  min-height: 100svh;
+  min-height: calc(100vh - 48px);
+  min-height: calc(100svh - 48px); /* a próxima seção espia no pé da tela */
   display: flex;
   flex-direction: column;
   padding-top: calc(var(--topo-h) + env(safe-area-inset-top, 0px));
   overflow: hidden;
   isolation: isolate;
 }
-/* sem JavaScript: três anéis parados desenhados em CSS */
-.pt:not(.pt-js) .pt-palco {
+/* sem JavaScript: três anéis parados, em alumínio, desenhados em CSS em volta do Λ */
+html:not(.js) .pt-palco {
   background:
-    radial-gradient(circle at 50% 36%, transparent 0 27vmin, rgba(255, 107, 26, 0.75) 27.15vmin, transparent 27.5vmin),
-    radial-gradient(circle at 50% 36%, transparent 0 38vmin, rgba(223, 227, 231, 0.3) 38.1vmin, transparent 38.4vmin),
-    radial-gradient(circle at 50% 36%, transparent 0 52vmin, rgba(223, 227, 231, 0.16) 52.1vmin, transparent 52.4vmin);
+    radial-gradient(circle at 50% 30%, transparent 0 27vmin, rgba(223, 227, 231, 0.28) 27.1vmin, transparent 27.4vmin),
+    radial-gradient(circle at 50% 30%, transparent 0 38vmin, rgba(223, 227, 231, 0.2) 38.1vmin, transparent 38.4vmin),
+    radial-gradient(circle at 50% 30%, transparent 0 52vmin, rgba(223, 227, 231, 0.12) 52.1vmin, transparent 52.4vmin);
 }
-/* com animação: a seção tem 2 telas de altura e o palco fica preso durante 1 tela */
-.pt.pt-anima { height: 200vh; }
-.pt.pt-anima .pt-palco { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 0; }
-
+/* o clarão do estrondo: tela cheia, 160 ms, uma vez (a classe é posta pelo primeira-tela.js) */
+.pt-palco::after { content: ""; position: absolute; inset: 0; z-index: 5; background: #fff1e8; opacity: 0; pointer-events: none; }
+.pt-clarao .pt-palco::after { animation: pt-clarao 160ms linear; }
+@keyframes pt-clarao { from { opacity: 0.1; } to { opacity: 0; } }
 .pt-aneis { position: absolute; inset: 0; z-index: 0; width: 100%; height: 100%; pointer-events: none; }
 
-/* o símbolo da marca: o Λ laranja com volume e os três diamantes de choque */
-.pt-objeto {
-  position: relative;
-  z-index: 3;
-  flex: 1;
-  min-height: 0;
-  margin: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 14px 0 10px;
-}
+/* ── o símbolo da marca: o Λ com volume e os três diamantes de choque ── */
+.pt-objeto { position: relative; z-index: 3; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; padding: 16px 0; }
 .pt-cena { perspective: 900px; will-change: transform; }
 .pt-simbolo {
-  --s: min(44vw, 25svh, 200px);
+  --s: min(36vw, 20svh, 160px);
   position: relative;
   width: var(--s);
   aspect-ratio: 152 / 232;
@@ -64,62 +47,102 @@
 }
 .pt-lambda { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .pt-lambda path { fill: none; stroke-width: 9; stroke-linejoin: miter; }
-.pt-traco { stroke: #ff6b1a; }
-/* as camadas de trás dão espessura ao Λ (criadas pelo JS, cada vez mais escuras) */
+/* estado final (padrão): Λ laranja, volume visível, brilho correndo, diamantes pulsando */
+.pt-traco { stroke: #ff6b1a; transition: stroke 180ms linear; }
+.pt-camada { transition: opacity 180ms linear; }
 .pt-camada .pt-traco { stroke: var(--cor, #a8400b); }
-/* um brilho que corre pelo traço */
-.pt-lambda .pt-reflexo { stroke: #fff1e8; stroke-width: 2.4; stroke-dasharray: 16 84; stroke-dashoffset: 100; opacity: 0.9; animation: pt-corre 3.2s linear infinite; }
+.pt-lambda .pt-reflexo { stroke: #fff1e8; stroke-width: 2.4; stroke-dasharray: 16 84; stroke-dashoffset: 100; opacity: 0.9; transition: opacity 180ms linear; animation: pt-corre 3.2s linear infinite; }
 @keyframes pt-corre { to { stroke-dashoffset: 0; } }
-/* os diamantes pulsam em sequência, como o escape de um jato */
-.pt-chamas { transform-box: view-box; transform-origin: 54px 112px; }
-.pt-chamas path { fill: #ff6b1a; stroke: none; animation: pt-escape 1.4s ease-in-out infinite; }
+.pt-chamas path { fill: #ff6b1a; stroke: none; transition: opacity 160ms linear; animation: pt-escape 1.4s ease-in-out infinite; }
 .pt-d1 { --o: 1; opacity: 1; }
-.pt-d2 { --o: 0.62; opacity: 0.62; animation-delay: 0.18s !important; }
-.pt-d3 { --o: 0.34; opacity: 0.34; animation-delay: 0.36s !important; }
+.pt-d2 { --o: 0.62; opacity: 0.62; transition-delay: 90ms !important; animation-delay: 0.18s !important; }
+.pt-d3 { --o: 0.34; opacity: 0.34; transition-delay: 180ms !important; animation-delay: 0.36s !important; }
 @keyframes pt-escape { 0%, 100% { opacity: var(--o); } 45% { opacity: calc(var(--o) * 0.3); } }
-.pt-legenda { font-family: var(--mono); font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; color: #9ba1a8; text-align: center; opacity: var(--texto, 1); }
+/* estado "antes" (só com a sequência ligada pelo script do <head>): Λ apagado, em cinza */
+html.pt-vai .pt:not(.pt-aceso) .pt-traco { stroke: #8a929b; }
+html.pt-vai .pt:not(.pt-aceso) .pt-camada,
+html.pt-vai .pt:not(.pt-aceso) .pt-reflexo,
+html.pt-vai .pt:not(.pt-aceso) .pt-chamas path { opacity: 0; animation: none; transition: none; }
+/* o pulso dos diamantes só volta depois que eles acenderam */
+html.pt-vai .pt:not(.pt-calmo-ok) .pt-chamas path { animation: none; }
+/* enquanto o primeira-tela.js não assume a régua, ela não mostra o valor final */
+html.pt-vai .pt:not(.pt-aceso):not(.pt-js) .pt-rotulo,
+html.pt-vai .pt:not(.pt-aceso):not(.pt-js) .pt-mach,
+html.pt-vai .pt:not(.pt-aceso):not(.pt-js) .pt-ponteiro { visibility: hidden; }
 
-/* o texto: título curto, uma linha e dois botões, sem cobrir o celular */
-.pt-texto {
-  position: relative;
-  z-index: 3;
-  padding: 0 var(--borda) calc(26px + env(safe-area-inset-bottom, 0px));
-  opacity: var(--texto, 1);
-  transform: translateY(calc((1 - var(--texto, 1)) * -14px));
-}
-.pt-texto.some { visibility: hidden; }
-/* no celular, um véu escuro suave atrás do texto, para os anéis não cruzarem as letras */
-.pt-texto::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -36px; bottom: 0; background: linear-gradient(to bottom, rgba(13, 14, 16, 0), rgba(13, 14, 16, 0.82) 48px); pointer-events: none; }
-.pt h1 { font-family: var(--display); font-weight: 500; font-size: clamp(30px, 8.2vw, 60px); line-height: 1.05; letter-spacing: -0.015em; max-width: 15ch; text-wrap: balance; }
-.pt-texto p { margin-top: 10px; font-size: 17px; line-height: 1.5; color: #a9afb6; max-width: 32rem; }
+/* ── a régua de velocidade: M 0.40 → M 1.20 ── */
+.pt-regua { position: relative; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "rotulo mach" "linha linha"; align-items: end; gap: 5px 12px; margin: 0 var(--borda-d) 16px var(--borda); }
+.pt-rotulo { grid-area: rotulo; font-size: 11px; color: var(--nevoa); white-space: nowrap; }
+.pt-mach { grid-area: mach; font-size: 11px; color: var(--texto); white-space: nowrap; }
+.pt-rotulo.pt-corte { animation: pt-corte 120ms linear; }
+@keyframes pt-corte { from { opacity: 0; } to { opacity: 1; } }
+.pt-linha { grid-area: linha; position: relative; display: block; height: 12px; }
+.pt-linha::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 1px; margin-top: -0.5px; background: rgba(223, 227, 231, 0.35); }
+/* 9 marcas, uma a cada 0.10; as de 0.40, 1.00 e 1.20 são mais altas */
+.pt-marcas { position: absolute; left: 0; right: 0; top: 0; bottom: 0; background:
+  linear-gradient(var(--nevoa), var(--nevoa)) 0 50% / 1px 11px no-repeat,
+  linear-gradient(var(--nevoa), var(--nevoa)) 75% 50% / 1px 11px no-repeat,
+  linear-gradient(var(--nevoa), var(--nevoa)) 100% 50% / 1px 11px no-repeat,
+  repeating-linear-gradient(to right, var(--nevoa) 0 1px, transparent 1px 12.5%) 0 50% / 100% 5px no-repeat; }
+/* o ponteiro: uma faixa da largura da linha, deslocada em %; o losango fica na ponta direita */
+.pt-ponteiro { position: absolute; inset: 0; will-change: transform; }
+.pt-ponteiro::after { content: ""; position: absolute; right: -4.5px; top: 50%; width: 9px; height: 9px; margin-top: -4.5px; background: var(--texto); transform: rotate(45deg); }
+
+/* ── o texto: título em duas linhas fixas, uma frase e dois botões ── */
+.pt-texto { position: relative; z-index: 3; padding: 0 var(--borda-d) calc(24px + env(safe-area-inset-bottom, 0px)) var(--borda); }
+/* um véu do mesmo preto atrás do texto, para nenhuma linha do túnel cruzar as letras */
+.pt-texto::before { content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -48px; bottom: 0; background: linear-gradient(to bottom, rgba(10, 12, 15, 0), #0a0c0f 48px); pointer-events: none; }
+.pt h1 { font-family: var(--display); font-weight: 300; font-size: clamp(26px, 7.4vw, 34px); line-height: 1.06; letter-spacing: -0.015em; }
+.pt h1 span { display: block; white-space: nowrap; }
+.pt-texto p { margin-top: 10px; font-size: 16px; line-height: 1.5; color: var(--apoio); max-width: 32rem; }
 .pt-botoes { margin-top: 18px; display: flex; flex-wrap: wrap; gap: 10px; }
-.pt-botoes .btn { flex: 1 1 auto; }
+.pt-botoes .btn { flex: 1 1 0; padding-inline: 12px; }
+.pt-botoes #pt-zap { flex: 1.4 1 0; }
+@media (max-width: 339px) { .pt-botoes .btn, .pt-botoes #pt-zap { flex: 1 1 100%; } .pt h1 { letter-spacing: -0.03em; } }
 
+/* telas baixas */
 @media (max-height: 700px) and (max-width: 899px) {
-  .pt h1 { font-size: clamp(27px, 7.6vw, 40px); }
-  .pt-texto p { font-size: 16px; }
-  .pt-botoes { margin-top: 14px; }
-  .pt-objeto { gap: 10px; padding-top: 10px; }
+  .pt-simbolo { --s: min(32vw, 17svh, 130px); }
+  .pt-extra { display: none; }
+  .pt-objeto { padding: 8px 0; }
 }
-@media (min-width: 640px) and (max-width: 899px) { .pt-botoes .btn { flex: 0 0 auto; } }
+@media (max-height: 560px) and (max-width: 899px) {
+  .pt-palco { min-height: 100vh; min-height: 100svh; }
+  .pt-simbolo { --s: min(26vw, 14svh, 96px); }
+  .pt-rotulo, .pt-mach { display: none; }
+  .pt-regua { grid-template-areas: "linha linha"; }
+}
+@media (min-width: 640px) and (max-width: 899px) { .pt-botoes .btn, .pt-botoes #pt-zap { flex: 0 0 auto; padding-inline: 22px; } }
+
+/* computador: texto à esquerda, Λ à direita, régua de ponta a ponta no pé (a linha é a emenda com a seção seguinte) */
 @media (min-width: 900px) {
-  .pt-simbolo { --s: min(30svh, 260px); }
-  .pt-objeto { padding: 24px 0 24px 24vw; }
-  .pt-texto {
-    position: absolute;
-    left: 0;
-    right: 0;
-    bottom: clamp(40px, 9vh, 96px);
-    width: 100%;
-    max-width: 1280px;
-    margin: 0 auto;
-    padding: 0 max(40px, env(safe-area-inset-left, 0px));
+  html:not(.js) .pt-palco { background-position: 26vw 0, 26vw 0, 26vw 0; background-repeat: no-repeat; }
+  .pt-palco {
+    min-height: min(100vh, 920px);
+    min-height: min(100svh, 920px);
+    max-height: 920px;
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-rows: minmax(0, 1fr) auto;
+    column-gap: 24px;
+    padding-left: max(var(--borda), calc((100% - 1280px) / 2 + var(--borda)));
+    padding-right: max(var(--borda-d), calc((100% - 1280px) / 2 + var(--borda-d)));
   }
-  .pt-texto > * { max-width: 30rem; }
-  /* um fundo escuro suave atrás do texto, para os anéis não cruzarem as letras */
-  .pt-texto::before { content: ""; position: absolute; z-index: -1; left: -10vw; right: 38%; top: -18vh; bottom: -12vh; background: radial-gradient(closest-side, var(--pt-fundo) 55%, rgba(13, 14, 16, 0)); pointer-events: none; }
-  .pt h1 { font-size: clamp(40px, min(4.4vw, 7.4vh), 60px); }
-  .pt-botoes .btn { flex: 0 0 auto; }
+  .pt-texto { grid-column: 1 / 8; grid-row: 1; align-self: center; padding: 24px 0; }
+  .pt-texto::before { left: -12vw; right: -6%; top: -16vh; bottom: -16vh; background: radial-gradient(closest-side, #0a0c0f 55%, rgba(10, 12, 15, 0)); }
+  .pt h1 { font-size: clamp(44px, 4.8vw, 72px); }
+  .pt-texto p { margin-top: 18px; font-size: 19px; max-width: 30rem; }
+  .pt-botoes { margin-top: 28px; gap: 12px; }
+  .pt-botoes .btn, .pt-botoes #pt-zap { flex: 0 0 auto; min-height: 52px; padding-inline: 26px; }
+  .pt-objeto { grid-column: 8 / 12; grid-row: 1; padding: 24px 0; }
+  .pt-simbolo { --s: min(22svh, 200px); }
+  .pt-regua { grid-column: 1 / -1; grid-row: 2; margin: 0; padding-top: 20px; gap: 8px 12px; }
+  .pt-rotulo, .pt-mach { font-size: 12px; }
+  /* a linha fica no pé da seção: marcas e ponteiro sobem a partir dela */
+  .pt-linha { height: 11px; }
+  .pt-linha::before { top: auto; bottom: 0; margin: 0; }
+  .pt-marcas { background-position: 0 100%, 75% 100%, 100% 100%, 0 100%; }
+  .pt-ponteiro::after { top: auto; bottom: 1px; margin: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

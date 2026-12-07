@@ -3,15 +3,16 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>MACH Estúdio · Sites sob medida para pequenas e médias empresas</title>
-  <meta name="claude:viewport-fit-sides" content="cover">
-  <meta name="description" content="Sites sob medida, rápidos e fáceis de usar no celular, para pequenas e médias empresas. Institucional, landing page, portfólio, cardápio e catálogo. Orçamento pelo WhatsApp.">
-  <meta name="theme-color" content="#16181b">
+  <title>MACH Estúdio · Sites sob medida e multiplataforma</title>
+  <meta name="description" content="Sites sob medida e multiplataforma para pequenas empresas. Cardápio, reservas, catálogo e página de vendas. Orçamento pelo WhatsApp.">
+  <meta name="theme-color" content="#0a0c0f">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="pt_BR">
   <meta property="og:site_name" content="MACH Estúdio">
   <meta property="og:title" content="MACH Estúdio · Sites sob medida">
-  <meta property="og:description" content="Sites que ninguém confunde com template. Rápidos, fáceis de usar no celular e com o WhatsApp a um toque.">
+  <meta property="og:description" content="Sites que ninguém confunde com template. Multiplataforma, rápidos e com o WhatsApp a um toque.">
+  <!-- TROCAR QUANDO O DOMÍNIO EXISTIR: og:image precisa do endereço completo (https://…/assets/og-mach.jpg);
+       acrescentar também <meta property="og:url"> e <link rel="canonical">. Não escrever domínio que ainda não foi registrado. -->
   <meta property="og:image" content="assets/og-mach.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
@@ -20,9 +21,14 @@
   <link rel="apple-touch-icon" href="assets/favicon-512.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wdth,wght@75..125,200..700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Saira:wght@300..500&family=Hanken+Grotesk:wght@400;600&family=JetBrains+Mono:wght@500&display=swap">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="primeira-tela.css">
+  <script>
+  (function(d){var h=d.documentElement;h.classList.add('js');
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('pt-vai');
+  setTimeout(function(){var s=d.getElementById('inicio');if(s)s.classList.add('pt-aceso');},4000);}})(document);
+  </script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -33,36 +39,37 @@
       <svg viewBox="-10 -14 544 124" aria-hidden="true">
         <clipPath id="pe-topo"><rect x="-40" y="-40" width="620" height="143.5"/></clipPath>
         <g fill="none" stroke-width="9" stroke-linejoin="miter" stroke-miterlimit="4">
-          <path d="M0 100 V0 L55 72 L110 0 V100 M390 0 H312 Q282 0 282 30 V70 Q282 100 312 100 H390 M420 0 V100 M520 0 V100 M420 50 H520" stroke="#E9ECEF" stroke-linecap="square"/>
+          <path d="M0 100 V0 L55 72 L110 0 V100 M390 0 H312 Q282 0 282 30 V70 Q282 100 312 100 H390 M420 0 V100 M520 0 V100 M420 50 H520" stroke="#DFE3E7" stroke-linecap="square"/>
           <path d="M137.68 108 L196 0 L254.32 108" stroke="#FF6B1A" clip-path="url(#pe-topo)"/>
         </g>
       </svg>
     </a>
     <nav class="topo-links" aria-label="Seções">
-      <a href="#servicos">O que fazemos</a>
       <a href="#trabalhos">Trabalhos</a>
-      <a href="animacoes.html">Animações</a>
+      <a href="#ramo">Seu ramo</a>
       <a href="#como">Como funciona</a>
-      <a href="#incluso">O que está incluso</a>
+      <a href="animacoes.html">Animações</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <a class="btn btn-sm" href="#pedido">Orçamento</a>
+    <span class="mono topo-mach" aria-hidden="true">M 0.40</span>
+    <a class="btn btn-sm topo-zap" data-zap="Oi, MACH. Vi o site e quero um orçamento." target="_blank" rel="noopener" aria-label="Chamar no WhatsApp" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Vi%20o%20site%20e%20quero%20um%20or%C3%A7amento.">WhatsApp</a>
     <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir o menu">
       <span aria-hidden="true"></span><span aria-hidden="true"></span>
     </button>
   </div>
+  <div class="progresso" aria-hidden="true"><i></i></div>
   <nav class="menu-cel" id="menu-cel" aria-label="Menu" hidden>
-    <a href="#servicos">O que fazemos</a>
-    <a href="#trabalhos">Trabalhos</a>
-    <a href="animacoes.html">Animações</a>
-    <a href="#como">Como funciona</a>
-    <a href="#incluso">O que está incluso</a>
-    <a href="#duvidas">Dúvidas</a>
-    <a href="#pedido">Pedir orçamento</a>
-    <p class="menu-contato">
-      <a href="https://wa.me/5511939045618" target="_blank" rel="noopener">WhatsApp (11) 93904-5618</a>
-      <a href="https://instagram.com/mach.sites" target="_blank" rel="noopener">Instagram @mach.sites</a>
-    </p>
+    <a class="btn btn-claro btn-full" data-zap="Oi, MACH. Vi o site e quero um orçamento." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Vi%20o%20site%20e%20quero%20um%20or%C3%A7amento.">Chamar no WhatsApp</a>
+    <ul class="menu-lista">
+      <li><a href="#trabalhos">Trabalhos</a></li>
+      <li><a href="#ramo">Seu ramo</a></li>
+      <li><a href="#como">Como funciona</a></li>
+      <li><a href="#incluso">Em todo projeto</a></li>
+      <li><a href="animacoes.html">Animações</a></li>
+      <li><a href="#duvidas">Dúvidas</a></li>
+      <li><a href="#pedido">Montar meu pedido</a></li>
+    </ul>
+    <a class="menu-insta" href="https://instagram.com/mach.sites" target="_blank" rel="noopener">Instagram @mach.sites</a>
   </nav>
 </header>
 
@@ -70,12 +77,13 @@
 
   <!-- ═════════ PRIMEIRA TELA · início ═════════
        Componente isolado: este bloco + primeira-tela.css + primeira-tela.js.
-       Para trocar a primeira tela, substitua só estas três partes. -->
+       Para trocar a primeira tela, substitua só estas três partes.
+       O HTML já nasce no estado final (Λ laranja, "Zero template", M 1.20):
+       é o que aparece sem JavaScript e com "menos movimento". -->
   <section class="pt" id="inicio" aria-labelledby="pt-titulo">
     <div class="pt-palco">
       <canvas class="pt-aneis" aria-hidden="true"></canvas>
-
-      <figure class="pt-objeto">
+      <div class="pt-objeto">
         <div class="pt-cena">
           <!-- o Λ da marca com os três diamantes de choque; o volume (camadas de trás) é montado pelo primeira-tela.js -->
           <div class="pt-simbolo">
@@ -93,14 +101,17 @@
             </svg>
           </div>
         </div>
-        <figcaption class="pt-legenda">MACH Estúdio</figcaption>
-      </figure>
-
+      </div>
+      <div class="pt-regua" aria-hidden="true">
+        <span class="mono pt-rotulo">Zero template</span>
+        <span class="pt-linha"><i class="pt-marcas"></i><i class="pt-ponteiro"></i></span>
+        <span class="mono pt-mach">M 1.20</span>
+      </div>
       <div class="pt-texto">
-        <h1 id="pt-titulo">Sites que ninguém confunde com template.</h1>
-        <p>Criamos o site da sua empresa do zero: rápido, fácil de usar no celular e com o WhatsApp a um toque.</p>
+        <h1 id="pt-titulo"><span>Sites que ninguém</span> <span>confunde com template.</span></h1>
+        <p>Site feito do zero para a sua empresa.<span class="pt-extra"> Multiplataforma, rápido e com o WhatsApp a um toque.</span></p>
         <div class="pt-botoes">
-          <a class="btn" href="#pedido">Pedir orçamento</a>
+          <a class="btn" id="pt-zap" data-zap="Oi, MACH. Vi o site e quero um orçamento." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Vi%20o%20site%20e%20quero%20um%20or%C3%A7amento.">Chamar no WhatsApp</a>
           <a class="btn btn-contorno" href="#trabalhos">Ver trabalhos</a>
         </div>
       </div>
@@ -108,124 +119,128 @@
   </section>
   <!-- ═════════ PRIMEIRA TELA · fim ═════════ -->
 
-  <!-- O QUE FAZEMOS -->
-  <section class="secao" id="servicos" aria-labelledby="h-servicos">
+  <!-- TRABALHOS: trilho que desliza para o lado no celular; três colunas no computador -->
+  <section class="secao trabalhos-sec" id="trabalhos" aria-labelledby="h-trabalhos">
     <div class="wrap">
-      <div class="sec-topo" data-revela>
-        <h2 id="h-servicos">O que fazemos.</h2>
-        <p class="lead">A maioria dos sites nasce do mesmo modelo. O seu começa do zero, com a cara da sua empresa.</p>
+      <div class="sec-topo trab-topo" data-revela>
+        <p class="mono rotulo"><span class="trab-pre">Trabalhos · </span><span id="trab-conta">01/03</span></p>
+        <h2 id="h-trabalhos">Veja funcionando.</h2>
+        <p class="lead">
+          <span data-equus>Um cliente real e dois conceitos.</span>
+          <span data-sem-equus hidden>Dois conceitos, feitos para mostrar o que dá para fazer.</span>
+        </p>
+        <div class="trab-nav">
+          <button class="trab-seta" id="trab-ant" type="button" aria-label="Trabalho anterior" disabled><span aria-hidden="true">←</span></button>
+          <button class="trab-seta" id="trab-prox" type="button" aria-label="Próximo trabalho"><span aria-hidden="true">→</span></button>
+        </div>
       </div>
-      <ul class="servicos">
-        <li class="servico" data-revela>
-          <span class="servico-cod mono">01</span>
-          <h3>Site institucional</h3>
-          <p>A empresa apresentada com clareza: quem vocês são, o que fazem e como falar com vocês.</p>
-          <p class="servico-ideal">Para empresas e prestadores de serviço.</p>
-        </li>
-        <li class="servico" data-revela>
-          <span class="servico-cod mono">02</span>
-          <h3>Landing page</h3>
-          <p>Uma página com um objetivo só: vender um produto, lotar um evento ou receber contatos.</p>
-          <p class="servico-ideal">Para lançamentos e campanhas.</p>
-        </li>
-        <li class="servico" data-revela>
-          <span class="servico-cod mono">03</span>
-          <h3>Portfólio</h3>
-          <p>Seus melhores trabalhos em destaque, com o contato a um toque de distância.</p>
-          <p class="servico-ideal">Para profissionais, estúdios e artistas.</p>
-        </li>
-        <li class="servico" data-revela>
-          <span class="servico-cod mono">04</span>
-          <h3>Cardápio ou catálogo</h3>
-          <p>Produtos ou pratos com foto e preço, separados por categoria, e o pedido sai pronto no WhatsApp.</p>
-          <p class="servico-ideal">Para restaurantes, padarias e lojas.</p>
-        </li>
-      </ul>
+      <div class="trabalhos" id="trilho" tabindex="0" role="group" aria-label="Trabalhos. Deslize para o lado." data-revela>
+        <article class="trab" data-equus>
+          <figure class="trab-video">
+            <video muted loop playsinline preload="none" data-src="assets/trabalho-equus.mp4" data-poster="assets/trabalho-equus-capa.jpg" aria-label="Vídeo do site da Equus Genetics no celular, sem som."></video>
+            <noscript><img src="assets/trabalho-equus-capa.jpg" alt="Tela do site da Equus Genetics." width="480" height="854" loading="lazy"></noscript>
+            <button class="video-btn" type="button" aria-label="Reproduzir o vídeo"><i aria-hidden="true"></i></button>
+          </figure>
+          <p class="trab-selo"><span class="selo selo-real">Cliente real</span> <span class="mono">equusbr.com</span></p>
+          <h3>Equus Genetics</h3>
+          <p class="trab-frase">Testes genéticos de cavalos. O site explica o exame em quatro passos e mostra cada teste do catálogo.</p>
+          <ul class="trab-itens mono">
+            <li>Exame em 4 passos</li>
+            <li>Catálogo de testes</li>
+            <li>Perfil do animal</li>
+          </ul>
+          <p class="trab-links">
+            <a class="trab-link" href="https://equusbr.com" target="_blank" rel="noopener">Ver o site <span aria-hidden="true">↗</span></a>
+            <a class="trab-link" data-zap="Oi, MACH. Vi o site da Equus Genetics e quero um assim para a minha empresa." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Vi%20o%20site%20da%20Equus%20Genetics%20e%20quero%20um%20assim%20para%20a%20minha%20empresa.">Quero um site assim</a>
+          </p>
+        </article>
+
+        <article class="trab">
+          <figure class="trab-video">
+            <video muted loop playsinline preload="none" data-src="assets/trabalho-padaria.mp4" data-poster="assets/trabalho-padaria-capa.jpg" aria-label="Vídeo do site-conceito da Padaria Quatro Horas em uso, sem som."></video>
+            <noscript><img src="assets/trabalho-padaria-capa.jpg" alt="Tela do site-conceito da Padaria Quatro Horas." width="480" height="854" loading="lazy"></noscript>
+            <button class="video-btn" type="button" aria-label="Reproduzir o vídeo"><i aria-hidden="true"></i></button>
+          </figure>
+          <p class="trab-selo"><span class="selo">Conceito</span></p>
+          <h3>Padaria Quatro Horas</h3>
+          <p class="trab-frase">O cliente escolhe no cardápio, ajusta a quantidade e o pedido já sai escrito no WhatsApp.</p>
+          <ul class="trab-itens mono">
+            <li>Cardápio com abas</li>
+            <li>Pedido montado sozinho</li>
+            <li>Horários e mapa</li>
+          </ul>
+          <p class="trab-links">
+            <a class="trab-link" data-zap="Oi, MACH. Vi o site da Padaria Quatro Horas e quero um assim para a minha empresa." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Vi%20o%20site%20da%20Padaria%20Quatro%20Horas%20e%20quero%20um%20assim%20para%20a%20minha%20empresa.">Quero um site assim</a>
+          </p>
+        </article>
+
+        <article class="trab">
+          <figure class="trab-video">
+            <video muted loop playsinline preload="none" data-src="assets/trabalho-navalha.mp4" data-poster="assets/trabalho-navalha-capa.jpg" aria-label="Vídeo do site-conceito da Barbearia Navalha, sem som."></video>
+            <noscript><img src="assets/trabalho-navalha-capa.jpg" alt="Tela do site-conceito da Barbearia Navalha." width="480" height="854" loading="lazy"></noscript>
+            <button class="video-btn" type="button" aria-label="Reproduzir o vídeo"><i aria-hidden="true"></i></button>
+          </figure>
+          <p class="trab-selo"><span class="selo">Conceito</span></p>
+          <h3>Barbearia Navalha</h3>
+          <p class="trab-frase">Uma barbearia com cara própria. Tabela de preços, próximo horário livre e o botão de reservar.</p>
+          <ul class="trab-itens mono">
+            <li>Tabela de preços</li>
+            <li>Escolha do horário</li>
+            <li>Reserva direta</li>
+          </ul>
+          <p class="trab-links">
+            <a class="trab-link" data-zap="Oi, MACH. Vi o site da Barbearia Navalha e quero um assim para a minha empresa." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Vi%20o%20site%20da%20Barbearia%20Navalha%20e%20quero%20um%20assim%20para%20a%20minha%20empresa.">Quero um site assim</a>
+          </p>
+        </article>
+      </div>
+      <p class="trab-nota" data-revela>Conceito é um site de demonstração, feito pela MACH para mostrar o que dá para fazer.</p>
+      <a class="lab-link" href="animacoes.html" data-revela>
+        <strong>6 animações para testar com o dedo.</strong>
+        <span class="lab-link-ir">Abrir as animações <span class="lab-link-seta" aria-hidden="true">→</span></span>
+      </a>
     </div>
   </section>
 
-  <!-- TRABALHOS -->
-  <section class="secao" id="trabalhos" aria-labelledby="h-trabalhos">
-    <div class="wrap">
-      <div class="sec-topo" data-revela>
-        <h2 id="h-trabalhos">Trabalhos.</h2>
-        <p class="lead">
-          <span data-equus>Um cliente real e dois conceitos, feitos para mostrar o que dá para fazer em cada ramo.</span>
-          <span data-sem-equus hidden>Conceitos feitos para mostrar o que dá para fazer em cada ramo.</span>
-        </p>
+  <!-- SEU RAMO: perguntas de cliente riscadas e respondidas pelo site.
+       Os textos de cada ramo ficam no objeto RAMOS do main.js. Sem JavaScript, aparece a hamburgueria. -->
+  <section class="secao" id="ramo" aria-labelledby="h-ramo">
+    <div class="wrap ramo-grid">
+      <div class="sec-topo ramo-topo" data-revela>
+        <h2 id="h-ramo">Seu WhatsApp responde a mesma coisa o dia todo.</h2>
+        <p class="lead">Um site bem feito tira essas dúvidas sozinho. Escolha o seu ramo.</p>
       </div>
-      <div class="trabalhos">
-        <article class="trab" data-equus data-revela>
-          <figure class="trab-video">
-            <video muted loop playsinline preload="none" data-src="assets/trabalho-equus.mp4" data-poster="assets/trabalho-equus-capa.jpg" aria-label="Vídeo do site da Equus Genetics no celular, sem som."></video>
-            <button class="video-btn" type="button" aria-label="Reproduzir o vídeo"><i aria-hidden="true"></i></button>
-          </figure>
-          <div class="trab-txt">
-            <p class="trab-selo"><span class="selo selo-real">Cliente real</span> <span class="mono">equusbr.com</span></p>
-            <h3>Equus Genetics</h3>
-            <p>Testes genéticos de cavalos. O site explica o exame em quatro passos e mostra cada teste com o preço do painel.</p>
-            <ul class="trab-itens">
-              <li>Teste explicado em 4 passos</li>
-              <li>Catálogo de testes com preço</li>
-              <li>Perfil do animal na plataforma</li>
-            </ul>
-            <a class="trab-link" href="https://equusbr.com" target="_blank" rel="noopener">Ver o site <span aria-hidden="true">↗</span></a>
-          </div>
-        </article>
-
-        <article class="trab" data-revela>
-          <figure class="trab-video">
-            <video muted loop playsinline preload="none" data-src="assets/trabalho-padaria.mp4" data-poster="assets/trabalho-padaria-capa.jpg" aria-label="Vídeo do site-conceito da Padaria Quatro Horas em uso, sem som."></video>
-            <button class="video-btn" type="button" aria-label="Reproduzir o vídeo"><i aria-hidden="true"></i></button>
-          </figure>
-          <div class="trab-txt">
-            <p class="trab-selo"><span class="selo">Conceito</span></p>
-            <h3>Padaria Quatro Horas</h3>
-            <p>O cliente escolhe o panetone na aba de Natal, ajusta a quantidade e o pedido já sai escrito no WhatsApp.</p>
-            <ul class="trab-itens">
-              <li>Cardápio com abas</li>
-              <li>Pedido montado sozinho</li>
-              <li>Horários e mapa</li>
-            </ul>
-          </div>
-        </article>
-
-        <article class="trab" data-revela>
-          <figure class="trab-video">
-            <video muted loop playsinline preload="none" data-src="assets/trabalho-navalha.mp4" data-poster="assets/trabalho-navalha-capa.jpg" aria-label="Vídeo do site-conceito da Barbearia Navalha, sem som."></video>
-            <button class="video-btn" type="button" aria-label="Reproduzir o vídeo"><i aria-hidden="true"></i></button>
-          </figure>
-          <div class="trab-txt">
-            <p class="trab-selo"><span class="selo">Conceito</span></p>
-            <h3>Barbearia Navalha</h3>
-            <p>Uma barbearia com cara própria: tabela de preços, próximo horário livre e o botão de reservar.</p>
-            <ul class="trab-itens">
-              <li>Tabela de preços</li>
-              <li>Escolha do horário</li>
-              <li>Reserva em um toque</li>
-            </ul>
-          </div>
-        </article>
+      <div class="ramo-lado">
+        <div class="ramo-chips" id="ramo-chips" role="tablist" aria-label="Ramos">
+          <button type="button" role="tab" id="ramo-t-hamburgueria" data-ramo="hamburgueria" aria-controls="ramo-painel" aria-selected="true" tabindex="0">Hamburgueria</button>
+          <button type="button" role="tab" id="ramo-t-arena" data-ramo="arena" aria-controls="ramo-painel" aria-selected="false" tabindex="-1">Arena esportiva</button>
+          <button type="button" role="tab" id="ramo-t-pousada" data-ramo="pousada" aria-controls="ramo-painel" aria-selected="false" tabindex="-1">Pousada</button>
+          <button type="button" role="tab" id="ramo-t-eventos" data-ramo="eventos" aria-controls="ramo-painel" aria-selected="false" tabindex="-1">Espaço de eventos</button>
+          <button type="button" role="tab" id="ramo-t-confeitaria" data-ramo="confeitaria" aria-controls="ramo-painel" aria-selected="false" tabindex="-1">Confeitaria</button>
+          <button type="button" role="tab" id="ramo-t-medalhas" data-ramo="medalhas" aria-controls="ramo-painel" aria-selected="false" tabindex="-1">Medalhas e troféus</button>
+          <button type="button" role="tab" id="ramo-t-outro" data-ramo="outro" aria-controls="ramo-painel" aria-selected="false" tabindex="-1">Outro</button>
+        </div>
+        <div class="ramo-painel" id="ramo-painel" role="tabpanel" aria-live="polite" aria-labelledby="ramo-t-hamburgueria">
+          <ul class="ramo-pares" id="ramo-pares">
+            <li><p class="ramo-p"><span>Manda o cardápio?</span></p><p class="ramo-r">Cardápio com foto e preço, sem zoom em print.</p></li>
+            <li><p class="ramo-p"><span>Entrega no meu bairro?</span></p><p class="ramo-r">Área de entrega e taxa logo na primeira tela.</p></li>
+            <li><p class="ramo-p"><span>Até que horas abre?</span></p><p class="ramo-r">Horário de cada dia no topo da página.</p></li>
+          </ul>
+          <a class="btn btn-contorno btn-full ramo-zap" id="ramo-zap" data-zap="Oi, MACH. Tenho uma hamburgueria e quero um orçamento de site." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Tenho%20uma%20hamburgueria%20e%20quero%20um%20or%C3%A7amento%20de%20site.">Quero um site para a minha hamburgueria</a>
+        </div>
+        <p class="ramo-fim">Não achou o seu ramo? Toque em Outro ou conte <a data-zap="Oi, MACH. Vi o site e quero um orçamento." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Vi%20o%20site%20e%20quero%20um%20or%C3%A7amento.">pelo WhatsApp</a>.</p>
       </div>
-      <a class="lab-link" href="animacoes.html" data-revela>
-        <span class="lab-link-txt">
-          <strong>Veja 6 animações ao vivo</strong>
-          <span>Cartão que inclina, texto que acende, botão magnético e mais. Teste no seu celular.</span>
-        </span>
-        <span class="lab-link-seta" aria-hidden="true">→</span>
-      </a>
     </div>
   </section>
 
   <!-- COMO FUNCIONA (seção off-white)
        Os passos acendem ao descer e o Λ ao lado se desenha conforme o progresso
-       (esboço → traço → volume laranja → diamantes). Sem rolagem presa.
+       (esboço → traço → laranja → diamantes). A régua vai de M 0.40 a M 1.00. Sem rolagem presa.
        Sem JavaScript ou com "menos movimento", tudo aparece aceso e o Λ completo. -->
   <section class="secao clara" id="como" aria-labelledby="h-como">
     <div class="wrap como-grid">
       <div class="sec-topo como-topo" data-revela>
         <h2 id="h-como">Como funciona.</h2>
-        <p class="lead">Quatro passos, e você acompanha todos.</p>
+        <p class="lead">Quatro passos. Você acompanha todos.</p>
       </div>
       <div class="como-desenho" aria-hidden="true">
         <svg viewBox="-22 -24 152 232">
@@ -235,6 +250,7 @@
             <line x1="54" y1="-20" x2="54" y2="204" vector-effect="non-scaling-stroke"/>
           </g>
           <g clip-path="url(#como-corte)">
+            <path class="cd-fantasma" d="M-4.32 108 L54 0 L112.32 108" vector-effect="non-scaling-stroke"/>
             <g class="cd-volume">
               <path d="M-4.32 108 L54 0 L112.32 108" pathLength="1" transform="translate(4.2 3.4)"/>
               <path d="M-4.32 108 L54 0 L112.32 108" pathLength="1" transform="translate(2.8 2.3)"/>
@@ -253,81 +269,81 @@
           <path class="cd-d2" d="M54 147 L60.5 157 L54 167 L47.5 157 Z"/>
           <path class="cd-d3" d="M54 173 L58.5 180 L54 187 L49.5 180 Z"/>
         </svg>
-        <p class="como-rotulo mono"><span class="como-n">4 passos</span> <span class="como-t"></span></p>
+        <p class="como-rotulo mono"><span class="como-n">4 passos</span> · <span class="como-m">M 1.00</span></p>
+        <span class="como-regua"><i></i></span>
       </div>
       <ol class="passos" id="passos">
-        <li><span class="passo-n">1</span><h3>Conversa</h3><p>Você conta o que a empresa faz, para quem vende e o que o site precisa resolver. Pode ser pelo WhatsApp.</p></li>
-        <li><span class="passo-n">2</span><h3>Orçamento</h3><p>Você recebe o valor, o prazo e as páginas do site. Só começamos depois do seu ok.</p></li>
-        <li><span class="passo-n">3</span><h3>Desenho e construção</h3><p>Você vê as telas e as animações tomando forma e pede ajustes antes de publicar.</p></li>
-        <li><span class="passo-n">4</span><h3>No ar</h3><p>Publicamos, conferimos no celular, no tablet e no computador e entregamos os acessos.</p></li>
+        <li><span class="mono passo-m">M 0.40</span><span class="passo-n">1</span><h3>Conversa</h3><p>Você conta o que vende, para quem e o que o site precisa resolver. Pode ser por áudio no WhatsApp.</p></li>
+        <li><span class="mono passo-m">M 0.60</span><span class="passo-n">2</span><h3>Orçamento</h3><p>Você recebe o valor, o prazo e as páginas do site. Só começamos depois do seu ok.</p></li>
+        <li><span class="mono passo-m">M 0.80</span><span class="passo-n">3</span><h3>Desenho e construção</h3><p>Você vê as telas e as animações tomando forma e pede ajustes antes de publicar.</p></li>
+        <li><span class="mono passo-m">M 1.00</span><span class="passo-n">4</span><h3>No ar</h3><p>Publicamos, conferimos no celular, no tablet e no computador e entregamos os acessos.</p></li>
       </ol>
+      <p class="como-preco" data-preco hidden></p>
     </div>
   </section>
 
-  <!-- O QUE ESTÁ INCLUSO -->
+  <!-- EM TODO PROJETO -->
   <section class="secao" id="incluso" aria-labelledby="h-incluso">
     <div class="wrap incluso-grid">
       <div class="sec-topo" data-revela>
-        <h2 id="h-incluso">O que está incluso.</h2>
-        <p class="lead">Em todo projeto, do menor ao maior.</p>
+        <h2 id="h-incluso">Em todo projeto.</h2>
+        <p class="lead">Do menor ao maior.</p>
       </div>
       <ul class="incluso">
-        <li data-revela><h3>Site multiplataforma</h3><p>Funciona bem no celular, no tablet e no computador.</p></li>
-        <li data-revela><h3>Animação sob medida</h3><p>Movimento pensado para a sua marca, sem exagero e sem atrapalhar a leitura.</p></li>
-        <li data-revela><h3>Carregamento rápido</h3><p>Imagens leves e animações que só rodam quando aparecem na tela.</p></li>
-        <li data-revela><h3>Botão de WhatsApp e Instagram</h3><p>O cliente fala com você em um toque, de qualquer página.</p></li>
-        <li data-revela><h3>Ajuda com domínio e hospedagem</h3><p>Registramos o endereço com você e colocamos o site no ar.</p></li>
+        <li data-revela><h3>Site multiplataforma.</h3><p>Funciona bem no celular, no tablet e no computador.</p></li>
+        <li data-revela><h3>Animação sob medida.</h3><p>Movimento pensado para a sua marca, sem atrapalhar a leitura.</p></li>
+        <li data-revela><h3>Carregamento rápido.</h3><p>Imagens leves e animações que só rodam quando aparecem.</p></li>
+        <li data-revela><h3>WhatsApp e Instagram sempre à mão.</h3><p>O botão acompanha a página, como o do topo deste site.</p></li>
+        <li data-revela><h3>Domínio e hospedagem.</h3><p>Registramos o endereço com você, no seu nome, e colocamos o site no ar.</p></li>
       </ul>
-      <p class="incluso-nota" data-revela>Valor e prazo são combinados no orçamento, antes de começar.</p>
     </div>
   </section>
 
-  <!-- PERGUNTAS FREQUENTES (seção off-white) -->
+  <!-- DÚVIDAS (seção off-white). Perguntas extras: CONFIG.duvidasExtras no main.js. -->
   <section class="secao clara" id="duvidas" aria-labelledby="h-duvidas">
     <div class="wrap duvidas-grid">
       <div class="sec-topo" data-revela>
         <h2 id="h-duvidas">Dúvidas.</h2>
-        <p class="lead">Não achou a sua? Pergunte pelo WhatsApp.</p>
+        <p class="lead">Não achou a sua? <a class="link-tinta" data-zap="Oi, MACH. Vi o site e quero um orçamento." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Vi%20o%20site%20e%20quero%20um%20or%C3%A7amento.">Pergunte pelo WhatsApp</a>.</p>
       </div>
-      <div class="faq" data-revela>
-        <details name="faq"><summary>Quanto custa?</summary><p>Depende do tamanho do site e das animações. O valor sai fechado no orçamento, antes de qualquer compromisso.</p></details>
-        <details name="faq"><summary>Quanto tempo leva?</summary><p>O prazo é combinado no orçamento, junto com o valor. Se você tem uma data de lançamento, conte no pedido.</p></details>
-        <details name="faq"><summary>Funciona bem no celular?</summary><p>Funciona. O site é desenhado primeiro para o celular e depois ajustado para o tablet e o computador.</p></details>
-        <details name="faq"><summary>Vocês cuidam do domínio e da hospedagem?</summary><p>Ajudamos a registrar o domínio e a colocar o site no ar. O domínio fica no seu nome.</p></details>
-        <details name="faq"><summary>O site fica no meu nome?</summary><p>Fica. Domínio, código e acessos são seus.</p></details>
-        <details name="faq"><summary>Já tenho um site. Dá para refazer?</summary><p>Dá. A gente olha o que você tem hoje e diz o que vale manter e o que vale refazer.</p></details>
+      <div class="faq" id="faq" data-revela>
+        <details name="faq" open><summary>Quanto custa e quanto tempo leva?</summary><p id="faq-preco">Depende do tamanho do site. Você recebe valor e prazo fechados antes de qualquer compromisso.</p></details>
+        <details name="faq"><summary>Funciona no celular?</summary><p>Funciona. Todo site é multiplataforma: celular, tablet e computador.</p></details>
+        <details name="faq"><summary>O site fica no meu nome?</summary><p>Fica. Domínio, código e acessos são seus. A gente ajuda a registrar e a pôr no ar.</p></details>
+        <details name="faq"><summary>Já tenho um site. Dá para refazer?</summary><p>Dá. A gente olha o que você tem e diz o que vale manter.</p></details>
+        <details name="faq"><summary>Preciso ter fotos e textos prontos?</summary><p>Mande o que tiver. No orçamento a gente combina o que falta.</p></details>
+        <details name="faq"><summary>Meu negócio é pequeno. Vale a pena?</summary><p>O site trabalha quando você não pode responder. Conte como você vende hoje e a gente diz se faz sentido.</p></details>
       </div>
     </div>
   </section>
 
-  <!-- PEDIDO: cartão de embarque que abre o WhatsApp ou o direct -->
+  <!-- PEDIDO: três toques montam o cartão e abrem o WhatsApp ou o direct. Nenhum campo é obrigatório. -->
   <section class="secao" id="pedido" aria-labelledby="h-pedido">
     <div class="wrap">
-      <div class="sec-topo" data-revela>
-        <h2 id="h-pedido">Peça seu orçamento.</h2>
-        <p class="lead">Preencha o básico. O botão abre o WhatsApp com a mensagem pronta.</p>
+      <div class="sec-topo pedido-topo" data-revela>
+        <h2 id="h-pedido">Monte seu pedido.</h2>
+        <p class="lead">Três toques. O WhatsApp abre com a mensagem pronta.</p>
       </div>
       <div class="pedido-grid">
         <form class="form" id="form" novalidate>
-          <div class="campo">
-            <label for="f-nome">Seu nome</label>
-            <input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?" required>
-            <p class="erro" id="erro-nome" hidden>Coloque seu nome para a gente saber com quem fala.</p>
-          </div>
-          <div class="campo">
-            <label for="f-empresa">Empresa <span class="opcional">(opcional)</span></label>
-            <input id="f-empresa" name="empresa" autocomplete="organization" placeholder="Nome da empresa ou do projeto">
-          </div>
           <fieldset class="campo">
             <legend>Tipo de site</legend>
             <div class="chips">
               <input type="radio" name="tipo" id="t-ins" value="Site institucional"><label for="t-ins">Institucional</label>
-              <input type="radio" name="tipo" id="t-ldp" value="Landing page"><label for="t-ldp">Landing page</label>
+              <input type="radio" name="tipo" id="t-pgv" value="Página de vendas"><label for="t-pgv">Página de vendas</label>
               <input type="radio" name="tipo" id="t-prt" value="Portfólio"><label for="t-prt">Portfólio</label>
               <input type="radio" name="tipo" id="t-cat" value="Cardápio ou catálogo"><label for="t-cat">Cardápio ou catálogo</label>
               <input type="radio" name="tipo" id="t-nao" value="Ainda não sei"><label for="t-nao">Ainda não sei</label>
             </div>
           </fieldset>
+          <div class="campo">
+            <label for="f-nome">Seu nome <span class="opcional">(opcional)</span></label>
+            <input id="f-nome" name="nome" autocomplete="name" placeholder="Como podemos te chamar?">
+          </div>
+          <div class="campo">
+            <label for="f-empresa">Empresa <span class="opcional">(opcional)</span></label>
+            <input id="f-empresa" name="empresa" autocomplete="organization" placeholder="Nome da empresa ou do projeto">
+          </div>
           <div class="campo">
             <label for="f-msg">Sobre o projeto <span class="opcional">(opcional)</span></label>
             <textarea id="f-msg" name="msg" rows="3" placeholder="O que você vende e o que o site precisa fazer."></textarea>
@@ -346,17 +362,17 @@
               <div class="dir"><span class="mono">Para</span><b id="c-cod">???</b><small id="c-tipo">Seu site</small></div>
             </div>
             <dl class="cartao-dados">
-              <div><dt>Passageiro</dt><dd id="c-nome">—</dd></div>
+              <div><dt>Nome</dt><dd id="c-nome">—</dd></div>
               <div><dt>Empresa</dt><dd id="c-empresa">—</dd></div>
             </dl>
             <div class="cartao-canhoto">
               <div class="barras" id="c-barras" aria-hidden="true"></div>
-              <span class="mono">Embarque autorizado</span>
+              <span class="mono cartao-carimbo">Pedido pronto</span>
             </div>
           </aside>
           <div class="envio">
-            <a class="btn btn-full" id="b-zap" href="https://wa.me/5511939045618" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
-            <a class="btn btn-contorno btn-full" id="b-direct" href="https://ig.me/m/mach.sites" target="_blank" rel="noopener">Copiar e abrir o direct</a>
+            <a class="btn btn-g btn-full" id="b-zap" data-zap="Oi, MACH. Quero um orçamento de site." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Quero%20um%20or%C3%A7amento%20de%20site.">Enviar pelo WhatsApp</a>
+            <a class="btn btn-g btn-contorno btn-full" id="b-direct" href="https://ig.me/m/mach.sites" target="_blank" rel="noopener">Copiar e abrir o direct</a>
             <p class="nota">Nada é enviado por este site. O botão só abre o app com o texto pronto.</p>
           </div>
         </div>
@@ -375,7 +391,7 @@
       <div>
         <h2 class="rodape-h">Contato</h2>
         <ul class="rodape-lista">
-          <li><a href="https://wa.me/5511939045618" target="_blank" rel="noopener">WhatsApp (11) 93904-5618</a></li>
+          <li><a data-zap="Oi, MACH. Vi o site e quero um orçamento." target="_blank" rel="noopener" href="https://wa.me/5511939045618?text=Oi%2C%20MACH.%20Vi%20o%20site%20e%20quero%20um%20or%C3%A7amento.">WhatsApp (11) 93904-5618</a></li>
           <li><a href="https://ig.me/m/mach.sites" target="_blank" rel="noopener">Direct @mach.sites</a></li>
           <li><a href="https://instagram.com/mach.sites" target="_blank" rel="noopener">Instagram</a></li>
         </ul>
@@ -383,11 +399,11 @@
       <div>
         <h2 class="rodape-h">Seções</h2>
         <ul class="rodape-lista">
-          <li><a href="#servicos">O que fazemos</a></li>
           <li><a href="#trabalhos">Trabalhos</a></li>
-          <li><a href="animacoes.html">Animações</a></li>
+          <li><a href="#ramo">Seu ramo</a></li>
           <li><a href="#como">Como funciona</a></li>
-          <li><a href="#pedido">Pedir orçamento</a></li>
+          <li><a href="animacoes.html">Animações</a></li>
+          <li><a href="#pedido">Montar meu pedido</a></li>
         </ul>
       </div>
       <p class="rodape-sobre">Este site foi feito do zero pela MACH. Nenhum template foi usado.</p>
