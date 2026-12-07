@@ -1,154 +1,183 @@
 # Site MACH Estúdio
 
-Site oficial da MACH: estático, sem back-end. Abra `index.html` num servidor qualquer e pronto.
-Feito primeiro para o celular, com menu fixo, seções curtas e o pedido de orçamento pelo WhatsApp.
+Site oficial da MACH: estático, sem back-end, sem biblioteca e sem etapa de montagem.
+Para ver no computador: `python3 -m http.server 8000 --directory site-mach` e abra `http://localhost:8000`.
 
 ## Arquivos
 
 | Arquivo | O que tem |
 |---|---|
-| `index.html` | Todos os textos, na ordem da página. |
-| `styles.css` | Cores, fontes e visual do site (menos a primeira tela). |
-| `main.js` | Configuração (WhatsApp, Instagram, chave da Equus), menu do celular, vídeos, pedido e o jatinho do rodapé. |
-| `primeira-tela.css` e `primeira-tela.js` | A primeira tela, num componente separado (veja abaixo). |
-| `animacoes.html`, `animacoes.css` e `animacoes.js` | A página "Animações": 6 animações ao vivo (veja abaixo). |
-| `assets/` | Imagens, vídeos leves dos trabalhos, ícone e imagem de compartilhamento. |
+| `index.html` | Todos os textos da página inicial, na ordem em que aparecem. |
+| `styles.css` | Cores, fontes e visual do site (menos a abertura). Vale também para a página "Animações". |
+| `main.js` | Configuração (WhatsApp, Instagram, Equus, preço, prazo e dúvidas extras), textos de "Seu ramo", menu do celular, vídeos, pedido e o jatinho do rodapé. |
+| `primeira-tela.css` e `primeira-tela.js` | A abertura, num componente separado (veja abaixo). |
+| `animacoes.html`, `animacoes.css` e `animacoes.js` | A página "Animações": seis animações ao vivo. |
+| `assets/` | Vídeos leves e capas dos trabalhos, ícone e imagem de compartilhamento. |
 
 ## A ordem da página
 
 | # | Seção | O que tem |
 |---|---|---|
-| 1 | Primeira tela | O Λ da marca em 3D, com os três diamantes de choque, como uma nave dentro de um túnel de anéis (ondas de choque) e riscos de ar. Tudo se mexe sozinho; na rolagem o túnel acelera, o Λ vem na direção da câmera e solta uma onda de choque laranja que revela o grafite do site. Título, uma linha e os botões "Pedir orçamento" e "Ver trabalhos". |
-| 2 | O que fazemos | Institucional, landing page, portfólio e cardápio ou catálogo, em cartões claros, com uma frase cada. |
-| 3 | Trabalhos | Equus Genetics (**cliente real**), Padaria Quatro Horas e Barbearia Navalha (**conceitos**). Um vídeo curto de cada, uma vez só. |
-| 4 | Como funciona (clara) | 4 passos um embaixo do outro, ligados por uma linha que se preenche de laranja ao descer. O passo da vez acende; os que passaram ficam acesos e discretos. Ao lado, o Λ se desenha conforme o progresso: esboço (passo 1), traço completo (2), volume e cor laranja (3) e os diamantes acendendo em sequência (4). No celular, o Λ fica pequeno numa faixa fixa no topo da seção, com "Passo X de 4"; no computador, grande numa coluna fixa à esquerda. Sem rolagem presa. Parado e sem JavaScript: tudo aceso e o Λ completo. |
-| 5 | O que está incluso | Multiplataforma, animação sob medida, carregamento rápido, WhatsApp e Instagram, ajuda com domínio e hospedagem. |
-| 6 | Dúvidas (clara) | 6 perguntas em sanfona (abrir uma fecha a outra). |
-| 7 | Pedido | Formulário curto que monta o cartão de embarque (claro) e abre o WhatsApp com a mensagem pronta, ou copia o texto para o direct. |
-| 8 | Rodapé | O jatinho escreve MACH no céu (com o Λ laranja), contato e links. |
+| 1 | Abertura | O Λ, a régua de velocidade e a frase "Sites que ninguém confunde com template.", com os dois botões. |
+| 2 | Trabalhos | Equus Genetics (**cliente real**), Padaria Quatro Horas e Barbearia Navalha (**conceitos**). No celular é um trilho que desliza para o lado; no computador, três colunas. |
+| 3 | Seu ramo | Sete ramos. Em cada um, três perguntas que o cliente manda no WhatsApp são riscadas e trocadas pelo que o site mostra. |
+| 4 | Como funciona (clara) | Quatro passos, com uma régua que vai de M 0.40 a M 1.00 conforme a pessoa desce. |
+| 5 | Em todo projeto | Cinco itens que todo site da MACH tem. |
+| 6 | Dúvidas (clara) | Sanfona: abrir uma pergunta fecha a outra. |
+| 7 | Pedido | Formulário sem campo obrigatório. Monta o cartão do pedido e abre o WhatsApp com a mensagem pronta, ou copia o texto para o direct. |
+| 8 | Rodapé | O jatinho escreve MΛCH uma vez, contato e links. |
 
-## A página "Animações" (`animacoes.html`)
+O menu fica fixo no topo. A linha fina embaixo dele é a régua da página: vai de M 0.40 (topo) a M 1.20 (fim).
 
-Uma vitrine com 6 animações ao vivo, cada uma num cartão: grade de 3 × 2 no computador, 2 colunas no tablet e 1 coluna no celular.
-Fica no menu ("Animações"), no rodapé e num link logo depois de "Trabalhos".
-
-| # | Animação | O que mostra para o cliente |
-|---|---|---|
-| 1 | Cartão que inclina | O produto ganha peso e brilho, como se estivesse na mão. Segue o mouse ou o dedo, com reflexo de luz. |
-| 2 | Página que se ajusta (clara) | Um controle muda a largura da tela e a página se reorganiza para celular, tablet e computador. |
-| 3 | Relógio em órbita | O conceito ÓRBITA: a hora real cercada por órbitas, que se abrem com o mouse ou o toque. |
-| 4 | Texto que acende (clara) | A frase acende palavra por palavra conforme a pessoa rola a página. |
-| 5 | Paisagem em camadas | Três camadas (sol, serra e primeiro plano) se separam com o mouse ou o dedo. |
-| 6 | Botão magnético | O botão puxa o cursor quando ele chega perto e responde ao toque com uma onda. |
-
-- Cada animação só é montada quando o cartão chega perto da tela e pausa quando ele sai.
-- Tudo funciona com o dedo. As áreas da animação deixam a página rolar normalmente na vertical.
-- Com "menos movimento", nada se mexe sozinho: o texto aparece todo aceso e o resto só responde ao toque.
-- O menu e o rodapé são cópias dos do `index.html`. Se mudar o menu de um, mude no outro.
-- O botão "Pedir orçamento pelo WhatsApp" no fim da página já leva a mensagem "Vi a página de animações e quero um orçamento.".
-
-## A primeira tela (componente para trocar)
+## A abertura (componente para trocar)
 
 Fica em três lugares, todos marcados com "PRIMEIRA TELA":
 - o bloco entre `<!-- PRIMEIRA TELA · início -->` e `<!-- PRIMEIRA TELA · fim -->` no `index.html`;
 - `primeira-tela.css`;
 - `primeira-tela.js`.
 
-Para trocar a primeira tela, substitua só essas três partes. O resto do site não depende delas.
+Para trocar a abertura, substitua só essas três partes. O resto do site não depende delas.
 
-Como funciona:
-- **Parada:** os anéis avançam e pulsam devagar, passam riscos de ar, o Λ flutua e gira de leve, um brilho corre pelo traço e os diamantes pulsam em sequência, como o escape de um jato.
-- **Rolando:** a seção tem 2 telas de altura e o palco fica preso durante 1 tela. O túnel acelera, o Λ vai para o centro e vem na direção da câmera, os diamantes se alongam como um pós-combustor e, no fim, o Λ solta uma onda de choque laranja que revela o grafite do site.
-- **Mouse (computador):** anéis e Λ se mexem de leve com o mouse. **Toque (celular):** um toque dá um impulso no túnel e puxa a perspectiva para o lado tocado.
-- **O Λ:** é o mesmo desenho do logo (`marca-mach/svg/simbolo-*.svg`), em SVG. O volume são cópias do traço empilhadas atrás, criadas pelo `primeira-tela.js`. Embaixo, "MACH Estúdio" em letras pequenas; a palavra MΛCH fica sempre no menu.
-- É tudo em canvas 2D e CSS, sem WebGL e sem biblioteca. Sem JavaScript, a mesma composição aparece parada, com os anéis em CSS. Com "menos movimento" ligado no aparelho, nada prende a rolagem e tudo fica parado.
-- **Modo leve automático:** se o aparelho não segurar o ritmo nos primeiros segundos, o túnel baixa a resolução e o número de riscos. O desenho continua o mesmo.
+Como funciona, por tempo e não por rolagem:
+- **0 a 1,4 s:** o túnel é feito de páginas-modelo iguais, em cinza, e o Λ está apagado. A régua sobe de M 0.40 e o rótulo conta "SITE 41 · MESMO MODELO", "SITE 42"…
+- **1,4 s (M 1.00):** o único estrondo do site. Um clarão curto e um anel fino laranja varrem as páginas iguais, o Λ acende em laranja e o rótulo vira "ZERO TEMPLATE".
+- **Até 2,1 s:** entram os anéis de choque em alumínio e a régua fecha em M 1.20. Depois disso tudo fica calmo: os anéis andam devagar e o Λ flutua.
+- **Nada prende a rolagem.** A seção tem uma tela e rola normalmente. O título e os botões são texto parado: aparecem na hora e nunca somem.
+- Rolar, tocar ou apertar uma tecla antes de 1,4 s adianta o estrondo. Ele acontece uma vez só; voltar ao topo não repete.
+- Se a página abre já rolada (por um link como `#pedido`), com "menos movimento" ligado no aparelho ou sem JavaScript, a abertura aparece direto no estado final, parada.
+- **Modo leve automático:** se o aparelho não segurar o ritmo nos primeiros quadros, o túnel baixa a resolução e desenha menos páginas e riscos. O desenho continua o mesmo.
+- É canvas 2D e CSS, sem WebGL.
 
 ## Onde mudar as coisas
 
-**WhatsApp, Instagram e a chave da Equus:** no começo do `main.js`.
+Quase tudo fica no começo do `main.js`:
 
 ```js
 const CONFIG = {
   whatsapp: '5511939045618',   // DDI + DDD + número, só dígitos
   instagram: 'mach.sites',
-  mostrarEquus: true,          // false = tira a Equus do site
+  mostrarEquus: true,          // false = some tudo da Equus
+  precoApartir: 'R$ 600',
+  prazoMedio: '1 a 2 semanas',
+  duvidasExtras: [ { p: 'Pergunta?', r: 'Resposta.' }, … ],
 };
 ```
 
-O número aparece também no `index.html` (menu, botão do pedido e rodapé), como texto e como reserva caso o JavaScript não carregue. Se trocar o número, procure `5511939045618` e `93904-5618` nos dois arquivos.
+**WhatsApp.** Troque `whatsapp` no `CONFIG`: todos os botões e links de WhatsApp das duas páginas passam a usar o número novo. Faltam só dois lugares, que são texto: o número escrito no rodapé do `index.html` e no rodapé do `animacoes.html` (procure `93904-5618`). Os endereços `https://wa.me/5511939045618…` escritos no HTML são a reserva para quem está sem JavaScript; ao trocar o número, procure `5511939045618` nos dois arquivos e troque também.
 
-**Equus Genetics (cliente real):** aparece só em "Trabalhos". Com `mostrarEquus: false`, o bloco some, o vídeo dela não é baixado e o texto da seção muda sozinho. Para tirar de vez, apague também `assets/trabalho-equus*`.
+**Instagram.** Troque `instagram` no `CONFIG` e procure `mach.sites` nos dois HTML.
 
-**Textos:** direto no `index.html`. Procure a frase e troque.
+**Equus Genetics (cliente real, autorizada).** Com `mostrarEquus: false` o cartão some, o vídeo dela não é baixado e os textos da seção mudam sozinhos para dois trabalhos.
 
-**Cores (60/30/10):** no começo do `styles.css`:
+**Textos.** Direto no `index.html`: procure a frase e troque. Os textos de "Seu ramo" (perguntas, respostas e a mensagem de cada botão) ficam no `main.js`, na lista `RAMOS`, logo abaixo do `CONFIG`.
 
-```css
---fundo: #16181b;   /* 60% · grafite, o fundo da maior parte do site */
---texto: #e9ecef;   /* texto sobre o grafite */
---apoio: #9ba1a8;   /* texto de apoio sobre o grafite */
---claro: #f4f2ee;   /* 30% · off-white: cartões de serviço, "Como funciona", "Dúvidas", cartão do pedido */
---tinta: #111214;   /* texto sobre o off-white */
---apoio-claro: #5f636a; /* texto de apoio sobre o off-white */
---laranja: #ff6b1a; /* 10% · botões, Λ, selos e pequenos destaques */
---laranja-texto: #c2410a; /* laranja para texto pequeno sobre o off-white (contraste AA) */
-```
+**Mensagens do WhatsApp.** Cada link tem o texto no atributo `data-zap`. Mudou o texto? Mude também o `href` de reserva do mesmo link.
 
-Para trocar uma seção de cor, basta pôr ou tirar a classe `clara` dela no `index.html`.
-O texto dos botões laranja é escuro (#111214), porque branco sobre o laranja não tem contraste suficiente.
-A primeira tela usa um grafite quase preto (#0D0E10), definido em `primeira-tela.css`.
+## Para o dono preencher
 
-**Fontes:** Saira (títulos), Hanken Grotesk (texto) e JetBrains Mono (só em rótulos pequenos), do Google Fonts.
+Estes campos do `CONFIG` são decisão do dono. O site nunca inventa esses valores.
+
+| Campo | Formato | O que acontece |
+|---|---|---|
+| `precoApartir` | texto curto, como `'R$ 0.000'` | Com preço **e** prazo preenchidos, aparece a frase "Sites a partir de … Prazo médio de …" no fim de "Como funciona" e a primeira dúvida passa a citar os dois. |
+| `prazoMedio` | texto curto, como `'3 semanas'` | Igual ao de cima. Se um dos dois ficar vazio (`''`), nenhuma das frases aparece e a primeira dúvida volta ao texto sem valores. |
+| `duvidasExtras` | lista de `{ p: 'Pergunta?', r: 'Resposta.' }` | Cada pergunta com resposta escrita entra no fim da sanfona. Resposta vazia (`r: ''`) = a pergunta não aparece. |
+
+Hoje os três estão preenchidos com as respostas dadas pelo dono em 07/12. A resposta de "Quanto custa?" no ramo "Outro" (lista `RAMOS`) repete o preço: se mudar o preço, mude lá também.
+
+Também dá para acrescentar depois, sempre com dado real: novos clientes em "Trabalhos" (com autorização de cada um) e depoimentos.
+
+## Quando o domínio existir
+
+No `<head>` do `index.html` e do `animacoes.html` há um comentário "TROCAR QUANDO O DOMÍNIO EXISTIR". Nesse ponto:
+1. troque `og:image` pelo endereço completo (`https://…/assets/og-mach.jpg`);
+2. acrescente `<meta property="og:url" content="https://…/">`;
+3. acrescente `<link rel="canonical" href="https://…/">`.
+
+Não escreva um domínio que ainda não foi registrado.
+
+## A página "Animações" (`animacoes.html`)
+
+Seis animações ao vivo, cada uma num cartão: três colunas no computador, duas no tablet, uma no celular.
+
+| # | Animação | O que mostra |
+|---|---|---|
+| 01 | Relógio em órbita | A hora real cercada por órbitas, que se abrem com o toque ou o mouse. |
+| 02 | Texto que acende (clara) | A frase acende palavra por palavra conforme a pessoa rola. |
+| 03 | Página que se ajusta (clara) | Um controle muda a largura da tela e a página se reorganiza para celular, tablet e computador. |
+| 04 | Cartão que inclina | O cartão acompanha o dedo ou o mouse, com reflexo de luz. |
+| 05 | Paisagem em camadas | Sol, serra e primeiro plano se separam com o movimento. |
+| 06 | Botão que responde / Botão magnético | No toque, o botão afunda e solta um anel fino. Com mouse, ele puxa o cursor quando chega perto. |
+
+- As instruções mudam sozinhas: quem está no celular lê "toque", quem está com mouse lê "passe o mouse".
+- Cada animação só é montada quando o cartão chega perto da tela e para quando ele sai.
+- Com "menos movimento", nada se mexe sozinho.
+- **O menu e o rodapé são cópias dos do `index.html`.** Mudou num, mude no outro.
 
 ## Vídeos dos trabalhos
 
-Versões leves (720p, sem som, em loop), feitas a partir dos Reels:
+Versões leves (480x854, sem som, em loop). Somam 2,03 MB. Cada vídeo só é baixado quando a pessoa chega perto dele, toca sem som quando está na tela e para quando sai. Há um botão para pausar. Com "menos movimento" ou economia de dados, ficam só a capa e o botão.
 
-| Arquivo | Origem | Tamanho |
-|---|---|---|
-| `assets/trabalho-equus.mp4` | `instagram/reels/i13-equus-tela-cheia.mp4` (inteiro, 16,5 s) | 1,7 MB |
-| `assets/trabalho-padaria.mp4` | `instagram/reels/i12-padaria-em-uso.mp4` (0 a 34 s, sem o convite final) | 1,6 MB |
-| `assets/trabalho-navalha.mp4` | `instagram/reels/i02-o-site-que-todo-mundo-tem.mp4` (6,5 a 17,5 s, só a Navalha) | 0,3 MB |
+| Arquivo | Duração | Tamanho | Capa |
+|---|---|---|---|
+| `assets/trabalho-equus.mp4` | 16,5 s | 843 KB | `trabalho-equus-capa.jpg` (27 KB) |
+| `assets/trabalho-padaria.mp4` | 34 s | 1.040 KB | `trabalho-padaria-capa.jpg` (28 KB) |
+| `assets/trabalho-navalha.mp4` | 8,6 s | 144 KB | `trabalho-navalha-capa.jpg` (21 KB) |
 
-Cada vídeo só é baixado quando a pessoa chega perto dele, toca sem som quando está na tela e para quando sai. Há um botão para pausar.
-Para gerar de novo (exemplo da Equus):
+Foram gerados a partir das versões anteriores em 720p (estão no histórico do git; a origem delas são os Reels em `instagram/reels/`). `ORIGINAL` é a pasta onde essas versões estiverem:
 
 ```bash
-ffmpeg -i instagram/reels/i13-equus-tela-cheia.mp4 -an -vf scale=720:1280 -c:v libx264 -preset slow -crf 27 -pix_fmt yuv420p -movflags +faststart site-mach/assets/trabalho-equus.mp4
+ffmpeg -y -i ORIGINAL/trabalho-equus.mp4   -an -vf scale=480:854 -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart site-mach/assets/trabalho-equus.mp4
+ffmpeg -y -i ORIGINAL/trabalho-padaria.mp4 -an -vf scale=480:854 -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart site-mach/assets/trabalho-padaria.mp4
+ffmpeg -y -ss 2.4 -i ORIGINAL/trabalho-navalha.mp4 -an -vf scale=480:854 -c:v libx264 -preset slow -crf 28 -pix_fmt yuv420p -movflags +faststart site-mach/assets/trabalho-navalha.mp4
+
+ffmpeg -y -ss 1 -i site-mach/assets/trabalho-equus.mp4   -frames:v 1 -q:v 5 site-mach/assets/trabalho-equus-capa.jpg
+ffmpeg -y -ss 1 -i site-mach/assets/trabalho-padaria.mp4 -frames:v 1 -q:v 9 site-mach/assets/trabalho-padaria-capa.jpg
+ffmpeg -y -i site-mach/assets/trabalho-navalha.mp4       -frames:v 1 -q:v 5 site-mach/assets/trabalho-navalha-capa.jpg
 ```
 
-## O que o dono pode completar depois
+O vídeo da Navalha começa aos 2,4 s do anterior para abrir já com o nome da barbearia na tela, e não num quadro quase preto. O site da Navalha é escuro de propósito, então o primeiro quadro continua escuro, mas mostra o site.
 
-O site não mostra números que não temos. Quando houver, dá para acrescentar:
-- **preço inicial** ("a partir de R$ …"), na seção "O que está incluso" e na pergunta "Quanto custa?";
-- **prazo médio** ("em média … semanas"), na pergunta "Quanto tempo leva?";
-- **novos clientes reais** em "Trabalhos", com autorização de cada um;
-- **depoimentos** de clientes, se houver.
+## Cores e fontes
 
-## Rápido e leve
+No começo do `styles.css`:
 
-Medido num celular simulado (390×844, rede de 1,6 Mbps com 150 ms de atraso):
-- texto na tela em cerca de 1 s;
-- a primeira carga é de cerca de 235 KB (70 KB do site e 165 KB de fontes), sem nenhuma imagem;
-- a página inteira, sem os vídeos, tem cerca de 390 KB. Os 3 vídeos somam 3,5 MB e só são baixados se a pessoa rolar até eles.
+```css
+--estrato: #0a0c0f;       /* menu, abertura e rodapé */
+--fundo: #16181b;         /* grafite: seções escuras do miolo */
+--titanio: #1b2026;       /* campos, chips, balões, moldura dos vídeos */
+--texto: #dfe3e7;         /* alumínio: texto claro e logo */
+--apoio: #a9afb6;         /* texto de apoio sobre escuro */
+--nevoa: #8a929b;         /* só rótulos pequenos e marcas das réguas */
+--claro: #f4f2ee;         /* off-white das seções claras */
+--tinta: #111214;         /* texto sobre o off-white */
+--laranja: #ff6b1a;       /* o acento, sobre escuro */
+--laranja-claro: #e85a0c; /* o Λ de "Como funciona", sobre o off-white */
+--laranja-texto: #c2410a; /* texto pequeno laranja sobre o off-white */
+```
 
-Fluidez da primeira tela, medida num navegador de teste sem placa de vídeo (num aparelho de verdade tende a ser melhor):
-- celular 390×844: 60 fps parado e rolando;
-- celular 390×844 com o processador 4 vezes mais lento: 59 fps parado e 52 rolando;
-- celular 360×640 com o processador 4 vezes mais lento: 58 a 60 fps;
-- computador 1440×900 em tela de alta resolução: 57 a 58 fps.
+**A regra do laranja:** no máximo um destaque laranja por tela. Por isso o botão "WhatsApp" do menu fica só no contorno enquanto outro botão laranja está à vista (o da abertura, o "Enviar pelo WhatsApp" do pedido e o do fim da página "Animações") e fica laranja no resto da página. O texto dos botões laranja é escuro (#111214), porque branco sobre o laranja não tem contraste suficiente.
 
-## Como publicar (grátis)
+**Fontes (Google Fonts):** Saira 300 a 500 (títulos e marcações), Hanken Grotesk 400 e 600 (texto) e JetBrains Mono 500 (números e rótulos). Se as fontes não carregarem, o título da abertura continua em duas linhas com a fonte de reserva.
 
-- **Netlify Drop:** entre em app.netlify.com/drop e arraste a pasta `site-mach`. Em segundos o site está no ar com um endereço; depois dá para ligar um domínio próprio.
-- **Vercel:** importe o repositório e defina `site-mach` como pasta raiz.
-- **GitHub Pages:** coloque o conteúdo desta pasta num repositório próprio (ou na pasta `docs/`) e ative Pages nas configurações.
+Para trocar uma seção de cor, ponha ou tire a classe `clara` dela no `index.html`.
 
-Depois de publicar, troque `content="assets/og-mach.jpg"` no `index.html` pelo endereço completo
-(ex.: `https://seudominio.com.br/assets/og-mach.jpg`) para a prévia aparecer bonita no WhatsApp e no Instagram.
+## Medidas desta versão
 
-## Base
+Medido em 07/12 com um celular simulado (390x844, rede de 1,6 Mbps com 150 ms de atraso, processador 4 vezes mais lento), num navegador de teste sem placa de vídeo:
 
-- Fontes do Google Fonts (licença OFL): Saira, Hanken Grotesk e JetBrains Mono.
-- Nenhuma biblioteca. Todo o código (túnel de anéis, menu, vídeos, pedido, jatinho) é próprio, sem template.
+| Medida | Resultado |
+|---|---|
+| Altura da página inicial | 7,99 telas (6.747 px) |
+| Altura da página "Animações" | 4,44 telas |
+| Maior pintura (LCP) | 0,72 s. É o texto da abertura (título e frase são pintados juntos). |
+| Deslocamento de layout (CLS) | 0,0008 |
+| Quadros, parado e rolando | mediana de 16,7 ms (60 por segundo) |
+| Tarefas longas ao rolar | nenhuma |
+| Erros de console e requisições com falha | nenhum |
+| Primeira vista, sem compressão (servidor de teste) | 266 KB: 123 KB de texto (HTML, CSS e JS), 90 KB de fontes e 55 KB das duas primeiras capas |
+| Primeira vista, com compressão gzip (o que as hospedagens entregam) | cerca de 182 KB: os 123 KB de texto viram 36 KB |
+| Vídeos somados | 2,03 MB, baixados só perto da tela |
+| Rolagem lateral | nenhuma em 320, 360, 390, 1280, 1366 e 1440 px |
+
+A meta de 200 KB na primeira vista só é atingida com compressão ligada na hospedagem (é o padrão nas hospedagens comuns de site estático). Sem compressão, a primeira vista fica acima da meta.

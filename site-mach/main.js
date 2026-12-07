@@ -5,14 +5,14 @@ const CONFIG = {
   whatsapp: '5511939045618',   // DDI + DDD + número, só dígitos
   instagram: 'mach.sites',
   mostrarEquus: true,          // false = some tudo da Equus
-  // PARA O DONO PREENCHER. Vazio = a frase não aparece. Nunca inventar.
-  precoApartir: '',            // exemplo de formato: 'R$ 0.000'
-  prazoMedio: '',              // exemplo de formato: '3 semanas'
+  // PREÇO E PRAZO: quem decide é o dono. Vazio = a frase não aparece. Nunca inventar.
+  precoApartir: 'R$ 600',      // respondido pelo dono em 07/12
+  prazoMedio: '1 a 2 semanas', // respondido pelo dono em 07/12
   // Perguntas que só entram no ar quando o dono escrever a resposta (resposta vazia = não aparece).
   duvidasExtras: [
-    { p: 'Tem mensalidade?', r: '' },
-    { p: 'Quem atualiza preço e cardápio depois?', r: '' },
-    { p: 'Como eu pago?', r: '' },
+    { p: 'Tem mensalidade?', r: 'Tem, e o valor depende do que o seu site precisa. Fica combinado no orçamento.' },
+    { p: 'Quem atualiza preço e cardápio depois?', r: 'A MACH. Todo o suporte está incluso no valor.' },
+    { p: 'Como eu pago?', r: 'Por Pix ou link de pagamento. Pagar metade antes de começar é opcional.' },
   ],
 };
 
@@ -84,7 +84,8 @@ const RAMOS = {
     pares: [
       ['Vocês atendem o meu ramo?', 'Atendemos. Site institucional, página de vendas, portfólio ou catálogo.'],
       ['Por onde começa?', 'Por uma conversa. Você conta o que vende.'],
-      ['Quanto custa?', 'O valor sai fechado no orçamento, antes de começar.'],
+      // o preço vem do CONFIG: sem preço lá, a resposta fica só com a segunda frase
+      ['Quanto custa?', (String(CONFIG.precoApartir || '').trim() ? 'A partir de ' + String(CONFIG.precoApartir).trim() + '. ' : '') + 'O valor fecha no orçamento, antes de começar.'],
     ],
     botao: 'Quero um site para a minha empresa',
     msg: 'Oi, MACH. Quero um orçamento de site para a minha empresa.',
@@ -199,9 +200,11 @@ const RAMOS = {
   (function progresso() {
     const barra = $('.progresso i');
     if (!barra) return;
-    const valor = $('.topo-mach'), pedido = $('#pedido');
-    let yPedido = 0, yFim = 1, ultimo = '';
+    const valor = $('.topo-mach'), pedido = $('#pedido'), abertura = $('#inicio');
+    let yPedido = 0, yFim = 1, yAbertura = 0, ultimo = '';
     function mede() {
+      // enquanto a régua da abertura está à vista, o valor do menu fica escondido (duas velocidades na mesma tela confundem)
+      yAbertura = abertura ? abertura.offsetHeight - 80 : 0;
       yFim = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
       yPedido = pedido ? clamp(pedido.getBoundingClientRect().top + window.scrollY - window.innerHeight * 0.6, 1, yFim) : 0;
     }
@@ -214,6 +217,7 @@ const RAMOS = {
       barra.style.transform = 'scaleX(' + ((m - 0.4) / 0.8).toFixed(4) + ')';
       const txt = 'M ' + m.toFixed(2);
       if (valor && txt !== ultimo) { ultimo = txt; valor.textContent = txt; }
+      if (valor) valor.classList.toggle('oculto', y < yAbertura);
     }
     aoRolar.push(atualiza);
     const refaz = () => { mede(); atualiza(); };
@@ -224,7 +228,10 @@ const RAMOS = {
   })();
 
   /* ── TRABALHOS: trilho no celular, três colunas no computador.
-        Cada vídeo só carrega perto da tela. No celular toca só o cartão que está inteiro no trilho. ── */
+        Nada pesa na primeira vista: a capa de cada vídeo só é pedida depois da primeira rolagem (ou toque),
+        quando o cartão chega perto da tela, e o vídeo só é baixado na hora de tocar.
+        Com "menos movimento" ou economia de dados, nenhum vídeo é baixado sem a pessoa tocar no botão.
+        No celular toca só o cartão que está inteiro no trilho. ── */
   (function trabalhos() {
     const trilho = $('#trilho');
     if (!trilho) return;
@@ -243,7 +250,8 @@ const RAMOS = {
       conta.textContent = txt;
       if (!reduz) { conta.classList.remove('corte'); void conta.offsetWidth; conta.classList.add('corte'); }
     }
-    function carrega(v) { if (!v.getAttribute('src')) { v.poster = v.dataset.poster; v.src = v.dataset.src; v.preload = 'metadata'; } }
+    function capa(v) { if (!v.getAttribute('poster')) v.poster = v.dataset.poster; }
+    function carrega(v) { capa(v); if (!v.getAttribute('src')) { v.src = v.dataset.src; v.preload = 'auto'; } }
     function avalia() {
       videos.forEach((v, i) => {
         const pode = !reduz && !economia && !v._pausadoPeloUsuario;
@@ -291,9 +299,16 @@ const RAMOS = {
     });
 
     if (temIO) {
+      // as capas: perto da tela (300 px), mas só depois do primeiro gesto da pessoa
       const perto = new IntersectionObserver((en) => {
-        en.forEach((x) => { if (x.isIntersecting) { carrega(x.target); perto.unobserve(x.target); } });
+        en.forEach((x) => { if (x.isIntersecting) { capa(x.target); perto.unobserve(x.target); } });
       }, { rootMargin: '300px 0px' });
+      const GESTOS = ['scroll', 'pointerdown', 'keydown', 'touchstart'];
+      const ligaCapas = () => {
+        GESTOS.forEach((n) => window.removeEventListener(n, ligaCapas));
+        videos.forEach((v) => perto.observe(v));
+      };
+      GESTOS.forEach((n) => window.addEventListener(n, ligaCapas, { passive: true }));
       // quanto de cada cartão está dentro do trilho (celular)
       const noTrilho = new IntersectionObserver((en) => {
         en.forEach((x) => { fracao[cartoes.indexOf(x.target)] = x.intersectionRatio; });
@@ -307,15 +322,21 @@ const RAMOS = {
       const naTela = new IntersectionObserver((en) => {
         en.forEach((x) => {
           if (x.target === trilho) trilhoNaTela = x.isIntersecting;
-          else visivel[videos.indexOf(x.target)] = x.isIntersecting;
+          else { visivel[videos.indexOf(x.target)] = x.isIntersecting; if (x.isIntersecting) capa(x.target); } // já na tela: a capa entra na hora
         });
         avalia();
       }, { threshold: 0.35 });
-      videos.forEach((v) => { perto.observe(v); naTela.observe(v); });
+      videos.forEach((v) => naTela.observe(v));
       cartoes.forEach((c) => noTrilho.observe(c));
       naTela.observe(trilho);
-    } else videos.forEach(carrega);
-    const troca = () => { escreve(); setas(); avalia(); };
+    } else videos.forEach(capa);
+    // no computador os cartões já aparecem lado a lado: o trilho não é parada de Tab nem pede para deslizar
+    function acesso() {
+      if (celular.matches) { trilho.tabIndex = 0; trilho.setAttribute('aria-label', 'Trabalhos. Deslize para o lado.'); }
+      else { trilho.removeAttribute('tabindex'); trilho.setAttribute('aria-label', 'Trabalhos'); }
+    }
+    acesso();
+    const troca = () => { escreve(); setas(); acesso(); avalia(); };
     if (celular.addEventListener) celular.addEventListener('change', troca);
     escreve();
     setas();

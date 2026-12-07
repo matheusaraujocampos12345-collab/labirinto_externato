@@ -2,7 +2,7 @@
    Tudo num canvas 2D, sem WebGL e sem biblioteca. A sequência roda por tempo, uma vez por carregamento:
    1. "todos iguais" (0 a 1,4 s): um túnel de páginas-modelo idênticas, em cinza, vem na direção da tela;
       o Λ está apagado e a régua sobe de M 0.40;
-   2. o estrondo (1,4 s, o único do site): clarão curto, um anel laranja fino, as páginas são varridas
+   2. o estrondo (1,4 s, o único do site): clarão curto, um anel laranja fino que sai do Λ, as páginas são varridas
       e o Λ acende em laranja. A régua marca M 1.00;
    3. "o seu" (até 2,1 s): entram os anéis de choque, todos em alumínio, e a régua fecha em M 1.20.
    Depois fica o laço calmo: anéis lentos, o Λ flutuando, o brilho no traço e o pulso dos diamantes (CSS).
@@ -50,7 +50,6 @@
   var suave = function (a, b, x) { x = clamp((x - a) / (b - a), 0, 1); return x * x * (3 - 2 * x); };
   var empuxo = function (x) { x = clamp(x, 0, 1); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; };
   var planeio = function (x) { x = clamp(x, 0, 1); return 1 - Math.pow(1 - x, 3); };
-  var expo = function (x) { return x >= 1 ? 1 : 1 - Math.pow(2, -10 * Math.max(0, x)); };
 
   /* ── a régua ── */
   var txtRotulo = '', txtMach = '';
@@ -62,7 +61,7 @@
   }
 
   /* ── medidas ── */
-  var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, celH = 0, raioFim = 0, leve = false, retrato = true, dY = 0;
+  var W = 0, H = 0, dpr = 1, cx = 0, cy = 0, celH = 0, celL = 0, celA = 0, raioFim = 0, leve = false, retrato = true, dY = 0;
   function medir() {
     var tc = cena.style.transform, ts = cel.style.transform;
     cena.style.transform = 'none';
@@ -79,7 +78,11 @@
     cx = rc.left - rp.left + rc.width / 2;
     cy = rc.top - rp.top + rc.height * 0.36; // o centro do Λ fica no terço de cima do símbolo
     celH = rc.height * 0.62;
-    raioFim = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.05;
+    celL = rc.width;  // largura e altura do símbolo inteiro (Λ e diamantes): as páginas-modelo passam por fora dele
+    celA = rc.height;
+    // até onde o anel do estrondo cresce: no celular, pouco além da largura da tela (o resto fica atrás do texto);
+    // no computador, cerca de 60% da tela. Assim dá para ver o anel saindo do Λ antes de ele sumir.
+    raioFim = retrato ? Math.max(cx, W - cx) * 1.6 : Math.min(Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.05, Math.max(W, H) * 0.62);
     cena.style.transform = tc;
     cel.style.transform = ts;
   }
@@ -164,15 +167,21 @@
       var longe = 1 + 0.6 * v, some = 1 - v;
       var voltaP = NP * VAO, feitas = 0;
       // o tamanho das páginas segue a tela (não o Λ), para lerem como páginas mesmo no celular
-      var baseP = retrato ? W * 0.4 : Math.min(W, H) * 0.3, afasta = retrato ? 0.9 : 1.25;
+      var baseP = retrato ? W * 0.4 : Math.min(W, H) * 0.4, afasta = retrato ? 0.25 : 0.4, achata = retrato ? 1 : 0.8;
+      // a caixa do símbolo, com folga: nenhuma página entra nela (o Λ fica livre)
+      var meiaL = celL / 2 + 10, cima = celA * 0.36 + 10, baixo = celA * 0.64 + 10;
       for (i = 0; i < NP && feitas < 9; i++) {
         if (leve && (i % 2 || i === 10)) continue; // modo leve: 5 páginas
         var dp = ((i * VAO + percurso) % voltaP + voltaP) % voltaP;
         z = LONGE_P - dp;
         a = suave(LONGE_P, LONGE_P - 2.4, z) * suave(PERTO, PERTO + 0.55, z) * some;
         if (a < 0.02) continue;
-        var ang = i * AUREO, dist = baseP * afasta / z * longe;
-        pagina(fx + Math.cos(ang) * dist - px * 60 / (z + 0.4), fy + Math.sin(ang) * dist * 0.8 - py * 50 / (z + 0.4), baseP * 0.7 / z, Math.max(1, 1.2 / Math.sqrt(z)), 0.34 * a);
+        var ang = i * AUREO, co = Math.cos(ang), si = Math.sin(ang) * achata;
+        var pw = baseP * 0.8 / z, ph = retrato ? pw * 16 / 9 : pw * 10 / 16;
+        // distância mínima para a página passar por fora do símbolo, na direção dela; daí para fora, a perspectiva
+        var fora = Math.min((meiaL + pw / 2) / Math.max(0.001, Math.abs(co)), ((si > 0 ? baixo : cima) + ph / 2) / Math.max(0.001, Math.abs(si)));
+        var dist = (fora + baseP * afasta / z) * longe;
+        pagina(fx + co * dist - px * 60 / (z + 0.4), fy + si * dist - py * 50 / (z + 0.4), pw, Math.max(1, 1.2 / Math.sqrt(z)), 0.38 * a);
         feitas++;
       }
     }
@@ -200,7 +209,7 @@
     // o estrondo: um anel fino que cresce a partir do Λ, uma vez só (o clarão de 160 ms é do CSS: .pt-clarao)
     if (!direto && tB >= 0 && tB < 700) {
       var u = tB / 700;
-      var R = celH * 0.3 + (raioFim - celH * 0.3) * expo(u);
+      var R = celH * 0.3 + (raioFim - celH * 0.3) * (1 - (1 - u) * (1 - u)); // sai rápido do Λ e desacelera, sem pular
       var queda = u <= 0.55 ? 1 : 1 - (u - 0.55) / 0.45;
       ctx.lineWidth = 2;
       ctx.strokeStyle = 'rgba(255,107,26,' + (0.95 * queda).toFixed(3) + ')';
@@ -228,6 +237,7 @@
   var empurra = 0, alvoX = 0, alvoY = 0, px = 0, py = 0, ritmoRolagem = 0;
   function le() {
     rolado = clamp(-sec.getBoundingClientRect().top / Math.max(1, sec.offsetHeight), 0, 1);
+    if (tB < 0 && sec.getBoundingClientRect().bottom <= 0) { final(); return; } // saiu da tela antes da hora (âncora): sem estrondo
     if (tB < 0 && Math.abs(window.scrollY - y0) > 8) pula = true;
   }
 
@@ -241,6 +251,11 @@
     if (amostras === 90 && somaAmostras / 80 > 19) { leve = true; medir(); }
   }
 
+  // direto ao estado final, sem estrondo
+  function final() {
+    direto = true; tB = 5000; fechou = true; calmoOk = true; vel = 0.3; acende();
+    regua(1.2, 'ZERO TEMPLATE');
+  }
   function estrondo() {
     tB = 0;
     sec.classList.add('pt-aceso', 'pt-clarao');
@@ -258,7 +273,7 @@
     if (tB < 0) {
       T += dt * 1000;
       if (pula || T >= 1400 || sec.classList.contains('pt-aceso')) estrondo();
-      else regua(0.4 + 0.58 * empuxo(T / 1400), 'SITE ' + Math.min(47, 41 + Math.floor(6.4 * T / 1400)) + ' · MESMO MODELO');
+      else regua(Math.min(0.99, 0.4 + 0.6 * Math.pow(T / 1400, 1.7)), 'SITE ' + Math.min(47, 41 + Math.floor(6.4 * T / 1400)) + ' · MESMO MODELO');
     } else if (!fechou) {
       tB += dt * 1000;
       if (!calmoOk && tB >= 400) { calmoOk = true; sec.classList.add('pt-calmo-ok'); }
@@ -302,8 +317,9 @@
   if (calmo) { direto = true; tB = 5000; fechou = true; acende(); parado(); }
   else {
     // página aberta já rolada (âncora ou volta do navegador), ou sem o script do <head>: direto ao estado final, sem estrondo
-    if (sec.getBoundingClientRect().bottom <= 0 || !document.documentElement.classList.contains('pt-vai')) {
-      direto = true; tB = 5000; fechou = true; calmoOk = true; vel = 0.3; acende();
+    var ancora = location.hash.length > 1 && location.hash !== '#inicio' && location.hash !== '#topo';
+    if (ancora || sec.getBoundingClientRect().bottom <= 0 || !document.documentElement.classList.contains('pt-vai')) {
+      final();
     } else regua(0.4, 'SITE 41 · MESMO MODELO');
     pula = false;
     window.addEventListener('pointermove', function (e) {

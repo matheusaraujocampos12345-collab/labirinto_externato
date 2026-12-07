@@ -32,7 +32,7 @@
 
   const ANIM = {};
 
-  /* ── 1 · cartão que inclina, com reflexo de luz ── */
+  /* ── 04 · cartão que inclina, com reflexo de luz ── */
   ANIM.cartao = (palco) => {
     const card = $('.cartao-3d', palco);
     let tx = 0, ty = 0, gx = 30, gy = 20, aX = 0, aY = 0, aGx = 30, aGy = 20, tocando = false;
@@ -64,7 +64,7 @@
     });
   };
 
-  /* ── 2 · página que se ajusta à tela ── */
+  /* ── 03 · página que se ajusta à tela ── */
   ANIM.ajuste = (palco) => {
     const quadro = $('.aj-quadro', palco), range = $('.aj-controle', palco);
     const elA = $('.aj-aparelho', palco), elM = $('.aj-medida', palco);
@@ -105,7 +105,7 @@
     };
   };
 
-  /* ── 3 · relógio em órbita (conceito ÓRBITA): a hora real, cercada por órbitas ── */
+  /* ── 01 · relógio em órbita (conceito ÓRBITA): a hora real, cercada por órbitas ── */
   ANIM.orbita = (palco) => {
     const cv = $('canvas', palco), c = cv.getContext('2d');
     const p = { w: 0, h: 0, mx: 0.5, my: 0.5, aX: 0.5, aY: 0.5, foco: 0, aF: 0 };
@@ -128,19 +128,19 @@
         c.translate(cx, cy);
         c.rotate(t * (0.08 + i * 0.05) * (i % 2 ? -1 : 1) + i);
         c.scale(1, 0.32 + 0.1 * i + 0.14 * p.foco);
-        c.strokeStyle = 'rgba(233,236,239,' + (0.1 + 0.05 * i) + ')';
+        c.strokeStyle = 'rgba(223,227,231,' + (0.1 + 0.05 * i) + ')';
         c.lineWidth = 1;
         c.beginPath(); c.arc(0, 0, R * (1.35 + i * 0.22), 0, Math.PI * 2); c.stroke();
-        c.fillStyle = i === 1 ? '#ff6b1a' : '#e9ecef';
+        c.fillStyle = '#dfe3e7';
         c.beginPath(); c.arc(R * (1.35 + i * 0.22), 0, 2.6, 0, Math.PI * 2); c.fill();
         c.restore();
       }
-      c.strokeStyle = 'rgba(233,236,239,0.55)';
+      c.strokeStyle = 'rgba(223,227,231,0.55)';
       c.lineWidth = 1.2;
       c.beginPath(); c.arc(cx, cy, R, 0, Math.PI * 2); c.stroke();
       for (let i = 0; i < 60; i++) {
         const a = (i / 60) * Math.PI * 2, l = i % 5 === 0 ? 0.13 : 0.05;
-        c.strokeStyle = i % 5 === 0 ? 'rgba(233,236,239,0.85)' : 'rgba(233,236,239,0.3)';
+        c.strokeStyle = i % 5 === 0 ? 'rgba(223,227,231,0.85)' : 'rgba(223,227,231,0.3)';
         c.beginPath();
         c.moveTo(cx + Math.sin(a) * R * (0.94 - l), cy - Math.cos(a) * R * (0.94 - l));
         c.lineTo(cx + Math.sin(a) * R * 0.94, cy - Math.cos(a) * R * 0.94);
@@ -155,10 +155,10 @@
         c.lineTo(cx + Math.sin(ang) * len, cy - Math.cos(ang) * len);
         c.stroke();
       };
-      ponteiro((hr / 12) * Math.PI * 2, R * 0.5, '#e9ecef', 3);
-      ponteiro((mi / 60) * Math.PI * 2, R * 0.75, '#e9ecef', 2);
-      ponteiro(((reduz ? Math.floor(s) : s) / 60) * Math.PI * 2, R * 0.86, '#ff6b1a', 1.2);
-      c.fillStyle = '#ff6b1a';
+      ponteiro((hr / 12) * Math.PI * 2, R * 0.5, '#dfe3e7', 3);
+      ponteiro((mi / 60) * Math.PI * 2, R * 0.75, '#dfe3e7', 2);
+      ponteiro(((reduz ? Math.floor(s) : s) / 60) * Math.PI * 2, R * 0.86, '#dfe3e7', 1.2);
+      c.fillStyle = '#dfe3e7';
       c.beginPath(); c.arc(cx, cy, 3.2, 0, Math.PI * 2); c.fill();
     }
     function mira(e) {
@@ -181,7 +181,7 @@
     return laco((t, dt) => desenha(t, 1 - Math.exp(-dt * 5)));
   };
 
-  /* ── 4 · texto que acende palavra por palavra, conforme a rolagem ── */
+  /* ── 02 · texto que acende palavra por palavra, conforme a rolagem ── */
   ANIM.texto = (palco) => {
     const frase = $('.acende', palco);
     const partes = [];
@@ -220,12 +220,12 @@
     };
   };
 
-  /* ── 5 · paisagem em 3 camadas que se separam com o mouse ou o dedo ── */
+  /* ── 05 · paisagem em 3 camadas que se separam com o mouse ou o dedo ── */
   ANIM.camadas = (palco) => {
     if (reduz) return parado;
     const camadas = [[$('.cam-fundo', palco), 0.22], [$('.cam-meio', palco), 0.55], [$('.cam-frente', palco), 1]];
     let aX = 0, aY = 0, x = 0, y = 0, tocando = false, amp = 20;
-    function mede() { amp = palco.clientWidth * 0.06; }
+    function mede() { amp = palco.clientWidth * 0.14; }
     function mira(e) {
       const r = palco.getBoundingClientRect();
       aX = ((e.clientX - r.left) / r.width - 0.5) * 2;
@@ -249,7 +249,7 @@
     });
   };
 
-  /* ── 6 · botão magnético: puxa o cursor e responde ao toque com uma onda ── */
+  /* ── 06 · botão que responde: no mouse, puxa o cursor; no toque, afunda e solta um anel fino ── */
   ANIM.ima = (palco) => {
     const btn = $('.ima-btn', palco), rotulo = $('.ima-rotulo', palco), aviso = $('.ima-aviso', palco);
     const TEXTO = rotulo.textContent;
@@ -257,7 +257,7 @@
     function mede() {
       const rp = palco.getBoundingClientRect(), rb = btn.getBoundingClientRect();
       cx = rb.left - rp.left + rb.width / 2 - bx;
-      cy = rb.top - rp.top + rb.height / 2 - by;
+      cy = rb.top - rp.top + rb.height / 2 - by - fundo;
       raio = Math.min(180, rp.width * 0.5);
     }
     function puxa(e) {
@@ -274,22 +274,24 @@
     palco.addEventListener('pointerleave', solta);
     palco.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') setTimeout(solta, 250); });
     palco.addEventListener('pointercancel', solta);
+    // a resposta ao toque: um anel só, fino (o desenho fica no animacoes.css)
     function onda(x, y) {
-      for (let i = 0; i < 3; i++) {
-        const o = document.createElement('span');
-        o.className = 'ima-onda';
-        o.style.left = x + 'px';
-        o.style.top = y + 'px';
-        o.style.animationDelay = i * 120 + 'ms';
-        o.addEventListener('animationend', () => o.remove());
-        palco.appendChild(o);
-      }
+      const o = document.createElement('span');
+      o.className = 'ima-onda';
+      o.style.left = x + 'px';
+      o.style.top = y + 'px';
+      o.addEventListener('animationend', () => o.remove());
+      palco.appendChild(o);
     }
+    // no toque, o botão afunda 2 px e volta, sem passar do ponto
+    let fundo = 0, alvoFundo = 0;
+    btn.addEventListener('pointerdown', () => { alvoFundo = 2; });
+    ['pointerup', 'pointerleave', 'pointercancel'].forEach((n) => btn.addEventListener(n, () => { alvoFundo = 0; }));
     btn.addEventListener('click', (e) => {
       const rp = palco.getBoundingClientRect();
       const teclado = e.detail === 0;
       if (!reduz) onda(teclado ? cx + bx : e.clientX - rp.left, teclado ? cy + by : e.clientY - rp.top);
-      rotulo.textContent = 'Reservado!';
+      rotulo.textContent = 'Reservado.';
       aviso.textContent = 'É só uma demonstração.';
       clearTimeout(voltaT);
       voltaT = setTimeout(() => { rotulo.textContent = TEXTO; aviso.textContent = ''; }, 1800);
@@ -300,7 +302,8 @@
     return laco((t, dt) => {
       bx = segue(bx, aX, dt, 10);
       by = segue(by, aY, dt, 10);
-      btn.style.transform = 'translate3d(' + bx.toFixed(1) + 'px,' + by.toFixed(1) + 'px,0)';
+      fundo = segue(fundo, alvoFundo, dt, alvoFundo ? 25 : 19);
+      btn.style.transform = 'translate3d(' + bx.toFixed(1) + 'px,' + (by + fundo).toFixed(1) + 'px,0)';
       rotulo.style.transform = 'translate3d(' + (bx * 0.35).toFixed(1) + 'px,' + (by * 0.35).toFixed(1) + 'px,0)';
     });
   };

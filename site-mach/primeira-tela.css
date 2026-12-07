@@ -116,10 +116,10 @@ html.pt-vai .pt:not(.pt-aceso):not(.pt-js) .pt-ponteiro { visibility: hidden; }
 
 /* computador: texto à esquerda, Λ à direita, régua de ponta a ponta no pé (a linha é a emenda com a seção seguinte) */
 @media (min-width: 900px) {
-  html:not(.js) .pt-palco { background-position: 26vw 0, 26vw 0, 26vw 0; background-repeat: no-repeat; }
+  html:not(.js) .pt-palco { --dx: min(408px, 33.33vw - 19px); background-position: var(--dx) 0, var(--dx) 0, var(--dx) 0; background-repeat: no-repeat; }
   .pt-palco {
-    min-height: min(100vh, 920px);
-    min-height: min(100svh, 920px);
+    min-height: min(100vh - 24px, 920px);
+    min-height: min(100svh - 24px, 920px); /* a régua fica 24 px acima do pé da tela: dá para ver que ela é a emenda */
     max-height: 920px;
     display: grid;
     grid-template-columns: repeat(12, minmax(0, 1fr));
@@ -128,13 +128,16 @@ html.pt-vai .pt:not(.pt-aceso):not(.pt-js) .pt-ponteiro { visibility: hidden; }
     padding-left: max(var(--borda), calc((100% - 1280px) / 2 + var(--borda)));
     padding-right: max(var(--borda-d), calc((100% - 1280px) / 2 + var(--borda-d)));
   }
-  .pt-texto { grid-column: 1 / 8; grid-row: 1; align-self: center; padding: 24px 0; }
-  .pt-texto::before { left: -12vw; right: -6%; top: -16vh; bottom: -16vh; background: radial-gradient(closest-side, #0a0c0f 55%, rgba(10, 12, 15, 0)); }
+  .pt-texto { grid-column: 1 / 9; grid-row: 1; align-self: center; padding: 44px 0 4px; }
+  /* o véu acompanha cada bloco de texto (título, frase e botões), com borda esfumada do mesmo preto:
+     nenhum anel e nenhuma página-modelo cruza as letras, e o túnel continua aparecendo em volta */
+  .pt-texto::before { content: none; }
+  .pt-texto > * { width: -moz-fit-content; width: fit-content; background: #0a0c0f; box-shadow: 0 0 36px 30px #0a0c0f; }
   .pt h1 { font-size: clamp(44px, 4.8vw, 72px); }
   .pt-texto p { margin-top: 18px; font-size: 19px; max-width: 30rem; }
   .pt-botoes { margin-top: 28px; gap: 12px; }
   .pt-botoes .btn, .pt-botoes #pt-zap { flex: 0 0 auto; min-height: 52px; padding-inline: 26px; }
-  .pt-objeto { grid-column: 8 / 12; grid-row: 1; padding: 24px 0; }
+  .pt-objeto { grid-column: 9 / 13; grid-row: 1; padding: 24px 0; }
   .pt-simbolo { --s: min(22svh, 200px); }
   .pt-regua { grid-column: 1 / -1; grid-row: 2; margin: 0; padding-top: 20px; gap: 8px 12px; }
   .pt-rotulo, .pt-mach { font-size: 12px; }
@@ -142,7 +145,7 @@ html.pt-vai .pt:not(.pt-aceso):not(.pt-js) .pt-ponteiro { visibility: hidden; }
   .pt-linha { height: 11px; }
   .pt-linha::before { top: auto; bottom: 0; margin: 0; }
   .pt-marcas { background-position: 0 100%, 75% 100%, 100% 100%, 0 100%; }
-  .pt-ponteiro::after { top: auto; bottom: 1px; margin: 0; }
+  .pt-ponteiro::after { top: auto; bottom: 3px; margin: 0; } /* o losango pousa inteiro sobre a linha */
 }
 
 @media (prefers-reduced-motion: reduce) {
